@@ -1,0 +1,9 @@
+model_id 0xD4C3805E; classes ['Apple', 'Pineapple', 'Orange', 'Blackcurrant']; centroid n [10, 8, 4, 10]
+reject threshold 13.94 deg (1.25 x max LOO own-class angle (11.149 deg))
+LOO type (no rejection): Apple 10/10, Blackcurrant 10/10, Orange 10/10, Pineapple 7/8
+LOO with rejection, rejected own samples: Apple 0, Blackcurrant 0, Orange 0, Pineapple 0
+LOO conc RMSE (true class, % units): Apple 2.64, Pineapple 4.14, Orange 1.19, Blackcurrant 0.07
+  Apple: 425 nm quad n=10; 450 nm quad n=10; 475 nm quad n=10; 515 nm quad n=10
+  Pineapple: 425 nm quad n=8; 450 nm quad n=8; 475 nm quad n=8; 515 nm quad n=8
+  Orange: 515 nm quad n=5; 550 nm quad n=6; 600 nm quad n=8; 640 nm quad n=9; 690 nm quad n=10
+  Blackcurrant: 450 nm quad n=10; 475 nm quad n=10; 515 nm quad n=10; 550 nm quad n=10

@@ -1,0 +1,8 @@
+spec,role,label,sample,conc,type_status,predicted,angle,angle2,conc_pred,conc_status,n_shape
+20261202_111703_892421:C0003,out-of-library,Grape,Grape_001,100,TOO_FEW_CHANNELS,,,,,NOT_AVAILABLE,4
+20261202_123043_716219:C0004,out-of-library,Grape,Grape_002,100,TOO_FEW_CHANNELS,,,,,NOT_AVAILABLE,4
+20261202_123043_716219:C0001,out-of-library (dye),Blue,Blue_001,100,NOT_RECOGNISED,Orange,55.04,59.241,,NOT_AVAILABLE,9
+20261201_135312_766244:C0003,"in-library, other day, own references",Orange,Orange_001,100,OK,Orange,6.1161,16.711,35.413,OK,9
+20261204_163706_525857:C0001,unlabelled unknown,Unknown,Unknown_001,0,OK,Apple,1.2172,11.266,59.094,OK,9
+20261204_161834_067703:C0003,excluded from training: Pineapple 100 %: ~2x above dilution line (different stock?),Pineapple,Pineapple_001,100,OK,Orange,1.9896,12.119,22.228,OK,9
+20261204_161834_067703:C0001,excluded from training: Pineapple 10 %: flat ~60 % T at all wavelengths (bubble/obstruction),Pineapple,Pineapple_010,10,NOT_RECOGNISED,Orange,16.437,25.711,,NOT_AVAILABLE,9

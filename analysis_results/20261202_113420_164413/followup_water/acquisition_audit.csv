@@ -1,0 +1,5 @@
+capture_id,kind,frames,sequence_ok,duplicate_frame_ids,missing,out_of_range,near_ceiling,all_led_on
+C0001,sample,20,True,0,0,0,False,True
+C0002,sample,20,True,0,0,0,False,True
+C0003,water,20,True,0,0,0,False,True
+C0004,sample,20,True,0,0,0,False,True

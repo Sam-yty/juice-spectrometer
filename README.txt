@@ -1,0 +1,29 @@
+1. Open AS7343_Lab/AS7343_Lab.ino (firmware V1.2: gain 256x, ATIME 99, ASTEP 599; the CFG reply is read back from the sensor registers) in Arduino IDE and upload to Nano 33 BLE Sense Rev2. Existing Adafruit libraries are required. Close Serial Monitor and Plotter. Firmware used for earlier data (V1.0, V1.1) is archived in firmware_archive/; see firmware_archive/README.md for which sessions used which version.
+2. In a terminal in this folder: python -m pip install -r requirements.txt
+3. Run python collect.py --port COM5 (replace COM5 with your actual port), or python collect.py to select a port.
+4. Use d with a water cuvette and closed lid (LED off), then w with same water (LED on). Use s for each independent sample; enter juice type, sample ID and concentration in percent v/v. q exits.
+5. Default 20 frames per capture, configurable with --frames. First three frames discarded after LED command. CSV retains all accepted raw frames, per-frame T/A and validity masks; PNG plots show mean and frame SD. Recalibrate with d then w if conditions change. Use a new sample ID for independently prepared samples, same ID for repeat readings of the same preparation.
+6. Near-ceiling warning uses 95% of nominal full scale min(65535,(ATIME+1)(ASTEP+1)) = 60000 counts; verify experimentally and against hardware flags. Low signal warning uses 5 times dark SD with minimum 1 count; provisional quality criteria. NaN means invalid; negative absorbance is retained for diagnosis. Error bars show frame variability, not total uncertainty.
+7. collect.py itself trains no model. Python syntax and synthetic calibration tested. Firmware V1.2 compiled with arduino-cli (arduino:mbed_nano 4.6.0) on 2026-12-04 and its serial protocol simulated against collect.py; not yet uploaded or tested on the physical Arduino by the assistant. V1.2 also prints STAT,<ms>,<STATUS2>,<ASTATUS> after each DATA line (raw saturation/gain status bytes); collect.py currently ignores these lines. Verify LED polarity and reference signals first. Keep gain/exposure fixed; if changed, update firmware and Python settings and recalibrate.
+8. AUTOMATIC / BATTERY / BLUETOOTH MODE (firmware AS7343_Standalone/AS7343_Standalone.ino, V2.2, 2026-12-07).
+   No buttons, no PC, nothing stored on the device. Wiring as V1.2 plus 4 x AA holder to VIN/GND. LED stays on.
+   Blank: FIXED, compiled in from model.h = dark 20261204_143212_082338:R_DARK (measured 2026-12-02 12:38) and water
+   20261204_143212_082338:C0004 (2026-12-04 14:42), the references the model was trained with. To change it, edit
+   load_training() in onboard_model.py, run python onboard_model.py, recompile and upload.
+   Use: switch on, connect the phone page, insert a cuvette and close the lid. When the reading has changed and is
+   stable again (~3 s), 20 frames are captured; LCD and phone show the absorbance spectrum, juice type,
+   concentration and +/- (leave-one-out calibration RMSE, not total uncertainty). Water gives a "WATER CHECK"
+   with the offset against the fixed blank (light drift); it does not change the blank. Water captures from
+   2026-12-02 read +0.002, +0.001 and -0.014 AU against this blank (offline check, 2026-12-07).
+   Phone: phone_app/index.html via Web Bluetooth (Android/desktop Chrome; iPhone: Bluefy browser; needs https,
+   e.g. GitHub Pages). It stores every result and its 20 raw frames in the phone's browser storage, with phone-clock
+   times; "Results CSV" and "Raw frames CSV" export them. Results made while no phone is connected are only shown
+   on the LCD and are lost.
+   USB: python device_log.py --port COM5 info | selftest. collect.py still works (PC mode starts with its first
+   LED command; if the device is capturing, collect.py may time out once: run it again).
+   Detection thresholds are PROVISIONAL (top of the .ino): set them from a test session (empty holder, empty
+   cuvette, water x3, lid open).
+   Status: V2.2 compiled with arduino-cli (arduino:mbed_nano 4.6.0, ArduinoBLE 2.1.0, 370 kB); phone page
+   JavaScript syntax checked with node. NOT yet run on hardware or with a phone. C++ vs Python host test
+   (tests/host_algo_test.cpp, tests/test_onboard_algo.py) needs a host C++ compiler; on the board run
+   python device_log.py selftest instead.

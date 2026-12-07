@@ -1,0 +1,3 @@
+2026-12-04T15:59:22  capture C0026: concentration_pct 20.0 -> 12.0 (20 rows). Requested by user: concentration was entered incorrectly at capture time. Raw counts, T, A, valid flags unchanged.
+  original file kept as frames.original.csv  sha256=2c39db658e518147e02319e455cbbb3a1e6ef5a41c771d98818c71ef4f86f17e
+  corrected frames.csv                       sha256=ad2f5ae4d0e4063ccd57a239ef366477118295c346686b4535f79df87eb6b8ff

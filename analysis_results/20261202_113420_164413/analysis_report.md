@@ -1,0 +1,9 @@
+# Latest pineapple raw measurements
+Source: data\20261202_113420_164413\frames.csv
+Two 100% v/v sample captures (20 frames each): Pineapp_002, Pineappe_003. Same recorded gain 256, ATIME 99, ASTEP 599, LED=1. No dark or water capture/reference IDs in this session; stored T/A are NaN and validity flags zero as intended for raw-only acquisition. Do not interpret these flags as failed raw acquisition. No calibrated T/A calculated and no previous-session reference substituted.
+
+Statistics: sample SD ddof=1, CV=100 SD/mean. Temporal change compares final five-frame mean with first five-frame mean. Integer zero SD is not proof of zero noise. Provisional near-ceiling threshold 57000 counts under recorded configuration; no digital near-ceiling observations. Analog saturation status not recorded. Current checked-in firmware remains inconsistent with CSV configuration, so actual register settings cannot be independently verified.
+
+Main findings: 425-690 nm raw CV ranges 0.24-0.33% for capture 1 and 0.07-0.24% for capture 2. At 450 nm within-capture changes are +0.79% and +0.42%, respectively, substantially smaller than the earlier pineapple capture's +7.10%. The second capture is 4.79-6.42% brighter across all channels (includes weak quantised channels). Shape similarity does not establish concentration consistency: illumination, geometry, sample settling and preparation differences cannot be separated. No independent-preparation claim is made from sample IDs alone. Against the earlier capture, raw intensity also increased, but absent bracketing water references this is not evidence of a sample-only change.
+
+Next: preserve optional raw-only capture, but acquire water immediately before and after the next pineapple sequence and a dark in the same setup. Standardise mixing, wait time, fill level, cuvette orientation and insertion. Collect repeated reinsertion captures to separate frame stability from practical repeatability.

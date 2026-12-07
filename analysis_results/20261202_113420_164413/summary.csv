@@ -1,0 +1,3 @@
+capture_id,sample_id,frames,sequence_ok,duplicate_frame_ids,missing_raw,out_of_range,led_on,calibration_available,reference_id
+C0001,Pineapp_002,20,True,0,0,0,True,False,
+C0002,Pineappe_003,20,True,0,0,0,True,False,

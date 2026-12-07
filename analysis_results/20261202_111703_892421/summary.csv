@@ -1,0 +1,5 @@
+capture_id,kind,juice,sample_id,concentration_pct,reference_id,frames,frame_sequence_ok,duplicate_frame_ids,raw_missing,raw_out_of_range,noninteger_raw,led_ok,settings_consistent,unique_spectra,monotonic_arduino_ms,median_interval_ms
+C0001,dark,,,,C0001,20,True,0,0,0,0,True,True,2,True,1745.0
+C0002,water,,,,C0001+C0002,20,True,0,0,0,0,True,True,20,True,1967.0
+C0003,sample,Grape,Grape_001,100.0,C0001+C0002,20,True,0,0,0,0,True,True,17,True,1901.0
+C0004,sample,Pineapple,Pineapple_001,100.0,C0001+C0002,20,True,0,0,0,0,True,True,20,True,2000.0

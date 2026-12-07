@@ -1,0 +1,9 @@
+points,wavelength_nm,slope_AU_per_pct,intercept_AU,R2,n,max_abs_residual_AU,rms_residual_AU,excluded_point_minus_line_AU
+excluding --fit-exclude,425,0.0046287,-0.014297,0.99188,10,0.028547,0.012031,
+excluding --fit-exclude,450,0.003838,-0.012912,0.9939,10,0.019761,0.0086349,
+excluding --fit-exclude,475,0.002707,-0.0060181,0.99671,10,0.0072924,0.0044654,
+excluding --fit-exclude,515,0.0012482,-0.0047,0.99076,10,0.005955,0.0034616,
+excluding --fit-exclude,550,0.00086723,-0.0037771,0.98152,10,0.0057972,0.0034182,
+excluding --fit-exclude,600,0.00052739,-0.0043398,0.9556,10,0.0057517,0.003265,
+excluding --fit-exclude,640,0.00031188,-0.0040319,0.88335,10,0.0056096,0.0032553,
+excluding --fit-exclude,690,0.00024189,-0.0044451,0.83049,10,0.0055924,0.0031389,

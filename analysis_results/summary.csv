@@ -1,0 +1,4 @@
+capture_id,kind,sample_id,concentration_pct,frames,frame_sequence_ok,duplicate_frames,led_ok,raw_missing,raw_out_of_range,unique_full_spectra,usable_channels,gain,atime,astep,median_frame_interval_ms
+C0001,dark,,,20,True,0,True,0,0,1,0,256,99,599,1746.0
+C0002,water,,,20,True,0,True,0,0,20,12,256,99,599,1947.0
+C0003,sample,Orange_001,100.0,20,True,0,True,0,0,20,12,256,99,599,2021.0

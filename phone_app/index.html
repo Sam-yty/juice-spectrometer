@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JuiceSpec – juice analyser</title>
+<style>
+  :root { --bg:#101722; --panel:#172234; --fg:#e8edf5; --sub:#9fb0c6; --ok:#3ccf7a; --warn:#f2c14e; --bad:#ff6b6b; --acc:#4cc3ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:12px 16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  h1 { font-size:18px; margin:0 auto 0 0; }
+  button { background:var(--acc); color:#06121f; border:0; border-radius:8px; padding:10px 14px; font-weight:600; font-size:15px; }
+  button.secondary { background:#2a3a52; color:var(--fg); }
+  button:disabled { opacity:.4; }
+  main { padding:0 12px 24px; max-width:900px; margin:auto; }
+  .panel { background:var(--panel); border-radius:12px; padding:14px; margin:10px 0; }
+  #state { color:var(--sub); font-size:14px; }
+  #juice { font-size:34px; font-weight:700; }
+  #conc { font-size:28px; margin-top:4px; }
+  #detail, .note { color:var(--sub); font-size:13px; margin-top:6px; }
+  canvas { width:100%; height:220px; display:block; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:5px 4px; border-bottom:1px solid #2a3a52; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  .ok { color:var(--ok); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+  #progress { height:4px; background:var(--acc); width:0; transition:width .2s; border-radius:2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>JuiceSpec</h1>
+  <button id="connect">Connect</button>
+  <button id="measure" class="secondary" disabled>Measure now</button>
+</header>
+<main>
+  <div class="panel">
+    <div id="state">Not connected. Android/desktop: Chrome. iPhone: open this page in the Bluefy browser.</div>
+    <div id="progress"></div>
+  </div>
+  <div class="panel">
+    <div id="juice">–</div>
+    <div id="conc"></div>
+    <div id="detail"></div>
+  </div>
+  <div class="panel">
+    <b>Absorbance of the last result</b>
+    <canvas id="result"></canvas>
+    <b>Live absorbance</b>
+    <canvas id="live"></canvas>
+    <div class="note">Points are the measured sensor channels. Lines and colour fill only guide the eye (no extra
+      spectral resolution); the colour shows wavelength, not the colour of the juice. 745/855 nm are near-infrared.
+      Absorbance is relative to the fixed blank stored in the device.</div>
+  </div>
+  <div class="panel">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <b>History (stored only on this phone)</b>
+      <span class="row"><button id="csv" class="secondary">Results CSV</button><button id="framescsv" class="secondary">Raw frames CSV</button><button id="clear" class="secondary">Clear</button></span>
+    </div>
+    <table><thead><tr><th>Phone time</th><th>#</th><th>Result</th><th>Conc.</th><th>Match</th></tr></thead><tbody id="hist"></tbody></table>
+    <div class="note">The device does not store anything: only results received while connected are kept, here in
+      the browser storage of this phone. Download the CSV files after each session. Times come from the phone clock;
+      "#" restarts at 1 when the device is switched on.</div>
+  </div>
+</main>
+<script>
+const SVC = '7e1c0001-5a3b-4c1d-9e2f-0a1b2c3d4e5f', STATUS = '7e1c0002-5a3b-4c1d-9e2f-0a1b2c3d4e5f',
+      LIVE = '7e1c0003-5a3b-4c1d-9e2f-0a1b2c3d4e5f', RESULT = '7e1c0004-5a3b-4c1d-9e2f-0a1b2c3d4e5f',
+      CMD = '7e1c0005-5a3b-4c1d-9e2f-0a1b2c3d4e5f', FRAMES = '7e1c0006-5a3b-4c1d-9e2f-0a1b2c3d4e5f';
+const WL = [405,425,450,475,515,550,555,600,640,690,745,855];
+const STATES = ['ready / monitoring', 'capturing 20 frames'];
+const COLS = [[405,'#7828db'],[425,'#4a20dd'],[450,'#1558ff'],[475,'#00b6ed'],[515,'#23d340'],[550,'#9be21f'],
+              [580,'#ffdf22'],[600,'#ff9c16'],[640,'#ed3528'],[690,'#a3283b'],[720,'#713747'],[745,'#777b86'],[855,'#a2a9b8']];
+const KEY = 'juicespec_history_v22';
+const $ = id => document.getElementById(id);
+let device, chars = {}, lastResultSeq = -1, lastLiveSeq = -1, liveBusy = false, queue = Promise.resolve();
+let history = JSON.parse(localStorage.getItem(KEY) || '[]');
+
+function q(fn) { queue = queue.then(fn).catch(e => console.warn(e)); return queue; }
+
+function parseResult(text) {
+  const r = {};
+  for (const part of text.split(';')) { const i = part.indexOf('='); if (i > 0) r[part.slice(0, i)] = part.slice(i + 1); }
+  r.A = r.A ? r.A.split(',').map(Number) : [];
+  r.sdA = r.sdA ? r.sdA.split(',').map(Number) : [];
+  return r;
+}
+
+function drawSpectrum(canvas, A) {
+  const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  const g = canvas.getContext('2d'); g.scale(dpr, dpr); g.clearRect(0, 0, w, h);
+  const L = 40, R = 10, T = 10, B = 26, x = nm => L + (nm - 400) / 460 * (w - L - R);
+  const good = A.map(v => Number.isFinite(v));
+  const top = Math.max(0.2, Math.ceil(Math.max(0, ...A.filter(Number.isFinite)) * 12) / 10);
+  const y = v => h - B - Math.max(0, Math.min(v, top)) / top * (h - T - B);
+  g.strokeStyle = '#3a4a62'; g.fillStyle = '#9fb0c6'; g.font = '11px system-ui'; g.lineWidth = 1;
+  for (let k = 0; k <= 4; k++) { const v = top * k / 4; g.beginPath(); g.moveTo(L, y(v)); g.lineTo(w - R, y(v)); g.stroke(); g.fillText(v.toFixed(2), 4, y(v) + 4); }
+  for (const nm of [400, 500, 600, 700, 800]) g.fillText(nm + '', x(nm) - 10, h - 8);
+  g.fillText('A', 4, T + 2); g.fillText('nm', w - 24, h - 8);
+  const grad = g.createLinearGradient(x(405), 0, x(855), 0);
+  for (const [nm, c] of COLS) grad.addColorStop((nm - 405) / 450, c);
+  let run = [];   // contiguous runs of valid channels only: never bridge an invalid channel
+  const flush = () => {
+    if (run.length > 1) {
+      g.beginPath(); g.moveTo(x(WL[run[0]]), y(0));
+      for (const i of run) g.lineTo(x(WL[i]), y(A[i]));
+      g.lineTo(x(WL[run[run.length - 1]]), y(0)); g.closePath(); g.fillStyle = grad; g.globalAlpha = .85; g.fill(); g.globalAlpha = 1;
+      g.beginPath(); run.forEach((i, k) => k ? g.lineTo(x(WL[i]), y(A[i])) : g.moveTo(x(WL[i]), y(A[i])));
+      g.strokeStyle = '#f4f7fc'; g.lineWidth = 1.6; g.stroke();
+    }
+    run = [];
+  };
+  A.forEach((v, i) => { if (good[i]) run.push(i); else flush(); }); flush();
+  A.forEach((v, i) => {
+    if (good[i]) { g.beginPath(); g.arc(x(WL[i]), y(v), 4, 0, 7); g.fillStyle = '#101722'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); }
+    else { g.fillStyle = '#ff6b6b'; g.fillText('×', x(WL[i]) - 3, h - B - 4); }
+  });
+}
+
+function showResult(r) {
+  const j = $('juice'), c = $('conc'), d = $('detail');
+  c.textContent = ''; d.textContent = ''; j.className = '';
+  if (r.kind === 'sample') {
+    if (r.type === 'OK') {
+      j.textContent = r.juice; j.className = 'ok';
+      const dp = Number(r.rmse) < 1 ? 1 : 0, conc = Number(r.conc);
+      c.textContent = {OK: `${conc.toFixed(dp)} ${r.unit}  ± ${Number(r.rmse).toFixed(dp)}`,
+                       ABOVE_RANGE: 'above calibrated range', BELOW_RANGE: 'below calibrated range',
+                       TOO_CONCENTRATED: 'too strong: dilute 1:1 and multiply by 2'}[r.conc_status] || 'concentration n/a';
+      d.textContent = `Spectral match ${r.angle}° (limit ${r.limit}°). ± is the calibration leave-one-out RMSE, not the total uncertainty.`;
+    } else {
+      j.className = r.type === 'NOT_RECOGNISED' ? 'bad' : 'warn';
+      j.textContent = {NOT_RECOGNISED: 'Not recognised', TOO_WEAK: 'Signal too weak', TOO_DARK: 'Too dark'}[r.type] || r.type;
+      d.textContent = {NOT_RECOGNISED: `Not a juice in the library (closest at ${r.angle}°).`,
+                       TOO_WEAK: 'Very dilute juice, or water with light drift.',
+                       TOO_DARK: 'Dilute 1:4 with water and measure again.'}[r.type] || '';
+    }
+    if (r.sat === '1') d.textContent += ' Sensor saturation flag set: result unreliable.';
+  } else if (r.kind === 'water_check') {
+    const off = Number(r.offset);
+    j.textContent = 'Water check'; j.className = Math.abs(off) <= 0.02 ? 'ok' : 'warn';
+    c.textContent = `offset ${off >= 0 ? '+' : ''}${off.toFixed(3)} A`;
+    d.textContent = `Light level ${(100 * Math.pow(10, -off)).toFixed(1)} % of the stored blank. The blank is fixed; this only measures drift.`;
+  } else if (r.kind === 'empty') { j.textContent = 'No sample?'; j.className = 'warn'; d.textContent = 'Brighter than the blank: cuvette missing or lid open.'; }
+  if (r.A.length === 12) drawSpectrum($('result'), r.A);
+}
+
+function addHistory(r, text, frames) {
+  if (r.kind === 'none') return;
+  const last = history[history.length - 1];
+  if (last && last.text === text) return;            // same result read again after reconnecting
+  history.push({time: new Date().toISOString(), text, frames});
+  try { localStorage.setItem(KEY, JSON.stringify(history)); }
+  catch (e) { alert('Phone storage full: download the CSV files and clear the history.'); }
+  renderHistory();
+}
+
+function renderHistory() {
+  $('hist').innerHTML = history.slice(-50).reverse().map(h => {
+    const r = parseResult(h.text);
+    const res = r.kind === 'sample' ? (r.type === 'OK' ? r.juice : r.type) : r.kind;
+    const conc = r.kind === 'sample' && r.type === 'OK' && r.conc_status === 'OK' ? `${Number(r.conc).toFixed(1)} ${r.unit}`
+               : r.kind === 'water_check' ? `offset ${r.offset}` : (r.conc_status || '');
+    return `<tr><td>${h.time.replace('T', ' ').slice(0, 19)}</td><td>${r.seq ?? ''}</td><td>${res}</td><td>${conc}</td><td>${r.angle ? r.angle + '°' : ''}</td></tr>`;
+  }).join('');
+}
+
+function download(name, lines) {
+  const blob = new Blob([lines.join('\n')], {type: 'text/csv'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `${name}_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.csv`; a.click();
+}
+const esc = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
+
+function resultsCsv() {
+  const keys = ['kind','seq','type','juice','conc','conc_status','rmse','spread','unit','angle','limit','offset','range','sat','model'];
+  const head = ['phone_time', ...keys, ...WL.map(w => 'A_' + w), ...WL.map(w => 'sdA_' + w)];
+  const rows = history.map(h => { const r = parseResult(h.text);
+    return [h.time, ...keys.map(k => r[k] ?? ''), ...WL.map((_, i) => r.A[i] ?? ''), ...WL.map((_, i) => r.sdA[i] ?? '')].map(esc).join(','); });
+  download('juicespec_results', [head.join(','), ...rows]);
+}
+
+function framesCsv() {
+  const head = ['phone_time', 'seq', 'kind', 'device_result', 'frame', ...WL.map(w => 'raw_' + w)];
+  const rows = [];
+  for (const h of history) {
+    const r = parseResult(h.text), res = r.kind === 'sample' ? (r.type === 'OK' ? r.juice : r.type) : r.kind;
+    (h.frames || []).forEach((f, k) => rows.push([h.time, r.seq, r.kind, res, k + 1, ...f].map(esc).join(',')));
+  }
+  download('juicespec_frames', [head.join(','), ...rows]);
+}
+
+async function readFrames() {
+  const v = await chars.frames.readValue(), seq = v.getUint16(0, true), frames = [];
+  for (let f = 0; f < 20; f++) { const row = []; for (let i = 0; i < 12; i++) row.push(v.getUint16(2 + 2 * (f * 12 + i), true)); frames.push(row); }
+  return {seq, frames};
+}
+
+async function readResult() {
+  const text = new TextDecoder().decode(await chars.result.readValue());
+  const r = parseResult(text); showResult(r);
+  let fr = r.kind !== 'none' ? await readFrames() : null;
+  if (fr && String(fr.seq) !== r.seq) fr = null;     // frames of another capture: keep the result without frames
+  addHistory(r, text, fr ? fr.frames : null);
+}
+
+async function readLive() {
+  const v = await chars.live.readValue(), A = [];
+  for (let i = 0; i < 12; i++) { const m = v.getInt16(24 + 2 * i, true); A.push(m === 0x7FFF ? NaN : m / 1000); }
+  drawSpectrum($('live'), A); liveBusy = false;
+}
+
+function onStatus(v) {
+  const st = v.getUint8(0), prog = v.getUint8(1), rs = v.getUint16(2, true), ls = v.getUint16(4, true);
+  $('state').textContent = `Connected · ${STATES[st] || st} · fixed blank`;
+  $('progress').style.width = st === 1 ? `${prog / 20 * 100}%` : '0';
+  if (rs !== lastResultSeq) { lastResultSeq = rs; q(readResult); }
+  if (ls !== lastLiveSeq && !liveBusy) { lastLiveSeq = ls; liveBusy = true; q(readLive).finally(() => liveBusy = false); }
+}
+
+async function connect() {
+  if (!navigator.bluetooth) { $('state').textContent = 'This browser has no Web Bluetooth. iPhone: use the Bluefy browser. Android/desktop: Chrome.'; return; }
+  try {
+    device = device || await navigator.bluetooth.requestDevice({filters: [{services: [SVC]}], optionalServices: [SVC]});
+    device.addEventListener('gattserverdisconnected', () => {
+      $('state').textContent = 'Disconnected: results are NOT stored until you reconnect.'; $('measure').disabled = true;
+    });
+    $('state').textContent = 'Connecting…';
+    const server = await device.gatt.connect(), svc = await server.getPrimaryService(SVC);
+    for (const [k, u] of [['status', STATUS], ['live', LIVE], ['result', RESULT], ['cmd', CMD], ['frames', FRAMES]])
+      chars[k] = await svc.getCharacteristic(u);
+    chars.status.addEventListener('characteristicvaluechanged', e => onStatus(e.target.value));
+    await chars.status.startNotifications();
+    onStatus(await chars.status.readValue());
+    $('measure').disabled = false;
+  } catch (e) { $('state').textContent = 'Connection failed: ' + e.message; }
+}
+
+$('connect').onclick = connect;
+$('measure').onclick = () => q(() => chars.cmd.writeValue(new TextEncoder().encode('MEASURE')));
+$('csv').onclick = resultsCsv;
+$('framescsv').onclick = framesCsv;
+$('clear').onclick = () => { if (confirm('Delete the history stored on this phone? Download the CSV files first: the device keeps no copy.')) { history = []; localStorage.removeItem(KEY); renderHistory(); } };
+renderHistory();
+drawSpectrum($('result'), Array(12).fill(NaN)); drawSpectrum($('live'), Array(12).fill(NaN));
+</script>
+</body>
+</html>
