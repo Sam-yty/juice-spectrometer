@@ -1,4 +1,4 @@
-"""PC tool for the standalone analyser firmware. V2.2 (current) has NO flash log: only info and selftest
+"""PC tool for the standalone analyser firmware. V2.2 and later (current: V2.3) have NO flash log: only info and selftest
 apply. dump/erase are for V2.0/V2.1 logs (kept for those versions).
 
   python device_log.py --port COM5 info       # firmware, model id, number of records, button states

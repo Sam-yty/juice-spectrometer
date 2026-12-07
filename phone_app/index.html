@@ -8,7 +8,7 @@
   :root { --bg:#101722; --panel:#172234; --fg:#e8edf5; --sub:#9fb0c6; --ok:#3ccf7a; --warn:#f2c14e; --bad:#ff6b6b; --acc:#4cc3ff; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
-  header { padding:12px 16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  header { padding:12px 16px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
   h1 { font-size:18px; margin:0 auto 0 0; }
   button { background:var(--acc); color:#06121f; border:0; border-radius:8px; padding:10px 14px; font-weight:600; font-size:15px; }
   button.secondary { background:#2a3a52; color:var(--fg); }
@@ -16,15 +16,19 @@
   main { padding:0 12px 24px; max-width:900px; margin:auto; }
   .panel { background:var(--panel); border-radius:12px; padding:14px; margin:10px 0; }
   #state { color:var(--sub); font-size:14px; }
+  #blank { font-size:14px; margin-top:6px; }
   #juice { font-size:34px; font-weight:700; }
   #conc { font-size:28px; margin-top:4px; }
   #detail, .note { color:var(--sub); font-size:13px; margin-top:6px; }
-  canvas { width:100%; height:220px; display:block; }
+  canvas { width:100%; height:220px; display:block; margin:4px 0 12px; }
   table { width:100%; border-collapse:collapse; font-size:13px; }
   th, td { text-align:left; padding:5px 4px; border-bottom:1px solid #2a3a52; }
-  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
   .ok { color:var(--ok); } .warn { color:var(--warn); } .bad { color:var(--bad); }
-  #progress { height:4px; background:var(--acc); width:0; transition:width .2s; border-radius:2px; }
+  #progress { height:4px; background:var(--acc); width:0; transition:width .2s; border-radius:2px; margin-top:6px; }
+  .seg button { padding:6px 12px; font-size:13px; background:#2a3a52; color:var(--fg); }
+  .seg button.on { background:var(--acc); color:#06121f; }
+  label { font-size:13px; color:var(--sub); }
 </style>
 </head>
 <body>
@@ -32,10 +36,13 @@
   <h1>JuiceSpec</h1>
   <button id="connect">Connect</button>
   <button id="measure" class="secondary" disabled>Measure now</button>
+  <button id="recal" class="secondary" disabled>Recalibrate (water)</button>
+  <button id="stored" class="secondary" disabled>Use stored blank</button>
 </header>
 <main>
   <div class="panel">
     <div id="state">Not connected. Android/desktop: Chrome. iPhone: open this page in the Bluefy browser.</div>
+    <div id="blank"></div>
     <div id="progress"></div>
   </div>
   <div class="panel">
@@ -44,36 +51,48 @@
     <div id="detail"></div>
   </div>
   <div class="panel">
-    <b>Absorbance of the last result</b>
-    <canvas id="result"></canvas>
-    <b>Live absorbance</b>
-    <canvas id="live"></canvas>
-    <div class="note">Points are the measured sensor channels. Lines and colour fill only guide the eye (no extra
-      spectral resolution); the colour shows wavelength, not the colour of the juice. 745/855 nm are near-infrared.
-      Absorbance is relative to the fixed blank stored in the device.</div>
+    <div class="row" style="justify-content:space-between">
+      <span class="seg row"><button id="srcResult" class="on">Last result</button><button id="srcLive">Live</button></span>
+      <span id="srcNote" class="note" style="margin:0"></span>
+    </div>
+    <b>1 · Absorbance (processed)</b>
+    <canvas id="absCanvas"></canvas>
+    <div class="row" style="justify-content:space-between">
+      <b>2 · Sample vs blank (light reaching the sensor)</b>
+      <label><input type="checkbox" id="logScale"> log scale</label>
+    </div>
+    <canvas id="sigCanvas"></canvas>
+    <div class="note">Chart 1: A = −log10[(S − D)/(W − D)] for each channel (S sample, D dark, W water of the blank in use).
+      Chart 2: S − D (colour) and W − D (grey) in counts; where the colour curve is lower, the juice absorbs. With the log
+      scale, the gap between the two curves is the absorbance of chart 1. Dashed: the stored water, shown when a new blank is in use.
+      Points are the 12 measured channels; lines only guide the eye and are never drawn across an invalid channel (×).
+      The colour shows wavelength, not the colour of the juice. 745/855 nm are near-infrared.</div>
   </div>
   <div class="panel">
-    <div class="row" style="justify-content:space-between;align-items:center">
+    <div class="row" style="justify-content:space-between">
       <b>History (stored only on this phone)</b>
       <span class="row"><button id="csv" class="secondary">Results CSV</button><button id="framescsv" class="secondary">Raw frames CSV</button><button id="clear" class="secondary">Clear</button></span>
     </div>
-    <table><thead><tr><th>Phone time</th><th>#</th><th>Result</th><th>Conc.</th><th>Match</th></tr></thead><tbody id="hist"></tbody></table>
+    <table><thead><tr><th>Phone time</th><th>#</th><th>Result</th><th>Conc.</th><th>Match</th><th>Blank</th></tr></thead><tbody id="hist"></tbody></table>
     <div class="note">The device does not store anything: only results received while connected are kept, here in
       the browser storage of this phone. Download the CSV files after each session. Times come from the phone clock;
-      "#" restarts at 1 when the device is switched on.</div>
+      "#" restarts at 1 when the device is switched on. Calibration rows hold the new dark and water means; their raw
+      frames are the 20 water frames.</div>
   </div>
 </main>
 <script>
-const SVC = '7e1c0001-5a3b-4c1d-9e2f-0a1b2c3d4e5f', STATUS = '7e1c0002-5a3b-4c1d-9e2f-0a1b2c3d4e5f',
-      LIVE = '7e1c0003-5a3b-4c1d-9e2f-0a1b2c3d4e5f', RESULT = '7e1c0004-5a3b-4c1d-9e2f-0a1b2c3d4e5f',
-      CMD = '7e1c0005-5a3b-4c1d-9e2f-0a1b2c3d4e5f', FRAMES = '7e1c0006-5a3b-4c1d-9e2f-0a1b2c3d4e5f';
+const U = n => `7e1c000${n}-5a3b-4c1d-9e2f-0a1b2c3d4e5f`;
+const SVC = U(1), STATUS = U(2), LIVE = U(3), RESULT = U(4), CMD = U(5), FRAMES = U(6), REF = U(7);
 const WL = [405,425,450,475,515,550,555,600,640,690,745,855];
-const STATES = ['ready / monitoring', 'capturing 20 frames'];
+const STATES = ['ready / monitoring', 'capturing 20 frames', 'calibrating: dark (LED off), then water'];
 const COLS = [[405,'#7828db'],[425,'#4a20dd'],[450,'#1558ff'],[475,'#00b6ed'],[515,'#23d340'],[550,'#9be21f'],
               [580,'#ffdf22'],[600,'#ff9c16'],[640,'#ed3528'],[690,'#a3283b'],[720,'#713747'],[745,'#777b86'],[855,'#a2a9b8']];
-const KEY = 'juicespec_history_v22';
+const KEY = 'juicespec_history_v22';   // same store as V2.2: the record format is a superset
 const $ = id => document.getElementById(id);
-let device, chars = {}, lastResultSeq = -1, lastLiveSeq = -1, liveBusy = false, queue = Promise.resolve();
+let device, chars = {}, lastResultSeq = -1, lastLiveSeq = -1, lastRefSeq = -1, liveBusy = false, queue = Promise.resolve();
+let ref = null;                 // blank in use, from the REF characteristic
+let live = null;                // {A, raw} latest live frame
+let source = 'result';          // which data the two charts show
 let history = JSON.parse(localStorage.getItem(KEY) || '[]');
 
 function q(fn) { queue = queue.then(fn).catch(e => console.warn(e)); return queue; }
@@ -81,46 +100,126 @@ function q(fn) { queue = queue.then(fn).catch(e => console.warn(e)); return queu
 function parseResult(text) {
   const r = {};
   for (const part of text.split(';')) { const i = part.indexOf('='); if (i > 0) r[part.slice(0, i)] = part.slice(i + 1); }
-  r.A = r.A ? r.A.split(',').map(Number) : [];
-  r.sdA = r.sdA ? r.sdA.split(',').map(Number) : [];
+  for (const k of ['A', 'sdA', 'dark', 'dnoise', 'water']) r[k] = r[k] ? r[k].split(',').map(Number) : [];
   return r;
 }
 
-function drawSpectrum(canvas, A) {
+// ------------------------------------------------------------------ charts
+function niceCeil(v) { if (!(v > 0)) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 2, 5, 10]) if (m * p >= v) return m * p; return 10 * p; }
+const fmt = v => Math.abs(v) >= 1000 ? (v / 1000).toFixed(v >= 10000 ? 0 : 1) + 'k' : Math.abs(v) >= 1 ? v.toFixed(0) : v.toFixed(2);
+
+// series: {v: number[12], ok: bool[12], style: 'grad' | 'ref' | 'dash', fill, mark, label}
+function plot(canvas, series, {yLabel, log = false, absorbance = false} = {}) {
   const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
   canvas.width = w * dpr; canvas.height = h * dpr;
   const g = canvas.getContext('2d'); g.scale(dpr, dpr); g.clearRect(0, 0, w, h);
-  const L = 40, R = 10, T = 10, B = 26, x = nm => L + (nm - 400) / 460 * (w - L - R);
-  const good = A.map(v => Number.isFinite(v));
-  const top = Math.max(0.2, Math.ceil(Math.max(0, ...A.filter(Number.isFinite)) * 12) / 10);
-  const y = v => h - B - Math.max(0, Math.min(v, top)) / top * (h - T - B);
-  g.strokeStyle = '#3a4a62'; g.fillStyle = '#9fb0c6'; g.font = '11px system-ui'; g.lineWidth = 1;
-  for (let k = 0; k <= 4; k++) { const v = top * k / 4; g.beginPath(); g.moveTo(L, y(v)); g.lineTo(w - R, y(v)); g.stroke(); g.fillText(v.toFixed(2), 4, y(v) + 4); }
+  const L = 44, R = 10, T = 12, B = 26, x = nm => L + (nm - 400) / 460 * (w - L - R);
+  const vals = series.flatMap(s => s.v.filter((v, i) => s.ok[i]));
+  let lo, hi;
+  if (log) {
+    const pos = vals.filter(v => v > 0);
+    hi = pos.length ? Math.pow(10, Math.ceil(Math.log10(Math.max(...pos) * 1.2))) : 1e5;
+    lo = pos.length ? Math.pow(10, Math.floor(Math.log10(Math.min(...pos) / 1.2))) : 10;
+    lo = Math.max(lo, 1); if (hi <= lo) hi = lo * 10;
+  } else if (absorbance) {
+    const mx = Math.max(0, ...vals), mn = Math.min(0, ...vals);
+    hi = Math.max(0.2, Math.ceil(mx * 1.2 * 10) / 10); lo = mn < 0 ? -Math.max(0.05, Math.ceil(-mn * 1.5 * 20) / 20) : 0;
+  } else { hi = niceCeil(Math.max(10, ...vals) * 1.1); lo = 0; }
+  const ty = log ? Math.log10 : v => v;
+  const y = v => h - B - (ty(Math.max(lo, Math.min(hi, v))) - ty(lo)) / (ty(hi) - ty(lo)) * (h - T - B);
+  g.font = '11px system-ui'; g.lineWidth = 1;
+  const ticks = [];
+  if (log) { for (let d = lo; d <= hi * 1.001; d *= 10) for (const m of [1, 2, 5]) if (d * m <= hi * 1.001) ticks.push(d * m); }
+  else for (let k = 0; k <= 4; k++) ticks.push(lo + (hi - lo) * k / 4);
+  for (const v of ticks) {
+    g.strokeStyle = (log && Math.abs(Math.log10(v) % 1) > 1e-6) ? '#253246' : '#3a4a62';
+    g.beginPath(); g.moveTo(L, y(v)); g.lineTo(w - R, y(v)); g.stroke();
+    g.fillStyle = '#9fb0c6'; g.fillText(absorbance ? v.toFixed(2) : fmt(v), 2, y(v) + 4);
+  }
+  if (absorbance && lo < 0) { g.strokeStyle = '#8091aa'; g.beginPath(); g.moveTo(L, y(0)); g.lineTo(w - R, y(0)); g.stroke(); }
+  g.fillStyle = '#9fb0c6';
   for (const nm of [400, 500, 600, 700, 800]) g.fillText(nm + '', x(nm) - 10, h - 8);
-  g.fillText('A', 4, T + 2); g.fillText('nm', w - 24, h - 8);
+  g.fillText(yLabel, L + 4, T); g.fillText('nm', w - 24, h - 8);
   const grad = g.createLinearGradient(x(405), 0, x(855), 0);
   for (const [nm, c] of COLS) grad.addColorStop((nm - 405) / 450, c);
-  let run = [];   // contiguous runs of valid channels only: never bridge an invalid channel
-  const flush = () => {
-    if (run.length > 1) {
-      g.beginPath(); g.moveTo(x(WL[run[0]]), y(0));
-      for (const i of run) g.lineTo(x(WL[i]), y(A[i]));
-      g.lineTo(x(WL[run[run.length - 1]]), y(0)); g.closePath(); g.fillStyle = grad; g.globalAlpha = .85; g.fill(); g.globalAlpha = 1;
-      g.beginPath(); run.forEach((i, k) => k ? g.lineTo(x(WL[i]), y(A[i])) : g.moveTo(x(WL[i]), y(A[i])));
-      g.strokeStyle = '#f4f7fc'; g.lineWidth = 1.6; g.stroke();
-    }
-    run = [];
-  };
-  A.forEach((v, i) => { if (good[i]) run.push(i); else flush(); }); flush();
-  A.forEach((v, i) => {
-    if (good[i]) { g.beginPath(); g.arc(x(WL[i]), y(v), 4, 0, 7); g.fillStyle = '#101722'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); }
-    else { g.fillStyle = '#ff6b6b'; g.fillText('×', x(WL[i]) - 3, h - B - 4); }
-  });
+  const base = y(absorbance ? 0 : lo);
+  let lx = w - R - 6;
+  for (const s of [...series].reverse()) {          // legend, right to left
+    if (!s.label) continue;
+    g.font = '11px system-ui'; const tw = g.measureText(s.label).width; lx -= tw;
+    g.fillStyle = '#c9d3e2'; g.fillText(s.label, lx, T + 2);
+    lx -= 22; g.beginPath(); g.moveTo(lx, T - 2); g.lineTo(lx + 16, T - 2);
+    g.setLineDash(s.style === 'dash' ? [4, 3] : []); g.strokeStyle = s.style === 'grad' ? grad : '#c9d3e2'; g.lineWidth = 2; g.stroke();
+    g.setLineDash([]); lx -= 12;
+  }
+  for (const s of series) {
+    let run = [];   // contiguous runs of valid channels only: never bridge an invalid channel
+    const flush = () => {
+      if (run.length > 1) {
+        if (s.fill) {
+          g.beginPath(); g.moveTo(x(WL[run[0]]), base);
+          for (const i of run) g.lineTo(x(WL[i]), y(s.v[i]));
+          g.lineTo(x(WL[run[run.length - 1]]), base); g.closePath();
+          g.fillStyle = grad; g.globalAlpha = s.style === 'grad' && series.length > 1 ? .35 : .85; g.fill(); g.globalAlpha = 1;
+        }
+        g.beginPath(); run.forEach((i, k) => k ? g.lineTo(x(WL[i]), y(s.v[i])) : g.moveTo(x(WL[i]), y(s.v[i])));
+        g.setLineDash(s.style === 'dash' ? [5, 4] : []);
+        g.strokeStyle = s.style === 'grad' ? (s.fill && series.length === 1 ? '#f4f7fc' : grad) : (s.style === 'dash' ? '#8091aa' : '#c9d3e2');
+        g.lineWidth = s.style === 'dash' ? 1.2 : 2; g.stroke(); g.setLineDash([]);
+      }
+      run = [];
+    };
+    s.v.forEach((v, i) => { if (s.ok[i]) run.push(i); else flush(); }); flush();
+    if (s.style === 'dash') continue;
+    s.v.forEach((v, i) => {
+      if (s.ok[i]) {
+        g.beginPath();
+        if (s.style === 'ref') g.rect(x(WL[i]) - 3, y(v) - 3, 6, 6); else g.arc(x(WL[i]), y(v), 4, 0, 7);
+        g.fillStyle = '#101722'; g.fill(); g.strokeStyle = s.style === 'ref' ? '#c9d3e2' : '#fff'; g.lineWidth = 1.5; g.stroke();
+      } else if (s.mark) { g.fillStyle = '#ff6b6b'; g.fillText('×', x(WL[i]) - 3, h - B - 4); }
+    });
+  }
 }
 
+const sub = (a, b) => a.map((v, i) => v - b[i]);
+const fin = a => a.map(v => Number.isFinite(v));
+
+// What the two charts show: the last result (with the blank in use when it arrived) or the live frame.
+function chartData() {
+  if (source === 'live') {
+    if (!live || !ref) return null;
+    return {A: live.A, S: sub(live.raw, ref.dark), W: sub(ref.water, ref.dark), ref, title: 'live (single frame)', cal: false};
+  }
+  const h = [...history].reverse().find(e => e.frames && e.ref);
+  if (!h) return null;
+  const r = parseResult(h.text), mean = WL.map((_, i) => h.frames.reduce((s, f) => s + f[i], 0) / h.frames.length);
+  if (r.kind === 'calibration')   // the new water and dark against the stored water and dark
+    return {A: r.A, S: sub(mean, r.dark.length === 12 ? r.dark : h.ref.dark), W: sub(h.ref.sWater, h.ref.sDark), ref: h.ref,
+            title: `calibration #${r.seq}`, cal: true};
+  return {A: r.A, S: sub(mean, h.ref.dark), W: sub(h.ref.water, h.ref.dark), ref: h.ref, title: `result #${r.seq}`, cal: false};
+}
+
+function redraw() {
+  const d = chartData(), log = $('logScale').checked;
+  $('srcNote').textContent = d ? d.title : (source === 'live' ? 'waiting for live data' : 'no result with raw frames yet');
+  if (!d) { plot($('absCanvas'), [{v: Array(12).fill(NaN), ok: Array(12).fill(false)}], {yLabel: 'A', absorbance: true});
+            plot($('sigCanvas'), [{v: Array(12).fill(NaN), ok: Array(12).fill(false)}], {yLabel: 'counts', log}); return; }
+  const okA = fin(d.A);
+  plot($('absCanvas'), [{v: d.A, ok: okA, style: 'grad', fill: true, mark: true}], {yLabel: d.cal ? 'A (new water vs stored)' : 'A', absorbance: true});
+  const pos = a => a.map(v => Number.isFinite(v) && v > 0);
+  const series = [];
+  if (!d.cal && d.ref.source === 1) series.push({v: sub(d.ref.sWater, d.ref.sDark), ok: pos(sub(d.ref.sWater, d.ref.sDark)), style: 'dash', label: 'stored water'});
+  series.push({v: d.W, ok: pos(d.W), style: 'ref', label: d.cal ? 'stored water' : (d.ref.source ? 'new water (blank)' : 'water (blank)')});
+  series.push({v: d.S, ok: d.cal ? pos(d.S) : d.S.map((v, i) => okA[i] && v > 0), style: 'grad', fill: !log, mark: true,
+               label: d.cal ? 'new water' : 'sample'});
+  plot($('sigCanvas'), series, {yLabel: 'counts', log});
+}
+
+// ------------------------------------------------------------------ results and history
 function showResult(r) {
   const j = $('juice'), c = $('conc'), d = $('detail');
   c.textContent = ''; d.textContent = ''; j.className = '';
+  const blank = r.blank ? ` Blank: ${r.blank}.` : '';
   if (r.kind === 'sample') {
     if (r.type === 'OK') {
       j.textContent = r.juice; j.className = 'ok';
@@ -128,41 +227,51 @@ function showResult(r) {
       c.textContent = {OK: `${conc.toFixed(dp)} ${r.unit}  ± ${Number(r.rmse).toFixed(dp)}`,
                        ABOVE_RANGE: 'above calibrated range', BELOW_RANGE: 'below calibrated range',
                        TOO_CONCENTRATED: 'too strong: dilute 1:1 and multiply by 2'}[r.conc_status] || 'concentration n/a';
-      d.textContent = `Spectral match ${r.angle}° (limit ${r.limit}°). ± is the calibration leave-one-out RMSE, not the total uncertainty.`;
+      d.textContent = `Spectral match ${r.angle}° to ${r.juice}` + (r.second ? `, next ${r.second} ${r.angle2}°` : '') +
+        ` (accept ≤ ${r.limit}°). ± is the calibration leave-one-out RMSE, not the total uncertainty.` + blank;
     } else {
       j.className = r.type === 'NOT_RECOGNISED' ? 'bad' : 'warn';
       j.textContent = {NOT_RECOGNISED: 'Not recognised', TOO_WEAK: 'Signal too weak', TOO_DARK: 'Too dark'}[r.type] || r.type;
-      d.textContent = {NOT_RECOGNISED: `Not a juice in the library (closest at ${r.angle}°).`,
-                       TOO_WEAK: 'Very dilute juice, or water with light drift.',
-                       TOO_DARK: 'Dilute 1:4 with water and measure again.'}[r.type] || '';
+      d.textContent = ({NOT_RECOGNISED: `Not a juice in the library (closest ${r.juice} at ${r.angle}°, limit ${r.limit}°).`,
+                        TOO_WEAK: 'Very dilute juice, or water with light drift.',
+                        TOO_DARK: 'Dilute 1:4 with water and measure again.'}[r.type] || '') + blank;
     }
     if (r.sat === '1') d.textContent += ' Sensor saturation flag set: result unreliable.';
   } else if (r.kind === 'water_check') {
     const off = Number(r.offset);
     j.textContent = 'Water check'; j.className = Math.abs(off) <= 0.02 ? 'ok' : 'warn';
     c.textContent = `offset ${off >= 0 ? '+' : ''}${off.toFixed(3)} A`;
-    d.textContent = `Light level ${(100 * Math.pow(10, -off)).toFixed(1)} % of the stored blank. The blank is fixed; this only measures drift.`;
-  } else if (r.kind === 'empty') { j.textContent = 'No sample?'; j.className = 'warn'; d.textContent = 'Brighter than the blank: cuvette missing or lid open.'; }
-  if (r.A.length === 12) drawSpectrum($('result'), r.A);
+    d.textContent = `Light level ${(100 * Math.pow(10, -off)).toFixed(1)} % of the ${r.blank || 'stored'} blank. This does not change the blank; use "Recalibrate" for that.`;
+  } else if (r.kind === 'empty') {
+    j.textContent = 'No sample?'; j.className = 'warn'; d.textContent = 'Brighter than the blank: cuvette missing or lid open.' + blank;
+  } else if (r.kind === 'calibration') {
+    const off = Number(r.offset), ok = r.status === 'OK';
+    j.textContent = ok ? 'Calibrated: new blank' : 'Calibration refused'; j.className = ok ? 'ok' : 'bad';
+    c.textContent = Number.isFinite(off) ? `new water vs stored: ${off >= 0 ? '+' : ''}${off.toFixed(3)} A` : '';
+    d.textContent = ok ? `Light level ${(100 * Math.pow(10, -off)).toFixed(1)} % of the stored blank. The new blank is used until the phone reconnects, "Use stored blank" is pressed or the device is switched off.`
+                       : `Reason: ${r.reason}. The device keeps the ${r.blank} blank.`;
+  }
 }
 
 function addHistory(r, text, frames) {
-  if (r.kind === 'none') return;
+  if (r.kind === 'none') return false;
   const last = history[history.length - 1];
-  if (last && last.text === text) return;            // same result read again after reconnecting
-  history.push({time: new Date().toISOString(), text, frames});
+  if (last && last.text === text) return false;      // same result read again after reconnecting
+  history.push({time: new Date().toISOString(), text, frames, ref});
   try { localStorage.setItem(KEY, JSON.stringify(history)); }
   catch (e) { alert('Phone storage full: download the CSV files and clear the history.'); }
   renderHistory();
+  return true;
 }
 
 function renderHistory() {
   $('hist').innerHTML = history.slice(-50).reverse().map(h => {
     const r = parseResult(h.text);
-    const res = r.kind === 'sample' ? (r.type === 'OK' ? r.juice : r.type) : r.kind;
+    const res = r.kind === 'sample' ? (r.type === 'OK' ? r.juice : r.type) : r.kind === 'calibration' ? `calibration ${r.status}` : r.kind;
     const conc = r.kind === 'sample' && r.type === 'OK' && r.conc_status === 'OK' ? `${Number(r.conc).toFixed(1)} ${r.unit}`
-               : r.kind === 'water_check' ? `offset ${r.offset}` : (r.conc_status || '');
-    return `<tr><td>${h.time.replace('T', ' ').slice(0, 19)}</td><td>${r.seq ?? ''}</td><td>${res}</td><td>${conc}</td><td>${r.angle ? r.angle + '°' : ''}</td></tr>`;
+               : (r.kind === 'water_check' || r.kind === 'calibration') ? `offset ${r.offset}` : (r.conc_status || '');
+    return `<tr><td>${h.time.replace('T', ' ').slice(0, 19)}</td><td>${r.seq ?? ''}</td><td>${res}</td><td>${conc}</td>` +
+           `<td>${r.angle ? r.angle + '°' : ''}</td><td>${r.blank ?? (h.ref ? '' : 'stored')}</td></tr>`;
   }).join('');
 }
 
@@ -174,21 +283,42 @@ function download(name, lines) {
 const esc = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
 
 function resultsCsv() {
-  const keys = ['kind','seq','type','juice','conc','conc_status','rmse','spread','unit','angle','limit','offset','range','sat','model'];
-  const head = ['phone_time', ...keys, ...WL.map(w => 'A_' + w), ...WL.map(w => 'sdA_' + w)];
+  const keys = ['kind','seq','blank','type','juice','conc','conc_status','rmse','spread','unit','angle','second','angle2','limit',
+                'offset','range','status','reason','sat','model'];
+  const lists = ['A', 'sdA', 'dark', 'dnoise', 'water'];
+  const head = ['phone_time', ...keys, ...lists.flatMap(k => WL.map(w => `${k}_${w}`)),
+                ...WL.map(w => 'blank_dark_' + w), ...WL.map(w => 'blank_water_' + w)];
   const rows = history.map(h => { const r = parseResult(h.text);
-    return [h.time, ...keys.map(k => r[k] ?? ''), ...WL.map((_, i) => r.A[i] ?? ''), ...WL.map((_, i) => r.sdA[i] ?? '')].map(esc).join(','); });
+    return [h.time, ...keys.map(k => r[k] ?? ''), ...lists.flatMap(k => WL.map((_, i) => r[k][i] ?? '')),
+            ...WL.map((_, i) => h.ref ? h.ref.dark[i] : ''), ...WL.map((_, i) => h.ref ? h.ref.water[i] : '')].map(esc).join(','); });
   download('juicespec_results', [head.join(','), ...rows]);
 }
 
 function framesCsv() {
-  const head = ['phone_time', 'seq', 'kind', 'device_result', 'frame', ...WL.map(w => 'raw_' + w)];
+  const head = ['phone_time', 'seq', 'kind', 'device_result', 'blank', 'frame', ...WL.map(w => 'raw_' + w)];
   const rows = [];
   for (const h of history) {
-    const r = parseResult(h.text), res = r.kind === 'sample' ? (r.type === 'OK' ? r.juice : r.type) : r.kind;
-    (h.frames || []).forEach((f, k) => rows.push([h.time, r.seq, r.kind, res, k + 1, ...f].map(esc).join(',')));
+    const r = parseResult(h.text), res = r.kind === 'sample' ? (r.type === 'OK' ? r.juice : r.type) : r.kind === 'calibration' ? r.status : r.kind;
+    (h.frames || []).forEach((f, k) => rows.push([h.time, r.seq, r.kind, res, r.blank ?? '', k + 1, ...f].map(esc).join(',')));
   }
   download('juicespec_frames', [head.join(','), ...rows]);
+}
+
+// ------------------------------------------------------------------ Bluetooth
+function showBlank() {
+  const b = $('blank');
+  if (!ref) { b.textContent = chars.status ? 'Blank: unknown (device firmware older than V2.3?)' : ''; b.className = 'warn'; return; }
+  if (ref.source === 0) { b.textContent = 'Blank: STORED (dark 2026-12-02, water 2026-12-04; the one the model was trained with)'; b.className = 'ok'; return; }
+  const cal = [...history].reverse().find(h => { const r = parseResult(h.text); return r.kind === 'calibration' && r.status === 'OK' && Number(r.seq) === ref.calSeq; });
+  b.textContent = `Blank: NEW, from calibration #${ref.calSeq}` + (cal ? ` at ${new Date(cal.time).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})}` : '') +
+                  '. Goes back to the stored blank when the phone reconnects.';
+  b.className = 'warn';
+}
+
+async function readRef() {
+  const v = await chars.ref.readValue(), f = k => Array.from({length: 12}, (_, i) => v.getFloat32(4 + 48 * k + 4 * i, true));
+  ref = {source: v.getUint8(0), seq: v.getUint8(1), calSeq: v.getUint16(2, true), dark: f(0), water: f(1), sDark: f(2), sWater: f(3)};
+  showBlank(); redraw();
 }
 
 async function readFrames() {
@@ -202,19 +332,24 @@ async function readResult() {
   const r = parseResult(text); showResult(r);
   let fr = r.kind !== 'none' ? await readFrames() : null;
   if (fr && String(fr.seq) !== r.seq) fr = null;     // frames of another capture: keep the result without frames
-  addHistory(r, text, fr ? fr.frames : null);
+  if (addHistory(r, text, fr ? fr.frames : null) && source === 'result') redraw();
+  showBlank();
 }
 
 async function readLive() {
-  const v = await chars.live.readValue(), A = [];
-  for (let i = 0; i < 12; i++) { const m = v.getInt16(24 + 2 * i, true); A.push(m === 0x7FFF ? NaN : m / 1000); }
-  drawSpectrum($('live'), A); liveBusy = false;
+  const v = await chars.live.readValue(), A = [], raw = [];
+  for (let i = 0; i < 12; i++) { raw.push(v.getUint16(2 * i, true)); const m = v.getInt16(24 + 2 * i, true); A.push(m === 0x7FFF ? NaN : m / 1000); }
+  live = {A, raw}; if (source === 'live') redraw();
 }
 
 function onStatus(v) {
-  const st = v.getUint8(0), prog = v.getUint8(1), rs = v.getUint16(2, true), ls = v.getUint16(4, true);
-  $('state').textContent = `Connected · ${STATES[st] || st} · fixed blank`;
-  $('progress').style.width = st === 1 ? `${prog / 20 * 100}%` : '0';
+  const st = v.getUint8(0), prog = v.getUint8(1), rs = v.getUint16(2, true), ls = v.getUint16(4, true), rf = v.getUint8(7);
+  $('state').textContent = `Connected · ${STATES[st] || st}`;
+  $('progress').style.width = st === 1 ? `${prog / 20 * 100}%` : st === 2 ? `${prog / 40 * 100}%` : '0';
+  $('measure').disabled = st !== 0;
+  $('recal').disabled = st !== 0 || !chars.ref;
+  $('stored').disabled = st !== 0 || !ref || ref.source === 0;
+  if (chars.ref && rf !== lastRefSeq) { lastRefSeq = rf; q(readRef).then(() => $('stored').disabled = st !== 0 || !ref || ref.source === 0); }
   if (rs !== lastResultSeq) { lastResultSeq = rs; q(readResult); }
   if (ls !== lastLiveSeq && !liveBusy) { lastLiveSeq = ls; liveBusy = true; q(readLive).finally(() => liveBusy = false); }
 }
@@ -222,28 +357,45 @@ function onStatus(v) {
 async function connect() {
   if (!navigator.bluetooth) { $('state').textContent = 'This browser has no Web Bluetooth. iPhone: use the Bluefy browser. Android/desktop: Chrome.'; return; }
   try {
-    device = device || await navigator.bluetooth.requestDevice({filters: [{services: [SVC]}], optionalServices: [SVC]});
-    device.addEventListener('gattserverdisconnected', () => {
-      $('state').textContent = 'Disconnected: results are NOT stored until you reconnect.'; $('measure').disabled = true;
-    });
+    if (!device) {
+      device = await navigator.bluetooth.requestDevice({filters: [{services: [SVC]}], optionalServices: [SVC]});
+      device.addEventListener('gattserverdisconnected', () => {
+        $('state').textContent = 'Disconnected: results are NOT stored until you reconnect. On reconnecting, the device goes back to the stored blank.';
+        for (const id of ['measure', 'recal', 'stored']) $(id).disabled = true;
+      });
+    }
     $('state').textContent = 'Connecting…';
     const server = await device.gatt.connect(), svc = await server.getPrimaryService(SVC);
+    chars = {};
     for (const [k, u] of [['status', STATUS], ['live', LIVE], ['result', RESULT], ['cmd', CMD], ['frames', FRAMES]])
       chars[k] = await svc.getCharacteristic(u);
+    try { chars.ref = await svc.getCharacteristic(REF); } catch (e) { chars.ref = null; ref = null; }
+    lastResultSeq = lastLiveSeq = lastRefSeq = -1;
     chars.status.addEventListener('characteristicvaluechanged', e => onStatus(e.target.value));
     await chars.status.startNotifications();
     onStatus(await chars.status.readValue());
-    $('measure').disabled = false;
+    showBlank();
   } catch (e) { $('state').textContent = 'Connection failed: ' + e.message; }
 }
 
+const send = cmd => q(() => chars.cmd.writeValue(new TextEncoder().encode(cmd)));
 $('connect').onclick = connect;
-$('measure').onclick = () => q(() => chars.cmd.writeValue(new TextEncoder().encode('MEASURE')));
+$('measure').onclick = () => send('MEASURE');
+$('recal').onclick = () => {
+  if (confirm('Recalibrate with new water?\n\n1. Put a cuvette of clean water in the holder and close the lid.\n2. Press OK. It takes about 40 s; the LED is off for the first half (dark).\n\nThe new blank is refused if it does not look like water. It is used until the phone reconnects.'))
+    send('CAL');
+};
+$('stored').onclick = () => send('FIXED');
+const setSource = s => { source = s; $('srcResult').classList.toggle('on', s === 'result'); $('srcLive').classList.toggle('on', s === 'live'); redraw(); };
+$('srcResult').onclick = () => setSource('result');
+$('srcLive').onclick = () => setSource('live');
+$('logScale').onchange = redraw;
+window.addEventListener('resize', redraw);
 $('csv').onclick = resultsCsv;
 $('framescsv').onclick = framesCsv;
-$('clear').onclick = () => { if (confirm('Delete the history stored on this phone? Download the CSV files first: the device keeps no copy.')) { history = []; localStorage.removeItem(KEY); renderHistory(); } };
+$('clear').onclick = () => { if (confirm('Delete the history stored on this phone? Download the CSV files first: the device keeps no copy.')) { history = []; localStorage.removeItem(KEY); renderHistory(); redraw(); } };
 renderHistory();
-drawSpectrum($('result'), Array(12).fill(NaN)); drawSpectrum($('live'), Array(12).fill(NaN));
+redraw();
 </script>
 </body>
 </html>

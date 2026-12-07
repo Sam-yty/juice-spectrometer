@@ -234,7 +234,7 @@ def write_header(model, path):
         L.append('  {' + ', '.join(items) + '},')
     rs = model['ref']
     L += ['};',
-          f"// Fixed blank used on the device (no blank is measured): dark {model['meta']['dark']} "
+          f"// Stored blank, the device default (a new one can be measured from the phone, RAM only): dark {model['meta']['dark']} "
           f"({model['meta']['dark_time']}), water {model['meta']['water']} ({model['meta']['water_time']}).",
           'static const RefStats FIXED_REF = {'] + \
          [f"  {{{', '.join(repr(float(v)) for v in rs[k])}}}," for k in ('dark_mean', 'dark_noise', 'dark_max', 'water_mean', 'water_max')] + \

@@ -12,8 +12,8 @@ desktop computer. On an iPhone, open it in the free **Bluefy** browser, because 
 | Path | Contents |
 |---|---|
 | `AS7343_Lab/` | Firmware V1.2 for PC data collection with `collect.py`. All of the data in `data/` was taken with V1.x. |
-| `AS7343_Standalone/` | Firmware V2.2 for standalone use. It detects a cuvette automatically, shows the result on the LCD and sends it over Bluetooth LE. `model.h` is generated. |
-| `phone_app/index.html` | Web Bluetooth page. It shows the live and result spectra and stores the results and raw frames on the phone (CSV export). |
+| `AS7343_Standalone/` | Firmware V2.3 for standalone use. It detects a cuvette automatically, shows the result on the LCD and sends it over Bluetooth LE. Blank: the stored one by default, or a new water blank on request from the phone. `model.h` is generated. |
+| `phone_app/index.html` | Web Bluetooth page. It shows the absorbance and the sample-versus-blank signal (last result or live), can trigger a recalibration, and stores the results and raw frames on the phone (CSV export). |
 | `collect.py` | PC acquisition: dark, water and sample captures. It writes `data/<session>/frames.csv`. |
 | `onboard_model.py` | Trains and evaluates the on-board algorithm with leave-one-out, and writes `model.h` and `model.json`. |
 | `analyse_*.py`, `evaluate_discrimination.py`, `identify_unknown.py`, `plot_*.py` | Offline analysis. |
@@ -39,10 +39,12 @@ concentration comes from per-juice quadratic calibration curves at 4–5 wavelen
 * Training and validation data come from one stock bottle per juice (apple, pineapple, orange, blackcurrant).
   The leave-one-out figures are therefore optimistic: an orange juice measured on another day was identified
   correctly, but its concentration read about 35 % instead of 100 %.
-* Firmware V2.2 and the phone app compile and pass syntax checks, but have **not yet been tested on the
-  hardware**. Its detection thresholds are provisional.
-* V2.2 uses a fixed blank (dark and water references from 2026-12-02 and 2026-12-04). Water measured on another
-  day read between −0.014 and +0.002 AU against it.
+* The on-board algorithm passes its self-test on the board (8/8 vectors identical to the Python reference).
+  Firmware V2.3 and the phone app have **not yet been tested together on the hardware**; the detection and
+  recalibration thresholds are provisional.
+* By default the device uses a stored blank (dark and water references from 2026-12-02 and 2026-12-04, the ones
+  the model was trained with). Water measured on another day read between −0.014 and +0.002 AU against it. A new
+  water blank can be measured from the phone; it lasts until the phone reconnects.
 
 ## Data
 
