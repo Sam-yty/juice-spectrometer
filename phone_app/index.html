@@ -109,11 +109,12 @@ function niceCeil(v) { if (!(v > 0)) return 1; const p = Math.pow(10, Math.floor
 const fmt = v => Math.abs(v) >= 1000 ? (v / 1000).toFixed(v >= 10000 ? 0 : 1) + 'k' : Math.abs(v) >= 1 ? v.toFixed(0) : v.toFixed(2);
 
 // series: {v: number[12], ok: bool[12], style: 'grad' | 'ref' | 'dash', fill, mark, label}
-function plot(canvas, series, {yLabel, log = false, absorbance = false} = {}) {
+// hlines: dashed horizontal reference lines [{v, label}]
+function plot(canvas, series, {yLabel, yTitle = '', log = false, absorbance = false, hlines = []} = {}) {
   const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
   canvas.width = w * dpr; canvas.height = h * dpr;
   const g = canvas.getContext('2d'); g.scale(dpr, dpr); g.clearRect(0, 0, w, h);
-  const L = 44, R = 10, T = 12, B = 26, x = nm => L + (nm - 400) / 460 * (w - L - R);
+  const L = 58, R = 10, T = 12, B = 34, x = nm => L + (nm - 400) / 460 * (w - L - R);
   const vals = series.flatMap(s => s.v.filter((v, i) => s.ok[i]));
   let lo, hi;
   if (log) {
@@ -134,12 +135,21 @@ function plot(canvas, series, {yLabel, log = false, absorbance = false} = {}) {
   for (const v of ticks) {
     g.strokeStyle = (log && Math.abs(Math.log10(v) % 1) > 1e-6) ? '#253246' : '#3a4a62';
     g.beginPath(); g.moveTo(L, y(v)); g.lineTo(w - R, y(v)); g.stroke();
-    g.fillStyle = '#9fb0c6'; g.fillText(absorbance ? v.toFixed(2) : fmt(v), 2, y(v) + 4);
+    g.fillStyle = '#9fb0c6'; g.fillText(absorbance ? v.toFixed(2) : fmt(v), 16, y(v) + 4);
   }
   if (absorbance && lo < 0) { g.strokeStyle = '#8091aa'; g.beginPath(); g.moveTo(L, y(0)); g.lineTo(w - R, y(0)); g.stroke(); }
+  for (const hl of hlines) {
+    if (hl.v > hi || hl.v < lo) continue;
+    g.strokeStyle = '#f2c14e'; g.setLineDash([3, 4]); g.lineWidth = 1;
+    g.beginPath(); g.moveTo(L, y(hl.v)); g.lineTo(w - R, y(hl.v)); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#f2c14e'; g.fillText(hl.label, w - R - g.measureText(hl.label).width - 2, y(hl.v) - 3);
+  }
   g.fillStyle = '#9fb0c6';
-  for (const nm of [400, 500, 600, 700, 800]) g.fillText(nm + '', x(nm) - 10, h - 8);
-  g.fillText(yLabel, L + 4, T); g.fillText('nm', w - 24, h - 8);
+  for (const nm of [400, 500, 600, 700, 800]) g.fillText(nm + '', x(nm) - 10, h - 18);
+  g.fillText('Wavelength (nm)', L + (w - L - R) / 2 - 40, h - 4);
+  if (yTitle) { g.save(); g.translate(11, T + (h - T - B) / 2); g.rotate(-Math.PI / 2);
+                g.fillText(yTitle, -g.measureText(yTitle).width / 2, 0); g.restore(); }
+  g.fillText(yLabel, L + 4, T);
   const grad = g.createLinearGradient(x(405), 0, x(855), 0);
   for (const [nm, c] of COLS) grad.addColorStop((nm - 405) / 450, c);
   const base = y(absorbance ? 0 : lo);
@@ -202,17 +212,21 @@ function chartData() {
 function redraw() {
   const d = chartData(), log = $('logScale').checked;
   $('srcNote').textContent = d ? d.title : (source === 'live' ? 'waiting for live data' : 'no result with raw frames yet');
-  if (!d) { plot($('absCanvas'), [{v: Array(12).fill(NaN), ok: Array(12).fill(false)}], {yLabel: 'A', absorbance: true});
-            plot($('sigCanvas'), [{v: Array(12).fill(NaN), ok: Array(12).fill(false)}], {yLabel: 'counts', log}); return; }
+  const absOpt = {yLabel: '', yTitle: 'Absorbance A', absorbance: true,
+                  hlines: [{v: 2.0, label: 'above: not used'}]};
+  const sigOpt = {yLabel: '', yTitle: 'Signal S−D (counts)', log};
+  if (!d) { plot($('absCanvas'), [{v: Array(12).fill(NaN), ok: Array(12).fill(false)}], absOpt);
+            plot($('sigCanvas'), [{v: Array(12).fill(NaN), ok: Array(12).fill(false)}], sigOpt); return; }
   const okA = fin(d.A);
-  plot($('absCanvas'), [{v: d.A, ok: okA, style: 'grad', fill: true, mark: true}], {yLabel: d.cal ? 'A (new water vs stored)' : 'A', absorbance: true});
+  plot($('absCanvas'), [{v: d.A, ok: okA, style: 'grad', fill: true, mark: true}],
+       d.cal ? {...absOpt, yLabel: 'new water vs stored blank', hlines: []} : absOpt);
   const pos = a => a.map(v => Number.isFinite(v) && v > 0);
   const series = [];
   if (!d.cal && d.ref.source === 1) series.push({v: sub(d.ref.sWater, d.ref.sDark), ok: pos(sub(d.ref.sWater, d.ref.sDark)), style: 'dash', label: 'stored water'});
   series.push({v: d.W, ok: pos(d.W), style: 'ref', label: d.cal ? 'stored water' : (d.ref.source ? 'new water (blank)' : 'water (blank)')});
   series.push({v: d.S, ok: d.cal ? pos(d.S) : d.S.map((v, i) => okA[i] && v > 0), style: 'grad', fill: !log, mark: true,
                label: d.cal ? 'new water' : 'sample'});
-  plot($('sigCanvas'), series, {yLabel: 'counts', log});
+  plot($('sigCanvas'), series, sigOpt);
 }
 
 // ------------------------------------------------------------------ results and history
@@ -221,20 +235,28 @@ function showResult(r) {
   c.textContent = ''; d.textContent = ''; j.className = '';
   const blank = r.blank ? ` Blank: ${r.blank}.` : '';
   if (r.kind === 'sample') {
+    const state = r.state === 'turbid' ? 'turbid (freshly stirred / cloudy)' : r.state === 'clear' ? 'clear (settled or clear juice)' : '';
     if (r.type === 'OK') {
-      j.textContent = r.juice; j.className = 'ok';
+      j.textContent = r.juice + (r.state === 'turbid' ? ' · turbid' : r.state === 'clear' ? ' · clear' : ''); j.className = 'ok';
       const dp = Number(r.rmse) < 1 ? 1 : 0, conc = Number(r.conc);
       c.textContent = {OK: `${conc.toFixed(dp)} ${r.unit}  ± ${Number(r.rmse).toFixed(dp)}`,
                        ABOVE_RANGE: 'above calibrated range', BELOW_RANGE: 'below calibrated range',
-                       TOO_CONCENTRATED: 'too strong: dilute 1:1 and multiply by 2'}[r.conc_status] || 'concentration n/a';
-      d.textContent = `Spectral match ${r.angle}° to ${r.juice}` + (r.second ? `, next ${r.second} ${r.angle2}°` : '') +
+                       TOO_CONCENTRATED: 'too strong: 1 part juice + 1 part water, then multiply by 2'}[r.conc_status] || 'concentration n/a';
+      d.textContent = (state ? `State: ${state}. ` : '') + `Spectral match ${r.angle}° to ${r.class || r.juice}` +
+        (r.ratio && r.ratio !== 'nan' ? `, A475/A550 = ${r.ratio}` : '') + (r.second ? `, next ${r.second} ${r.angle2}°` : '') +
         ` (accept ≤ ${r.limit}°). ± is the calibration leave-one-out RMSE, not the total uncertainty.` + blank;
     } else {
       j.className = r.type === 'NOT_RECOGNISED' ? 'bad' : 'warn';
-      j.textContent = {NOT_RECOGNISED: 'Not recognised', TOO_WEAK: 'Signal too weak', TOO_DARK: 'Too dark'}[r.type] || r.type;
-      d.textContent = ({NOT_RECOGNISED: `Not a juice in the library (closest ${r.juice} at ${r.angle}°, limit ${r.limit}°).`,
+      j.textContent = {NOT_RECOGNISED: 'Not recognised', TOO_WEAK: 'Signal too weak', TOO_DARK: 'Too dark: dilute ×5',
+                       AMBIGUOUS: 'Dilute ×5'}[r.type] || r.type;
+      d.textContent = ({NOT_RECOGNISED: `Not a juice in the library (closest ${r.class || r.juice} at ${r.angle}°, limit ${r.limit}°).`,
                         TOO_WEAK: 'Very dilute juice, or water with light drift.',
-                        TOO_DARK: 'Dilute 1:4 with water and measure again.'}[r.type] || '') + blank;
+                        TOO_DARK: 'Fewer than 5 of the 9 channels 425–690 nm have A ≤ 2 (see the dashed line in chart 1), ' +
+                                  'so the type cannot be judged. Mix 1 part juice + 4 parts water, measure again and ' +
+                                  'multiply the concentration by 5.',
+                        AMBIGUOUS: `Looks like pineapple or orange (${state || r.state}), but A(475 nm) is too high to tell them apart ` +
+                                   '(the 475/550 ratio needs A475 ≤ 3). Mix 1 part juice + 4 parts water, measure again and ' +
+                                   'multiply the concentration by 5.'}[r.type] || '') + blank;
     }
     if (r.sat === '1') d.textContent += ' Sensor saturation flag set: result unreliable.';
   } else if (r.kind === 'water_check') {
@@ -267,7 +289,7 @@ function addHistory(r, text, frames) {
 function renderHistory() {
   $('hist').innerHTML = history.slice(-50).reverse().map(h => {
     const r = parseResult(h.text);
-    const res = r.kind === 'sample' ? (r.type === 'OK' ? r.juice : r.type) : r.kind === 'calibration' ? `calibration ${r.status}` : r.kind;
+    const res = r.kind === 'sample' ? (r.type === 'OK' ? r.juice + (r.state ? ` (${r.state})` : '') : r.type) : r.kind === 'calibration' ? `calibration ${r.status}` : r.kind;
     const conc = r.kind === 'sample' && r.type === 'OK' && r.conc_status === 'OK' ? `${Number(r.conc).toFixed(1)} ${r.unit}`
                : (r.kind === 'water_check' || r.kind === 'calibration') ? `offset ${r.offset}` : (r.conc_status || '');
     return `<tr><td>${h.time.replace('T', ' ').slice(0, 19)}</td><td>${r.seq ?? ''}</td><td>${res}</td><td>${conc}</td>` +
@@ -283,7 +305,7 @@ function download(name, lines) {
 const esc = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
 
 function resultsCsv() {
-  const keys = ['kind','seq','blank','type','juice','conc','conc_status','rmse','spread','unit','angle','second','angle2','limit',
+  const keys = ['kind','seq','blank','type','juice','state','class','ratio','conc','conc_status','rmse','spread','unit','angle','second','angle2','limit',
                 'offset','range','status','reason','sat','model'];
   const lists = ['A', 'sdA', 'dark', 'dnoise', 'water'];
   const head = ['phone_time', ...keys, ...lists.flatMap(k => WL.map(w => `${k}_${w}`)),

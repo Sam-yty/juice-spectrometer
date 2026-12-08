@@ -1,0 +1,16 @@
+Flags written 2026-12-08 (see data/capture_flags.csv for all sessions). frames.csv is unchanged.
+ok_fresh / ok_stirred: measured right after mixing. settled_confirmed: a stirred repeat reads clearly higher.
+settled_suspected: not re-measured, but probably low for the same reason. superseded: replaced by a later repeat.
+unknown_mixing: mixing state not recorded. not_affected_clear: clear juice, settling not relevant.
+Water reference in all 12-08 sessions after 12:29 = the 12:29 water (20261208_122809_469154 C0001); dark = 12-02 R_DARK.
+
+C0002  B_011           100%  not_affected_clear  fit=yes     Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+C0003  B_013            80%  not_affected_clear  fit=yes     Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+C0004  B_014            70%  not_affected_clear  fit=yes     Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+C0005  B_15             60%  not_affected_clear  fit=yes     Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+C0006  B_012            90%  not_affected_clear  fit=yes     Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+C0007  B_016            50%  not_affected_clear  fit=yes     Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+C0008  B_017            40%  not_affected_clear  fit=yes     Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+C0009  B_018            30%  not_affected_clear  fit=yes     Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+C0010  B_019            20%  not_affected_clear  fit=yes     Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+C0011  B_020            10%  not_affected_clear  fit=yes     Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.

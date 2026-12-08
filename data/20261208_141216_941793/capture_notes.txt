@@ -1,0 +1,17 @@
+Flags written 2026-12-08 (see data/capture_flags.csv for all sessions). frames.csv is unchanged.
+ok_fresh / ok_stirred: measured right after mixing. settled_confirmed: a stirred repeat reads clearly higher.
+settled_suspected: not re-measured, but probably low for the same reason. superseded: replaced by a later repeat.
+unknown_mixing: mixing state not recorded. not_affected_clear: clear juice, settling not relevant.
+Water reference in all 12-08 sessions after 12:29 = the 12:29 water (20261208_122809_469154 C0001); dark = 12-02 R_DARK.
+
+C0001  Pineapple_011   100%  settled_suspected   fit=no      Not stirred again before measuring; not re-measured. Stirred repeats of 20-40% read 3-22% higher (more in red), so this value is probably low. Also above range (A>1.5 at most channels).
+C0002  Pineapple_020    10%  ok_fresh            fit=yes     Measured right after preparation; agrees within 1% with the stirred repeat 143554:C0002.
+C0003  Pineapple_012    90%  settled_suspected   fit=no      Not re-measured stirred; probably low. Above range.
+C0004  Pineapple_013    80%  superseded          fit=no      Stirred repeat 143554:C0009 reads only 0.5-2% higher: little settling. Superseded by it.
+C0005  Pineapple_014    70%  settled_confirmed   fit=no      Stirred repeat 143554:C0008 reads 2-4% higher (small). Superseded by it.
+C0006  Pineapple_015    60%  superseded          fit=no      Superseded by the two stirred repeats 143554:C0001 and C0007, which agree with each other within 1.7%. This first reading was 1-5% higher than them; the cause is unknown.
+C0007  Pineapple_016    50%  settled_confirmed   fit=no      Stirred repeat 143554:C0006 reads 6-13% higher (more in red).
+C0008  Pineapple_017    40%  settled_confirmed   fit=no      Stirred repeat 143554:C0005 reads 8-18% higher (450 nm +9%, 690 nm +18%).
+C0009  Pineapple_018    30%  settled_confirmed   fit=no      Stirred repeat 143554:C0004 reads 3-10% higher.
+C0010  Pineapple_019    20%  settled_confirmed   fit=no      Stirred repeat 143554:C0003 reads 13-22% higher.
+C0011  Pineapple_020    10%  settled_confirmed   fit=no      Same tube as C0002, 16 min later without stirring: 4-7% lower (more in red). The stirred repeat 143554:C0002 restores the C0002 value.

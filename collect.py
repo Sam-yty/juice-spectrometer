@@ -109,7 +109,7 @@ def main():
     from serial.tools import list_ports
     parser=argparse.ArgumentParser()
     parser.add_argument('--port')
-    parser.add_argument('--frames',type=int,default=20)
+    parser.add_argument('--frames',type=int,default=5)
     parser.add_argument('--fixed-y', action='store_true', help='Fix raw-count plot at 0 to --ymax')
     parser.add_argument('--ymax', type=float, default=None, help='Raw-count upper limit; implies fixed Y mode (default with --fixed-y: 10000)')
     parser.add_argument('--fresh-calibration',action='store_true',help='Start without reusing saved dark/water references')

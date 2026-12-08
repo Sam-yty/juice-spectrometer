@@ -1,4 +1,4 @@
-// AS7343_STANDALONE_V2.3 -- automatic juice analyser: no buttons, no PC, results to a phone over Bluetooth.
+// AS7343_STANDALONE_V2.4 -- automatic juice analyser: no buttons, no PC, results to a phone over Bluetooth.
 // Insert a cuvette and close the lid: when the reading has changed and is stable again, 20 frames are
 // captured; the LCD shows the absorbance spectrum, juice type and concentration, and the result plus all
 // 20 raw frames are sent over Bluetooth LE to the phone page (phone_app/index.html), which stores them.
@@ -15,6 +15,9 @@
 //    button (command FIXED) is pressed, or the power is switched off. Never written to flash.
 //  * Inserting water at any time shows a "WATER CHECK" with the apparent absorbance offset against the
 //    blank in use; this does not change the blank.
+//
+// Analysis (V2.4, see juice_algo.h / onboard_model.py): class = juice + state (clear = settled/clear juice,
+// turbid = freshly stirred, cloudy juice), pineapple vs orange by A(475)/A(550); then the concentration.
 //
 // Based on AS7343_Lab V1.2 (same sensor settings and PC protocol).
 // Hardware: Nano 33 BLE Sense Rev2, Adafruit AS7343, Waveshare ST7789 240x280 LCD, white LED module.
@@ -34,7 +37,7 @@
 #include <ArduinoBLE.h>
 #include "juice_algo.h"
 
-const char FW_VERSION[] = "AS7343_STANDALONE_V2.3";
+const char FW_VERSION[] = "AS7343_STANDALONE_V2.4";
 const as7343_gain_t GAIN_SETTING = AS7343_GAIN_256X;
 const uint8_t ATIME_SETTING = 99;
 const uint16_t ASTEP_SETTING = 599;
@@ -173,7 +176,7 @@ void bleInit() {
   bleSvc.addCharacteristic(bleFrames); bleSvc.addCharacteristic(bleCmd); bleSvc.addCharacteristic(bleRef);
   BLE.addService(bleSvc);
   BLE.setEventHandler(BLEConnected, onBleConnected);
-  const char *hello = "kind=none;fw=AS7343_STANDALONE_V2.3";
+  const char *hello = "kind=none;fw=AS7343_STANDALONE_V2.4";
   bleResult.writeValue((const uint8_t *)hello, strlen(hello));
   bleOk = true;
   bleSendRef();
@@ -371,21 +374,28 @@ void analyseCapture() {
   } else {
     JuiceResult res; juicePredict(A, res);
     char s[64];
+    const char *stateTxt = res.state == 1 ? "turbid (stirred)" : "clear";
     if (res.typeStatus == TYPE_OK) {
-      drawText(8, 4, 3, ST77XX_GREEN, CLASS_NAMES[res.cls]);
+      drawText(8, 4, 3, ST77XX_GREEN, JUICE_NAMES[res.juice]);
       double rmse = CONC_LOO_RMSE[res.cls]; int dp = rmse < 1 ? 1 : 0;
       switch (res.concStatus) {
-        case CONC_OK: snprintf(s, sizeof(s), "%.*f %% v/v", dp, res.conc); drawText(8, 34, 3, ST77XX_WHITE, s);
-          snprintf(s, sizeof(s), "+/- %.*f (calibration)  match %.1f deg", dp, rmse, res.angle); break;
+        case CONC_OK: snprintf(s, sizeof(s), "%.*f %%", dp, res.conc); drawText(8, 34, 3, ST77XX_WHITE, s);
+          snprintf(s, sizeof(s), "%s  +/- %.*f  match %.1f deg", stateTxt, dp, rmse, res.angle); break;
         case CONC_ABOVE_RANGE: snprintf(s, sizeof(s), "> %.0f %%", CONC_MAX[res.cls]); drawText(8, 34, 3, ST77XX_YELLOW, s);
-          snprintf(s, sizeof(s), "above calibrated range; match %.1f deg", res.angle); break;
-        case CONC_BELOW_RANGE: snprintf(s, sizeof(s), "< %.*f %%", dp, CONC_MIN[res.cls]); drawText(8, 34, 3, ST77XX_YELLOW, s);
-          snprintf(s, sizeof(s), "below calibrated range; match %.1f deg", res.angle); break;
-        case CONC_TOO_CONCENTRATED: drawText(8, 34, 2, ST77XX_YELLOW, "Too strong: dilute 1:1");
-          snprintf(s, sizeof(s), "then multiply result by 2; match %.1f deg", res.angle); break;
-        default: drawText(8, 34, 2, ST77XX_YELLOW, "Concentration n/a"); s[0] = 0;
+          snprintf(s, sizeof(s), "%s  above calibrated range", stateTxt); break;
+        case CONC_BELOW_RANGE: snprintf(s, sizeof(s), "< %.0f %%", CONC_MIN[res.cls]); drawText(8, 34, 3, ST77XX_YELLOW, s);
+          snprintf(s, sizeof(s), "%s  below calibrated range", stateTxt); break;
+        case CONC_TOO_CONCENTRATED: drawText(8, 34, 2, ST77XX_YELLOW, "Too strong");
+          snprintf(s, sizeof(s), "1 juice + 1 water, result x2 (%s)", res.state == 1 ? "turbid" : "clear"); break;
+        default: drawText(8, 34, 2, ST77XX_YELLOW, "Concentration n/a"); snprintf(s, sizeof(s), "%s", stateTxt);
       }
       drawText(8, 62, 1, 0xBDF7, s);
+    } else if (res.typeStatus == TYPE_AMBIGUOUS) {
+      drawText(8, 4, 3, ST77XX_YELLOW, "DILUTE x5");
+      drawText(8, 34, 2, ST77XX_WHITE, "1 juice + 4 water");
+      snprintf(s, sizeof(s), "Pineapple/orange? 475 nm too dark");
+      drawText(8, 54, 1, 0xBDF7, s);
+      drawText(8, 64, 1, 0xBDF7, "Measure again, multiply result by 5.");
     } else if (res.typeStatus == TYPE_NOT_RECOGNISED) {
       drawText(8, 4, 3, ST77XX_RED, "NOT KNOWN");
       snprintf(s, sizeof(s), "closest %s (%.1f deg > %.1f)", CLASS_NAMES[res.cls], res.angle, ANGLE_REJECT_DEG);
@@ -395,15 +405,17 @@ void analyseCapture() {
       drawText(8, 40, 1, ST77XX_WHITE, "Very dilute juice, or water with light drift.");
     } else {
       drawText(8, 4, 3, ST77XX_YELLOW, "TOO DARK");
-      drawText(8, 40, 2, ST77XX_WHITE, "Dilute 1:4, measure again");
+      drawText(8, 34, 2, ST77XX_WHITE, "1 juice + 4 water");
+      drawText(8, 54, 1, 0xBDF7, "Measure again, multiply result by 5.");
     }
     snprintf(s, sizeof(s), "%s%s", sat ? "SATURATION FLAG " : "", stored);
     drawText(8, 76, 1, ST77XX_RED, s);
-    static const char *TS[] = {"OK", "NOT_RECOGNISED", "TOO_WEAK", "TOO_DARK"};
+    static const char *TS[] = {"OK", "NOT_RECOGNISED", "TOO_WEAK", "TOO_DARK", "AMBIGUOUS"};
     static const char *CS[] = {"OK", "ABOVE_RANGE", "BELOW_RANGE", "TOO_CONCENTRATED", "NA"};
-    snprintf(b, sizeof(b), "kind=sample;seq=%u;blank=%s;type=%s;juice=%s;angle=%.2f;second=%s;angle2=%.2f;limit=%.2f;"
-             "conc_status=%s;conc=%.2f;rmse=%.2f;spread=%.2f;unit=%% v/v;sat=%d;model=%08lX",
-             captureNo + 1, blankName(), TS[res.typeStatus], res.cls >= 0 ? CLASS_NAMES[res.cls] : "-", res.angle,
+    snprintf(b, sizeof(b), "kind=sample;seq=%u;blank=%s;type=%s;juice=%s;state=%s;class=%s;ratio=%.3f;angle=%.2f;second=%s;"
+             "angle2=%.2f;limit=%.2f;conc_status=%s;conc=%.2f;rmse=%.2f;spread=%.2f;unit=%%;sat=%d;model=%08lX",
+             captureNo + 1, blankName(), TS[res.typeStatus], res.juice >= 0 ? JUICE_NAMES[res.juice] : "-",
+             res.state >= 0 ? STATE_NAMES[res.state] : "-", res.cls >= 0 ? CLASS_NAMES[res.cls] : "-", res.ratio, res.angle,
              res.second >= 0 ? CLASS_NAMES[res.second] : "-", res.angle2, ANGLE_REJECT_DEG,
              CS[res.concStatus], res.conc, res.cls >= 0 ? CONC_LOO_RMSE[res.cls] : NAN, res.spread, sat,
              (unsigned long)MODEL_ID);
@@ -565,6 +577,7 @@ void runCommand(const char *c) {
       bool ok = juiceSelfTestOne(t, r); pass += ok;
       Serial.print("SELFTEST,"); Serial.print(SELFTEST[t].name); Serial.print(ok ? ",PASS," : ",FAIL,");
       Serial.print(r.typeStatus); Serial.print(','); Serial.print(r.cls); Serial.print(','); Serial.print(r.angle, 6);
+      Serial.print(','); Serial.print(r.ratio, 6);
       Serial.print(','); Serial.print(r.concStatus); Serial.print(','); Serial.println(r.conc, 6);
     }
     Serial.print("SELFTEST_END,"); Serial.print(pass); Serial.print(','); Serial.println(N_SELFTEST);

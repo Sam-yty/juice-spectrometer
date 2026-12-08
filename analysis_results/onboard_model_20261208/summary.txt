@@ -1,0 +1,13 @@
+model_id 0x3C440460; classes ['Apple (clear)', 'Pineapple (clear)', 'Orange (clear)', 'Blackcurrant (clear)', 'Pineapple (turbid)', 'Orange (turbid)']; centroid n [9, 8, 9, 10, 10, 4]
+reject threshold 14.49 deg (1.25 x max LOO own-class angle (11.589 deg))
+ratio thresholds: clear: thr 1.761 pineapple above; P [1.9088066506963044, 2.0189701195471037, 7] O [1.542438162792646, 1.6130178566698308, 10] gap +0.296; turbid: thr 1.294 pineapple below; P [1.2211344781809201, 1.263584726190703, 10] O [1.324549962731918, 1.5087123382202599, 7] gap +0.061
+LOO juice correct (no rejection): Apple (clear) 10/10, Blackcurrant (clear) 9/10, Orange (clear) 10/10, Orange (turbid) 7/9, Pineapple (clear) 7/8, Pineapple (turbid) 10/10
+LOO class (juice+state) correct: Apple (clear) 10/10, Blackcurrant (clear) 9/10, Orange (clear) 10/10, Orange (turbid) 7/9, Pineapple (clear) 7/8, Pineapple (turbid) 10/10
+LOO type status: Apple (clear) {'OK': np.int64(10)}, Blackcurrant (clear) {'OK': np.int64(10)}, Orange (clear) {'OK': np.int64(10)}, Orange (turbid) {'OK': np.int64(7), 'AMBIGUOUS': np.int64(1), 'TOO_FEW_CHANNELS': np.int64(1)}, Pineapple (clear) {'OK': np.int64(8)}, Pineapple (turbid) {'OK': np.int64(10)}
+LOO conc RMSE (true class, % units): Apple (clear) 2.58, Pineapple (clear) 3.85, Orange (clear) 1.16, Blackcurrant (clear) 2.80, Pineapple (turbid) 2.48, Orange (turbid) 7.00
+  Apple (clear): 425 nm quad n=10 c10-100; 450 nm quad n=10 c10-100; 475 nm quad n=10 c10-100; 515 nm quad n=10 c10-100
+  Pineapple (clear): 425 nm quad n=8 c20-90; 450 nm quad n=8 c20-90; 475 nm quad n=8 c20-90; 515 nm quad n=8 c20-90; 550 nm quad n=8 c20-90; 600 nm quad n=8 c20-90
+  Orange (clear): 425 nm quad n=7 c10-70; 450 nm quad n=7 c10-70; 475 nm quad n=9 c10-90; 515 nm quad n=10 c10-100; 550 nm quad n=10 c10-100; 600 nm quad n=10 c10-100; 640 nm quad n=10 c10-100; 690 nm quad n=10 c10-100
+  Blackcurrant (clear): 425 nm quad n=10 c10-100; 450 nm quad n=10 c10-100; 475 nm quad n=10 c10-100; 515 nm quad n=10 c10-100; 550 nm quad n=10 c10-100; 600 nm quad n=10 c10-100; 640 nm quad n=10 c10-100; 690 nm quad n=10 c10-100
+  Pineapple (turbid): 425 nm quad n=8 c10-60; 450 nm quad n=9 c10-70; 475 nm quad n=10 c10-80; 515 nm quad n=10 c10-80; 550 nm quad n=10 c10-80; 600 nm quad n=10 c10-80; 640 nm quad n=10 c10-80; 690 nm quad n=10 c10-80
+  Orange (turbid): 515 nm quad n=5 c10-60; 550 nm table n=8 c10-90; 600 nm table n=9 c10-100; 640 nm table n=9 c10-100; 690 nm table n=9 c10-100

@@ -24,7 +24,7 @@ int main() {
     juicePredict(A, r);
     printf("CASE %s %u", name, good);
     for (int i = 0; i < N_CH; i++) printf(" %.17g", A[i]);
-    printf(" %d %d %.17g %d %.17g\n", r.typeStatus, r.cls, r.angle, r.concStatus, r.conc);
+    printf(" %d %d %.17g %.17g %d %.17g\n", r.typeStatus, r.cls, r.angle, r.ratio, r.concStatus, r.conc);
   }
   return 0;
 }

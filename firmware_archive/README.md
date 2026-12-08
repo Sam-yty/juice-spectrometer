@@ -76,3 +76,10 @@ Close collect.py. Open the Serial Monitor at 115200 baud and press RESET on the 
 | V1_1 `sketch_oct28ab.ino` | `B78B1D2AFBDCC73E29B95A1BDCB5051A8B99FE6625ED85B70C125EC6A0719353` |
 | V1_1 `sketch_oct28ab.ino.bin` | `A00D84FFC1305EC0A8FFC7ACF37FDF2569106CA19D0183F5DA8F9AF25A5BE0AF` |
 | V1_2 `AS7343_Lab.ino.bin` (2026-12-04 build) | `D4BB596FE667873A912052919EA840A89211E446A6543E08855B3622ED5867DA` |
+
+## V2.3 (clear-juice model), archived 2026-12-08
+
+`V2_3_clear_model/`: the standalone firmware V2.3 (`AS7343_Standalone.ino`, `juice_algo.h`), its
+generated model (`model.h`, `model.json`, MODEL_ID 0xD4C3805E, 4 classes trained on the 12-04 data),
+the training script `onboard_model.py` and the phone app `index.html`. These were the versions in use
+before the two-step (clear/turbid + 475/550 ratio) model V2.4 replaced them on 2026-12-08.

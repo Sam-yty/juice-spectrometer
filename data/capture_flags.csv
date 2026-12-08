@@ -1,0 +1,54 @@
+session,capture_id,sample_id,concentration_pct,flag,use_for_fit,note
+20261208_141216_941793,C0001,Pineapple_011,100,settled_suspected,no,"Not stirred again before measuring; not re-measured. Stirred repeats of 20-40% read 3-22% higher (more in red), so this value is probably low. Also above range (A>1.5 at most channels)."
+20261208_141216_941793,C0002,Pineapple_020,10,ok_fresh,yes,Measured right after preparation; agrees within 1% with the stirred repeat 143554:C0002.
+20261208_141216_941793,C0003,Pineapple_012,90,settled_suspected,no,Not re-measured stirred; probably low. Above range.
+20261208_141216_941793,C0004,Pineapple_013,80,superseded,no,Stirred repeat 143554:C0009 reads only 0.5-2% higher: little settling. Superseded by it.
+20261208_141216_941793,C0005,Pineapple_014,70,settled_confirmed,no,Stirred repeat 143554:C0008 reads 2-4% higher (small). Superseded by it.
+20261208_141216_941793,C0006,Pineapple_015,60,superseded,no,"Superseded by the two stirred repeats 143554:C0001 and C0007, which agree with each other within 1.7%. This first reading was 1-5% higher than them; the cause is unknown."
+20261208_141216_941793,C0007,Pineapple_016,50,settled_confirmed,no,Stirred repeat 143554:C0006 reads 6-13% higher (more in red).
+20261208_141216_941793,C0008,Pineapple_017,40,settled_confirmed,no,"Stirred repeat 143554:C0005 reads 8-18% higher (450 nm +9%, 690 nm +18%)."
+20261208_141216_941793,C0009,Pineapple_018,30,settled_confirmed,no,Stirred repeat 143554:C0004 reads 3-10% higher.
+20261208_141216_941793,C0010,Pineapple_019,20,settled_confirmed,no,Stirred repeat 143554:C0003 reads 13-22% higher.
+20261208_141216_941793,C0011,Pineapple_020,10,settled_confirmed,no,"Same tube as C0002, 16 min later without stirring: 4-7% lower (more in red). The stirred repeat 143554:C0002 restores the C0002 value."
+20261208_143554_552871,C0001,Pineapple_015,60,ok_stirred,yes,"Stirred. Agrees with the second stirred 60% (C0007) within 1.7%. With the stirred 70% (C0008) it now sits between 50% and 70%, so the 60% was NOT mis-made."
+20261208_143554_552871,C0002,Pineapple_020,10,ok_stirred,yes,Stirred; agrees with 141216:C0002 within 1%.
+20261208_143554_552871,C0003,Pineapple_019,20,ok_stirred,yes,Stirred.
+20261208_143554_552871,C0004,Pineapple_018,30,ok_stirred,yes,"Stirred. About 3% (in concentration) below a smooth curve through the stirred series, at every wavelength: dilution or mixing error."
+20261208_143554_552871,C0005,Pineapple_017,40,ok_stirred,yes,Stirred.
+20261208_143554_552871,C0006,Pineapple_016,50,ok_stirred,yes,Stirred.
+20261208_143554_552871,C0007,Pineapple_15,60,ok_stirred,yes,Stirred; 2nd repeat of the 60% (sample ID typed as Pineapple_15 = Pineapple_015).
+20261208_143554_552871,C0008,Pineapple_014,70,ok_stirred,yes,"Stirred. About 3% (in concentration) below a smooth curve through the stirred series, at every wavelength: dilution or mixing error."
+20261208_143554_552871,C0009,Pineapple_13,80,ok_stirred,yes,Stirred (sample ID typed as Pineapple_13 = Pineapple_013).
+20261208_132400_060899,C0001,Orange_011,100,superseded,no,Stirred repeat 143554:C0019 reads 1-2% higher: no clear settling (above range anyway).
+20261208_132400_060899,C0002,Orange_012,90,superseded,no,Stirred repeat 143554:C0018 reads 1-2% lower: no settling seen (above range anyway).
+20261208_132400_060899,C0003,Orange_013,80,superseded,no,Stirred repeat 143554:C0017 reads 3-4% lower (not higher): no settling seen; readings are compressed in this range.
+20261208_132400_060899,C0004,Orange_014,70,settled_confirmed,no,Stirred repeat 143554:C0016 reads 2-3% higher (small).
+20261208_132400_060899,C0005,Orange_015,60,settled_confirmed,no,Stirred repeat 143554:C0015 reads 3-4% higher (small; near the top of the range).
+20261208_132400_060899,C0006,Orange_016,50,unknown_mixing,no,Mixing state not recorded; not re-measured stirred. Above range (A>1 at all calibration channels).
+20261208_132400_060899,C0007,Orange_17,40,superseded,no,Stirred repeat 143554:C0013 reads only 1.5% higher: little settling. Superseded by it.
+20261208_132400_060899,C0008,Orange_18,30,superseded,no,Stirred repeat 143554:C0012 reads the same (1-2% lower). Superseded by it.
+20261208_132400_060899,C0009,Orange_019,20,settled_confirmed,no,Stirred repeat 143554:C0011 reads 9-16% higher (more in red).
+20261208_132400_060899,C0010,Orange_020,10,settled_confirmed,no,Stirred repeat 143554:C0010 reads 16-21% higher (more in red).
+20261208_143554_552871,C0010,Orange_020,10,ok_stirred,yes,Stirred. AS7343/benchtop 0.63-0.75; stirred 30%/10% ratio (2.5-2.7) is close to the benchtop ratio (2.3-3.0).
+20261208_143554_552871,C0011,Orange_019,20,superseded,no,"Stirred, but still about 14% below the 10%-30% midpoint, and the 20->30% step (+0.50 A at 600 nm) is about 2x the 10->20% step. The tube is probably too dilute (inference); remake it from stock."
+20261208_143554_552871,C0012,Orange_18,30,ok_stirred,yes,"Stirred. Matches the benchtop 30% (O.TXT) at 0.59-0.69x, like the 10%. Above A=1 at all calibration channels."
+20261208_143554_552871,C0013,Orange_17,40,ok_stirred,yes,Stirred. Above range.
+20261208_143554_552871,C0014,Orange_019,20,ok_stirred,yes,"Stirred, 15:15. Reads 6-9% higher than the stirred C0011; now only about 6% below the 10%-30% midpoint. Remade, or better mixed? Ask the user. Supersedes C0011."
+20261208_143554_552871,C0015,Orange_15,60,ok_stirred,yes,Stirred (sample ID typed as Orange_15 = Orange_015). Above range.
+20261208_143554_552871,C0016,Orange_014,70,ok_stirred,yes,Stirred. Above range.
+20261208_143554_552871,C0017,Orange_013,80,ok_stirred,yes,"Stirred. Entered at capture as 30% / Orange_018; corrected to 80% / Orange_013 as the user stated (see metadata_corrections.txt). Reads 3-4% BELOW the unstirred 80% (132400:C0003) and 1.5-3% below the stirred 70% (C0016). The readings are compressed above A~1.5, so 70% and 80% cannot be told apart."
+20261208_143554_552871,C0018,Orange_012,90,ok_stirred,yes,Stirred. Above range.
+20261208_143554_552871,C0019,Orange_011,100,ok_stirred,yes,Stirred. Above range.
+20261208_122809_469154,C0002,B_011,100,not_affected_clear,yes,Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+20261208_122809_469154,C0003,B_013,80,not_affected_clear,yes,Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+20261208_122809_469154,C0004,B_014,70,not_affected_clear,yes,Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+20261208_122809_469154,C0005,B_15,60,not_affected_clear,yes,Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+20261208_122809_469154,C0006,B_012,90,not_affected_clear,yes,Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+20261208_122809_469154,C0007,B_016,50,not_affected_clear,yes,Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+20261208_122809_469154,C0008,B_017,40,not_affected_clear,yes,Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+20261208_122809_469154,C0009,B_018,30,not_affected_clear,yes,Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+20261208_122809_469154,C0010,B_019,20,not_affected_clear,yes,Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+20261208_122809_469154,C0011,B_020,10,not_affected_clear,yes,Clear juice: within 6% of the benchtop at 425-515 nm (100% and 50%). Settling not relevant.
+20261204_*,Orange C0016-C0025 (143212),Orange_001..010,100..10,stock_settled,no (for stirred model),"User 2026-12-08: same orange product, but the bottle had stood a long time and settled. About 0.22-0.27x the benchtop and about 0.4-0.5x the stirred 12-08 orange."
+20261204_*,Pineapple series (SETS),Pineapple_001..010,100..10,stock_settled,no (for stirred model),Probably the same settling: much weaker and steeper than the stirred 12-08 pineapple. Not confirmed by the user that it is the same product.
+20261204_161834_067703,C0003,Pineapple_001,100,stock_settled,no,"Earlier excluded as ""different stock?"" (~2x above line). Its flatter shape is classified Orange at 2 deg, like the stirred 12-08 pineapple: probably a better-mixed aliquot. Inference."

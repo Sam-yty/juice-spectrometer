@@ -1,0 +1,16 @@
+Flags written 2026-12-08 (see data/capture_flags.csv for all sessions). frames.csv is unchanged.
+ok_fresh / ok_stirred: measured right after mixing. settled_confirmed: a stirred repeat reads clearly higher.
+settled_suspected: not re-measured, but probably low for the same reason. superseded: replaced by a later repeat.
+unknown_mixing: mixing state not recorded. not_affected_clear: clear juice, settling not relevant.
+Water reference in all 12-08 sessions after 12:29 = the 12:29 water (20261208_122809_469154 C0001); dark = 12-02 R_DARK.
+
+C0001  Orange_011      100%  superseded          fit=no      Stirred repeat 143554:C0019 reads 1-2% higher: no clear settling (above range anyway).
+C0002  Orange_012       90%  superseded          fit=no      Stirred repeat 143554:C0018 reads 1-2% lower: no settling seen (above range anyway).
+C0003  Orange_013       80%  superseded          fit=no      Stirred repeat 143554:C0017 reads 3-4% lower (not higher): no settling seen; readings are compressed in this range.
+C0004  Orange_014       70%  settled_confirmed   fit=no      Stirred repeat 143554:C0016 reads 2-3% higher (small).
+C0005  Orange_015       60%  settled_confirmed   fit=no      Stirred repeat 143554:C0015 reads 3-4% higher (small; near the top of the range).
+C0006  Orange_016       50%  unknown_mixing      fit=no      Mixing state not recorded; not re-measured stirred. Above range (A>1 at all calibration channels).
+C0007  Orange_17        40%  superseded          fit=no      Stirred repeat 143554:C0013 reads only 1.5% higher: little settling. Superseded by it.
+C0008  Orange_18        30%  superseded          fit=no      Stirred repeat 143554:C0012 reads the same (1-2% lower). Superseded by it.
+C0009  Orange_019       20%  settled_confirmed   fit=no      Stirred repeat 143554:C0011 reads 9-16% higher (more in red).
+C0010  Orange_020       10%  settled_confirmed   fit=no      Stirred repeat 143554:C0010 reads 16-21% higher (more in red).

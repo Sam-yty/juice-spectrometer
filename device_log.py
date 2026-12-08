@@ -136,7 +136,7 @@ def process_dump(info_line, hex_lines, pc_time, outdir, port=''):
                 seq=r['seq'], capture_id=cid(r['seq']), boot=r['boot'], kind=kind, time=ts0, time_source=source,
                 dark_seq=cid(r['dark_seq']), water_seq=cid(r['water_seq']), model_id=f"0x{r['model_id']:08X}",
                 gain=gain_value(r['gain_code']), atime=r['atime'], astep=r['astep'], hw_saturation_flag=sat,
-                onboard_type_status=M.TYPE_STATUS[r['type_status']] if r['type_status'] < 4 else '',
+                onboard_type_status=M.TYPE_STATUS[r['type_status']] if r['type_status'] < len(M.TYPE_STATUS) else '',
                 onboard_juice=classes[r['cls']] if 0 <= r['cls'] < len(classes) else '',
                 onboard_angle_deg=r['angle'], onboard_conc=r['conc'], onboard_spread=r['spread'],
                 onboard_conc_status=M.CONC_STATUS[r['conc_status']] if r['conc_status'] < 5 else '',

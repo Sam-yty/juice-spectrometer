@@ -1,0 +1,39 @@
+spec,role,label,sample,conc,type_status,predicted,juice_ok,angle,ratio,conc_pred,conc_status,n_shape
+20261208_141216_941793:C0001,12-08 settled_suspected,Pineapple,Pineapple_011,100,OK,Pineapple (turbid),True,0.52048,1.2879,91.042,ABOVE_RANGE,6
+20261208_141216_941793:C0003,12-08 settled_suspected,Pineapple,Pineapple_012,90,OK,Pineapple (turbid),True,0.77202,1.2798,84.472,OK,7
+20261208_141216_941793:C0004,12-08 superseded,Pineapple,Pineapple_013,80,OK,Pineapple (turbid),True,0.58842,1.2688,77.204,OK,7
+20261208_141216_941793:C0005,12-08 settled_confirmed,Pineapple,Pineapple_014,70,OK,Pineapple (turbid),True,0.51377,1.256,62.768,OK,8
+20261208_141216_941793:C0006,12-08 superseded,Pineapple,Pineapple_015,60,OK,Pineapple (turbid),True,0.61003,1.2599,63.316,OK,8
+20261208_141216_941793:C0007,12-08 settled_confirmed,Pineapple,Pineapple_016,50,OK,Pineapple (turbid),True,0.57032,1.2525,43.985,OK,9
+20261208_141216_941793:C0008,12-08 settled_confirmed,Pineapple,Pineapple_017,40,OK,Pineapple (turbid),True,0.99384,1.2602,33.844,OK,9
+20261208_141216_941793:C0009,12-08 settled_confirmed,Pineapple,Pineapple_018,30,OK,Pineapple (turbid),True,1.1663,1.2599,24.168,OK,9
+20261208_141216_941793:C0010,12-08 settled_confirmed,Pineapple,Pineapple_019,20,OK,Pineapple (turbid),True,1.4089,1.2617,15.785,OK,9
+20261208_141216_941793:C0011,12-08 settled_confirmed,Pineapple,Pineapple_020,10,OK,Pineapple (turbid),True,1.1015,1.2458,10.232,OK,9
+20261208_132400_060899:C0001,12-08 superseded,Orange,Orange_011,100,AMBIGUOUS,Pineapple (turbid),False,1.0956,,,NOT_AVAILABLE,5
+20261208_132400_060899:C0002,12-08 superseded,Orange,Orange_012,90,TOO_FEW_CHANNELS,,False,,,,NOT_AVAILABLE,4
+20261208_132400_060899:C0003,12-08 superseded,Orange,Orange_013,80,AMBIGUOUS,Pineapple (turbid),False,1.1875,,,NOT_AVAILABLE,5
+20261208_132400_060899:C0004,12-08 settled_confirmed,Orange,Orange_014,70,OK,Orange (turbid),True,1.8296,1.4742,68.154,OK,6
+20261208_132400_060899:C0005,12-08 settled_confirmed,Orange,Orange_015,60,OK,Orange (turbid),True,1.6851,1.4367,55.306,OK,6
+20261208_132400_060899:C0006,12-08 unknown_mixing,Orange,Orange_016,50,OK,Orange (turbid),True,1.4557,1.3853,48.45,OK,6
+20261208_132400_060899:C0007,12-08 superseded,Orange,Orange_17,40,OK,Orange (turbid),True,1.1193,1.3533,39.035,OK,6
+20261208_132400_060899:C0008,12-08 superseded,Orange,Orange_18,30,OK,Orange (turbid),True,1.0549,1.3165,31.879,OK,8
+20261208_132400_060899:C0009,12-08 settled_confirmed,Orange,Orange_019,20,OK,Orange (turbid),True,1.8,1.376,14.84,OK,9
+20261208_132400_060899:C0010,12-08 settled_confirmed,Orange,Orange_020,10,OK,Orange (turbid),True,1.5807,1.3599,8.2095,OK,9
+20261208_143554_552871:C0011,12-08 superseded,Orange,Orange_019,20,OK,Orange (turbid),True,0.79907,1.3451,17.422,OK,9
+20261204_143212_082338:C0026,12-04 blackcurrant (other batch),Blackcurrant,B_001,100,OK,Blackcurrant (clear),True,5.3616,,68.431,OK,9
+20261204_143212_082338:C0027,12-04 blackcurrant (other batch),Blackcurrant,B_002,95,OK,Blackcurrant (clear),True,5.3888,,64.542,OK,9
+20261204_143212_082338:C0028,12-04 blackcurrant (other batch),Blackcurrant,B_003,90,OK,Blackcurrant (clear),True,5.1564,,63.292,OK,9
+20261204_143212_082338:C0029,12-04 blackcurrant (other batch),Blackcurrant,B_004,85,OK,Blackcurrant (clear),True,5.27,,59.201,OK,9
+20261204_143212_082338:C0030,12-04 blackcurrant (other batch),Blackcurrant,B_005,80,OK,Blackcurrant (clear),True,5.0338,,55.227,OK,9
+20261204_160549_603792:C0001,12-04 blackcurrant (other batch),Blackcurrant,B_006,75,OK,Blackcurrant (clear),True,5.1902,,51.047,OK,9
+20261204_160549_603792:C0002,12-04 blackcurrant (other batch),Blackcurrant,B_007,70,OK,Blackcurrant (clear),True,5.2659,,47.52,OK,9
+20261204_143212_082338:C0033,12-04 blackcurrant (other batch),Blackcurrant,B_008,65,OK,Blackcurrant (clear),True,5.4784,,41.958,OK,9
+20261204_143212_082338:C0034,12-04 blackcurrant (other batch),Blackcurrant,B_009,60,OK,Blackcurrant (clear),True,5.1081,,40.745,OK,9
+20261204_143212_082338:C0035,12-04 blackcurrant (other batch),Blackcurrant,B_010,55,OK,Blackcurrant (clear),True,5.1977,,36.221,OK,9
+20261204_161834_067703:C0003,12-04 excluded: better-mixed aliquot?,pineapple,Pineapple_001,100,OK,Orange (clear),False,2.2692,1.5298,21.776,OK,9
+20261204_161834_067703:C0001,12-04 excluded: bubble/obstruction,Pineapple,Pineapple_010,10,OK,Pineapple (turbid),True,7.7847,1.0603,9.1269,OK,9
+20261202_111703_892421:C0003,out-of-library (grape),Grape,Grape_001,100,OK,Blackcurrant (clear),False,6.2907,,132.95,ABOVE_RANGE,8
+20261202_123043_716219:C0004,out-of-library (grape),Grape,Grape_002,100,OK,Blackcurrant (clear),False,5.9895,,141.98,ABOVE_RANGE,8
+20261202_123043_716219:C0001,out-of-library (blue dye),Blue,Blue_001,100,NOT_RECOGNISED,Pineapple (turbid),True,48.229,,,NOT_AVAILABLE,9
+20261201_135312_766244:C0003,"orange 12-01, own references",Orange,Orange_001,100,OK,Orange (turbid),True,0.82145,1.3252,12.17,OK,9
+20261204_163706_525857:C0001,unlabelled unknown,Unknown,Unknown_001,0,OK,Apple (clear),,1.503,,59.259,OK,9
