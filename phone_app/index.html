@@ -73,6 +73,13 @@
       <b>History (stored only on this phone)</b>
       <span class="row"><button id="csv" class="secondary">Results CSV</button><button id="framescsv" class="secondary">Raw frames CSV</button><button id="clear" class="secondary">Clear</button></span>
     </div>
+    <div id="export" style="display:none">
+      <div class="row" style="justify-content:space-between"><b id="exportName"></b>
+        <span class="row"><button id="exportCopy">Copy</button><button id="exportShare" class="secondary">Share / save</button><button id="exportClose" class="secondary">Close</button></span></div>
+      <div class="note">If no file was saved: press Copy, paste into Notes or an e-mail to yourself, and save it on the PC
+        as a .csv file with the name above.</div>
+      <textarea id="exportText" readonly style="width:100%;height:9em;font:11px monospace"></textarea>
+    </div>
     <table><thead><tr><th>Phone time</th><th>#</th><th>Result</th><th>Conc.</th><th>Match</th><th>Blank</th></tr></thead><tbody id="hist"></tbody></table>
     <div class="note">The device does not store anything: only results received while connected are kept, here in
       the browser storage of this phone. Download the CSV files after each session. Times come from the phone clock;
@@ -297,16 +304,38 @@ function renderHistory() {
   }).join('');
 }
 
+// Phone browsers differ: Bluetooth browsers on iPhone (Bluefy) may ignore both <a download> and the share
+// sheet. So the CSV text is always shown in a box with Copy (works everywhere), and a file is also offered:
+// share sheet if available (save to Files/Drive, mail), otherwise a normal download link.
+let exportFile = null;
+function saveFile(file) {
+  if (navigator.canShare && navigator.canShare({files: [file]})) {
+    navigator.share({files: [file], title: file.name}).catch(() => {});
+  } else {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+}
 function download(name, lines) {
-  const blob = new Blob([lines.join('\n')], {type: 'text/csv'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-  a.download = `${name}_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.csv`; a.click();
+  if (lines.length < 2) { alert('No results stored on this phone yet.'); return; }
+  const fname = `${name}_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.csv`;
+  const text = lines.join('\n');
+  exportFile = new File([text], fname, {type: 'text/csv'});
+  $('exportName').textContent = `${fname} (${lines.length - 1} rows)`;
+  $('exportText').value = text; $('export').style.display = '';
+  try { saveFile(exportFile); } catch (e) { /* the text box is the fallback */ }
+}
+async function copyExport() {
+  const t = $('exportText');
+  try { await navigator.clipboard.writeText(t.value); }
+  catch (e) { t.focus(); t.select(); t.setSelectionRange(0, t.value.length); document.execCommand('copy'); }
+  $('exportCopy').textContent = 'Copied'; setTimeout(() => { $('exportCopy').textContent = 'Copy'; }, 2000);
 }
 const esc = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
 
 function resultsCsv() {
   const keys = ['kind','seq','blank','type','juice','state','class','ratio','conc','conc_status','rmse','spread','unit','angle','second','angle2','limit',
-                'offset','range','status','reason','sat','model'];
+                'offset','range','status','reason','sat','asat','model'];
   const lists = ['A', 'sdA', 'dark', 'dnoise', 'water'];
   const head = ['phone_time', ...keys, ...lists.flatMap(k => WL.map(w => `${k}_${w}`)),
                 ...WL.map(w => 'blank_dark_' + w), ...WL.map(w => 'blank_water_' + w)];
@@ -415,6 +444,9 @@ $('logScale').onchange = redraw;
 window.addEventListener('resize', redraw);
 $('csv').onclick = resultsCsv;
 $('framescsv').onclick = framesCsv;
+$('exportCopy').onclick = copyExport;
+$('exportShare').onclick = () => { if (exportFile) saveFile(exportFile); };
+$('exportClose').onclick = () => { $('export').style.display = 'none'; $('exportText').value = ''; };
 $('clear').onclick = () => { if (confirm('Delete the history stored on this phone? Download the CSV files first: the device keeps no copy.')) { history = []; localStorage.removeItem(KEY); renderHistory(); redraw(); } };
 renderHistory();
 redraw();
