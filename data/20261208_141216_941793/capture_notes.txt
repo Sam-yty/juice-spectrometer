@@ -1,8 +1,9 @@
-Flags written 2026-12-08 (see data/capture_flags.csv for all sessions). frames.csv is unchanged.
+Flags written 2026-12-08, 12-10 rows added 2026-12-10 (see data/capture_flags.csv for all sessions). frames.csv is unchanged.
 ok_fresh / ok_stirred: measured right after mixing. settled_confirmed: a stirred repeat reads clearly higher.
 settled_suspected: not re-measured, but probably low for the same reason. superseded: replaced by a later repeat.
 unknown_mixing: mixing state not recorded. not_affected_clear: clear juice, settling not relevant.
-Water reference in all 12-08 sessions after 12:29 = the 12:29 water (20261208_122809_469154 C0001); dark = 12-02 R_DARK.
+settled_2days: measured after standing ~2 days without stirring (12-10).
+Water reference in all 12-08 sessions after 12:29 and in the 12-10 session = the 12-08 12:29 water (20261208_122809_469154 C0001); dark = 12-02 R_DARK. The two 12-10 waters (115109 C0001/C0012) are excluded (suspected bubble).
 
 C0001  Pineapple_011   100%  settled_suspected   fit=no      Not stirred again before measuring; not re-measured. Stirred repeats of 20-40% read 3-22% higher (more in red), so this value is probably low. Also above range (A>1.5 at most channels).
 C0002  Pineapple_020    10%  ok_fresh            fit=yes     Measured right after preparation; agrees within 1% with the stirred repeat 143554:C0002.

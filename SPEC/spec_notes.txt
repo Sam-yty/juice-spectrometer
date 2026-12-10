@@ -1,0 +1,21 @@
+Benchtop spectrophotometer exports (400-800 nm, 5 nm, absorbance; values shown as 3.000 are the display ceiling, not data).
+Instrument clock is wrong (shows 2000-01-14); the order of the original file times is the measurement order.
+Files renamed to juice_concentration on 2026-12-08 (original instrument names in brackets). Concentrations in % of stock.
+
+Blackcurrant_100.TXT        (black100.TXT)  blackcurrant 100 % (12-08 bottle)
+Blackcurrant_050.TXT        (JW000~30.TXT)  blackcurrant 50 %
+Orange_010.TXT              (JW000~36.TXT)  orange 10 %
+Orange_030.TXT              (O.TXT)         orange 30 %
+Pineapple_010.TXT           (P10.TXT)       pineapple 10 %
+Pineapple_040.TXT           (P40.TXT)       pineapple 40 %
+Pineapple_040_repeat.TXT    (P.TXT)         pineapple 40 %, repeat of P40 (user, 2026-12-08); agrees within 1.7 % at 515-800 nm
+Pineapple_070_suspect.TXT   (P70.TXT)       LABELLED pineapple 70 %, but SUSPECT: lower than 40 % at every wavelength; relative
+                                            to 10 % it is 2.0-2.3x, as the AS7343 20 % stirred sample (2.1x), not 70 % (4.2x).
+                                            Treat as ~20 %, label doubtful; re-measure 70 % (stirred) if possible.
+~TMPLIST.TXT                                instrument's own list of saved files (old names); not data
+
+Comparison with AS7343 (2026-12-08): clear blackcurrant benchtop/AS7343 = 0.95-1.04 at 425-515 nm (same absolute A).
+Turbid pineapple benchtop/AS7343 = 2.0-2.3 at 425-690 nm, the same factor at 10 % and 40 % (proportional, not equal);
+turbid orange AS7343/benchtop = 0.55-0.75. Explanation (inference, not yet tested): particles scatter light; the
+benchtop's narrow beam/acceptance counts scattered light as lost, the AS7343 close to the cuvette collects part of it.
+Test: filter or centrifuge pineapple juice; the factor should drop towards 1.

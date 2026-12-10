@@ -1,8 +1,9 @@
-Flags written 2026-12-08 (see data/capture_flags.csv for all sessions). frames.csv is unchanged.
+Flags written 2026-12-08, 12-10 rows added 2026-12-10 (see data/capture_flags.csv for all sessions). frames.csv is unchanged.
 ok_fresh / ok_stirred: measured right after mixing. settled_confirmed: a stirred repeat reads clearly higher.
 settled_suspected: not re-measured, but probably low for the same reason. superseded: replaced by a later repeat.
 unknown_mixing: mixing state not recorded. not_affected_clear: clear juice, settling not relevant.
-Water reference in all 12-08 sessions after 12:29 = the 12:29 water (20261208_122809_469154 C0001); dark = 12-02 R_DARK.
+settled_2days: measured after standing ~2 days without stirring (12-10).
+Water reference in all 12-08 sessions after 12:29 and in the 12-10 session = the 12-08 12:29 water (20261208_122809_469154 C0001); dark = 12-02 R_DARK. The two 12-10 waters (115109 C0001/C0012) are excluded (suspected bubble).
 
 C0001  Pineapple_015    60%  ok_stirred          fit=yes     Stirred. Agrees with the second stirred 60% (C0007) within 1.7%. With the stirred 70% (C0008) it now sits between 50% and 70%, so the 60% was NOT mis-made.
 C0002  Pineapple_020    10%  ok_stirred          fit=yes     Stirred; agrees with 141216:C0002 within 1%.
@@ -15,7 +16,7 @@ C0008  Pineapple_014    70%  ok_stirred          fit=yes     Stirred. About 3% (
 C0009  Pineapple_13     80%  ok_stirred          fit=yes     Stirred (sample ID typed as Pineapple_13 = Pineapple_013).
 C0010  Orange_020       10%  ok_stirred          fit=yes     Stirred. AS7343/benchtop 0.63-0.75; stirred 30%/10% ratio (2.5-2.7) is close to the benchtop ratio (2.3-3.0).
 C0011  Orange_019       20%  superseded          fit=no      Stirred, but still about 14% below the 10%-30% midpoint, and the 20->30% step (+0.50 A at 600 nm) is about 2x the 10->20% step. The tube is probably too dilute (inference); remake it from stock.
-C0012  Orange_18        30%  ok_stirred          fit=yes     Stirred. Matches the benchtop 30% (O.TXT) at 0.59-0.69x, like the 10%. Above A=1 at all calibration channels.
+C0012  Orange_18        30%  ok_stirred          fit=yes     Stirred. Matches the benchtop 30% (SPEC/Orange_030.TXT) at 0.59-0.69x, like the 10%. Above A=1 at all calibration channels.
 C0013  Orange_17        40%  ok_stirred          fit=yes     Stirred. Above range.
 C0014  Orange_019       20%  ok_stirred          fit=yes     Stirred, 15:15. Reads 6-9% higher than the stirred C0011; now only about 6% below the 10%-30% midpoint. Remade, or better mixed? Ask the user. Supersedes C0011.
 C0015  Orange_15        60%  ok_stirred          fit=yes     Stirred (sample ID typed as Orange_15 = Orange_015). Above range.

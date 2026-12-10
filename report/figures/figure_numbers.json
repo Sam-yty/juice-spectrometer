@@ -1,0 +1,1122 @@
+{
+ "reference": {
+  "sig": [
+   273.0,
+   5149.0,
+   8287.0,
+   3272.0,
+   4336.0,
+   1650.0,
+   5125.0,
+   3523.0,
+   1618.0,
+   579.0,
+   84.0,
+   104.0
+  ],
+  "dark_noise": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "test_1210": [
+  {
+   "spec": "20261210_110527_208346:C0002",
+   "juice": "Pineapple",
+   "conc": 70.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 63.2,
+   "juice_ok": true
+  },
+  {
+   "spec": "20261210_110527_208346:C0004",
+   "juice": "Orange",
+   "conc": 40.0,
+   "type": "OK",
+   "pred": "Orange (turbid)",
+   "conc_pred": 40.51,
+   "juice_ok": true
+  },
+  {
+   "spec": "20261210_115109_543171:C0002",
+   "juice": "Pineapple",
+   "conc": 40.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 38.45,
+   "juice_ok": true
+  },
+  {
+   "spec": "20261210_115109_543171:C0003",
+   "juice": "Pineapple",
+   "conc": 40.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 43.34,
+   "juice_ok": true
+  },
+  {
+   "spec": "20261210_115109_543171:C0004",
+   "juice": "Pineapple",
+   "conc": 40.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 39.76,
+   "juice_ok": true
+  },
+  {
+   "spec": "20261210_115109_543171:C0005",
+   "juice": "Pineapple",
+   "conc": 40.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 38.71,
+   "juice_ok": true
+  },
+  {
+   "spec": "20261210_115109_543171:C0006",
+   "juice": "Pineapple",
+   "conc": 40.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 41.45,
+   "juice_ok": true
+  },
+  {
+   "spec": "20261210_115109_543171:C0007",
+   "juice": "Blackcurrant",
+   "conc": 50.0,
+   "type": "OK",
+   "pred": "Blackcurrant (clear)",
+   "conc_pred": 51.03,
+   "juice_ok": true
+  },
+  {
+   "spec": "20261210_115109_543171:C0008",
+   "juice": "Blackcurrant",
+   "conc": 50.0,
+   "type": "OK",
+   "pred": "Blackcurrant (clear)",
+   "conc_pred": 51.03,
+   "juice_ok": true
+  },
+  {
+   "spec": "20261210_115109_543171:C0009",
+   "juice": "Blackcurrant",
+   "conc": 50.0,
+   "type": "OK",
+   "pred": "Blackcurrant (clear)",
+   "conc_pred": 51.03,
+   "juice_ok": true
+  },
+  {
+   "spec": "20261210_115109_543171:C0010",
+   "juice": "Blackcurrant",
+   "conc": 50.0,
+   "type": "OK",
+   "pred": "Blackcurrant (clear)",
+   "conc_pred": 51.05,
+   "juice_ok": true
+  },
+  {
+   "spec": "20261210_115109_543171:C0011",
+   "juice": "Blackcurrant",
+   "conc": 50.0,
+   "type": "OK",
+   "pred": "Blackcurrant (clear)",
+   "conc_pred": 51.02,
+   "juice_ok": true
+  }
+ ],
+ "confusion": {
+  "Apple (clear)": {
+   "Apple (clear)": 10,
+   "Pineapple (clear)": 1,
+   "Orange (clear)": 0,
+   "Blackcurrant (clear)": 0,
+   "Pineapple (turbid)": 0,
+   "Orange (turbid)": 0
+  },
+  "Pineapple (clear)": {
+   "Apple (clear)": 0,
+   "Pineapple (clear)": 7,
+   "Orange (clear)": 0,
+   "Blackcurrant (clear)": 0,
+   "Pineapple (turbid)": 0,
+   "Orange (turbid)": 0
+  },
+  "Orange (clear)": {
+   "Apple (clear)": 0,
+   "Pineapple (clear)": 0,
+   "Orange (clear)": 10,
+   "Blackcurrant (clear)": 0,
+   "Pineapple (turbid)": 0,
+   "Orange (turbid)": 0
+  },
+  "Blackcurrant (clear)": {
+   "Apple (clear)": 0,
+   "Pineapple (clear)": 0,
+   "Orange (clear)": 0,
+   "Blackcurrant (clear)": 9,
+   "Pineapple (turbid)": 0,
+   "Orange (turbid)": 0
+  },
+  "Pineapple (turbid)": {
+   "Apple (clear)": 0,
+   "Pineapple (clear)": 0,
+   "Orange (clear)": 0,
+   "Blackcurrant (clear)": 1,
+   "Pineapple (turbid)": 10,
+   "Orange (turbid)": 0
+  },
+  "Orange (turbid)": {
+   "Apple (clear)": 0,
+   "Pineapple (clear)": 0,
+   "Orange (clear)": 0,
+   "Blackcurrant (clear)": 0,
+   "Pineapple (turbid)": 0,
+   "Orange (turbid)": 7
+  },
+  "dilute": {
+   "Apple (clear)": 0,
+   "Pineapple (clear)": 0,
+   "Orange (clear)": 0,
+   "Blackcurrant (clear)": 0,
+   "Pineapple (turbid)": 0,
+   "Orange (turbid)": 2
+  },
+  "rejected": {
+   "Apple (clear)": 0,
+   "Pineapple (clear)": 0,
+   "Orange (clear)": 0,
+   "Blackcurrant (clear)": 0,
+   "Pineapple (turbid)": 0,
+   "Orange (turbid)": 0
+  }
+ },
+ "bench_ratio": [
+  {
+   "juice": "Blackcurrant",
+   "conc": 100,
+   "r405": 0.905,
+   "r425": 1.007,
+   "r450": 1.017,
+   "r475": 1.005,
+   "r515": 0.992,
+   "r550": 0.919,
+   "r555": 0.818,
+   "r600": 0.939,
+   "r640": 1.071,
+   "r690": 2.244,
+   "r745": 12.411,
+   "r855": NaN
+  },
+  {
+   "juice": "Blackcurrant",
+   "conc": 50,
+   "r405": 0.956,
+   "r425": 1.02,
+   "r450": 1.04,
+   "r475": 1.043,
+   "r515": 1.021,
+   "r550": 0.953,
+   "r555": 0.941,
+   "r600": 1.098,
+   "r640": 1.332,
+   "r690": 3.389,
+   "r745": 37.572,
+   "r855": NaN
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 40,
+   "r405": NaN,
+   "r425": NaN,
+   "r450": NaN,
+   "r475": NaN,
+   "r515": NaN,
+   "r550": 0.479,
+   "r555": NaN,
+   "r600": 0.479,
+   "r640": 0.472,
+   "r690": 0.48,
+   "r745": 0.558,
+   "r855": NaN
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 10,
+   "r405": 0.436,
+   "r425": 0.437,
+   "r450": 0.443,
+   "r475": 0.44,
+   "r515": 0.436,
+   "r550": 0.455,
+   "r555": 0.449,
+   "r600": 0.472,
+   "r640": 0.475,
+   "r690": 0.501,
+   "r745": 0.688,
+   "r855": NaN
+  },
+  {
+   "juice": "Orange",
+   "conc": 30,
+   "r405": NaN,
+   "r425": NaN,
+   "r450": NaN,
+   "r475": NaN,
+   "r515": NaN,
+   "r550": 0.614,
+   "r555": NaN,
+   "r600": 0.639,
+   "r640": 0.648,
+   "r690": 0.688,
+   "r745": 0.823,
+   "r855": NaN
+  },
+  {
+   "juice": "Orange",
+   "conc": 10,
+   "r405": 0.593,
+   "r425": 0.627,
+   "r450": 0.643,
+   "r475": 0.642,
+   "r515": 0.624,
+   "r550": 0.663,
+   "r555": 0.65,
+   "r600": 0.693,
+   "r640": 0.703,
+   "r690": 0.752,
+   "r745": 1.019,
+   "r855": NaN
+  }
+ ],
+ "settled": [
+  {
+   "juice": "Pineapple",
+   "conc": 70.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 32.39,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 40.0,
+   "type": "OK",
+   "pred": "Orange (clear)",
+   "conc_pred": 63.4,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 10.0,
+   "type": "OK",
+   "pred": "Orange (turbid)",
+   "conc_pred": 5.84,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 20.0,
+   "type": "OK",
+   "pred": "Orange (turbid)",
+   "conc_pred": 11.2,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 30.0,
+   "type": "OK",
+   "pred": "Orange (clear)",
+   "conc_pred": 48.5,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 50.0,
+   "type": "OK",
+   "pred": "Orange (clear)",
+   "conc_pred": 81.28,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 60.0,
+   "type": "OK",
+   "pred": "Orange (clear)",
+   "conc_pred": 96.05,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 70.0,
+   "type": "OK",
+   "pred": "Orange (turbid)",
+   "conc_pred": 39.21,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 90.0,
+   "type": "TOO_FEW_CHANNELS",
+   "pred": "-",
+   "conc_pred": NaN,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 90.0,
+   "type": "TOO_FEW_CHANNELS",
+   "pred": "-",
+   "conc_pred": NaN,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 100.0,
+   "type": "TOO_FEW_CHANNELS",
+   "pred": "-",
+   "conc_pred": NaN,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 10.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 9.07,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 20.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 11.43,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 30.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 14.93,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 40.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 22.01,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 50.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 27.87,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 60.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 27.1,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 70.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 47.35,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 90.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 46.81,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 100.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 66.02,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 60.0,
+   "type": "OK",
+   "pred": "Orange (clear)",
+   "conc_pred": 95.76,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 50.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 27.76,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 60.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 27.08,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 90.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 47.07,
+   "state": "settled"
+  }
+ ],
+ "blank": [
+  {
+   "src": "bench",
+   "day": "12-01",
+   "t": "13:49",
+   "off": Infinity,
+   "spread": Infinity,
+   "excluded": false,
+   "kind": NaN
+  },
+  {
+   "src": "bench",
+   "day": "12-01",
+   "t": "13:50",
+   "off": Infinity,
+   "spread": Infinity,
+   "excluded": false,
+   "kind": NaN
+  },
+  {
+   "src": "bench",
+   "day": "12-01",
+   "t": "13:55",
+   "off": -0.0082,
+   "spread": 0.0114,
+   "excluded": false,
+   "kind": NaN
+  },
+  {
+   "src": "bench",
+   "day": "12-02",
+   "t": "11:19",
+   "off": 0.0016,
+   "spread": 0.0055,
+   "excluded": false,
+   "kind": NaN
+  },
+  {
+   "src": "bench",
+   "day": "12-02",
+   "t": "11:43",
+   "off": 0.0011,
+   "spread": 0.0079,
+   "excluded": false,
+   "kind": NaN
+  },
+  {
+   "src": "bench",
+   "day": "12-02",
+   "t": "12:39",
+   "off": -0.0141,
+   "spread": 0.01,
+   "excluded": false,
+   "kind": NaN
+  },
+  {
+   "src": "bench",
+   "day": "12-04",
+   "t": "14:42",
+   "off": 0.0,
+   "spread": 0.0,
+   "excluded": false,
+   "kind": NaN
+  },
+  {
+   "src": "bench",
+   "day": "12-08",
+   "t": "12:19",
+   "off": -0.0395,
+   "spread": 0.0097,
+   "excluded": false,
+   "kind": NaN
+  },
+  {
+   "src": "bench",
+   "day": "12-08",
+   "t": "12:29",
+   "off": -0.043,
+   "spread": 0.0094,
+   "excluded": false,
+   "kind": NaN
+  },
+  {
+   "src": "bench",
+   "day": "12-10",
+   "t": "11:53",
+   "off": -0.007,
+   "spread": 0.0097,
+   "excluded": true,
+   "kind": NaN
+  },
+  {
+   "src": "bench",
+   "day": "12-10",
+   "t": "12:03",
+   "off": -0.0075,
+   "spread": 0.0107,
+   "excluded": true,
+   "kind": NaN
+  },
+  {
+   "src": "bench",
+   "day": "12-10",
+   "t": "12:09",
+   "off": -0.0095,
+   "spread": 0.0095,
+   "excluded": false,
+   "kind": NaN
+  },
+  {
+   "src": "device",
+   "day": "12-10",
+   "t": "12:31",
+   "off": -0.0035,
+   "spread": 0.0156,
+   "excluded": false,
+   "kind": "empty holder"
+  },
+  {
+   "src": "device",
+   "day": "12-10",
+   "t": "12:31",
+   "off": 0.0395,
+   "spread": 0.0135,
+   "excluded": false,
+   "kind": "empty cuvette"
+  },
+  {
+   "src": "device",
+   "day": "12-10",
+   "t": "12:32",
+   "off": -0.0379,
+   "spread": 0.0093,
+   "excluded": false,
+   "kind": "water"
+  },
+  {
+   "src": "device",
+   "day": "12-10",
+   "t": "12:33",
+   "off": -0.0379,
+   "spread": 0.0093,
+   "excluded": false,
+   "kind": "water"
+  },
+  {
+   "src": "device",
+   "day": "12-10",
+   "t": "12:36",
+   "off": -0.0372,
+   "spread": 0.0095,
+   "excluded": false,
+   "kind": "water"
+  },
+  {
+   "src": "device",
+   "day": "12-10",
+   "t": "12:40",
+   "off": -0.0373,
+   "spread": 0.013,
+   "excluded": false,
+   "kind": "water"
+  },
+  {
+   "src": "device",
+   "day": "12-10",
+   "t": "12:56",
+   "off": -0.0208,
+   "spread": 0.0136,
+   "excluded": false,
+   "kind": "water"
+  },
+  {
+   "src": "device",
+   "day": "12-10",
+   "t": "13:05",
+   "off": 0.0142,
+   "spread": 0.0167,
+   "excluded": false,
+   "kind": "water"
+  }
+ ],
+ "error_budget": {
+  "Blackcurrant 50 % (clear)": {
+   "frame noise (within a capture)": 0.012154255949827745,
+   "re-pour (5 refills, SD)": 0.008126217086685213,
+   "calibration (LOO RMSE)": 2.768326586259663,
+   "blank orientation (\u00b10.04 A)": 4.542865948241911
+  },
+  "Pineapple 40 % (stirred)": {
+   "frame noise (within a capture)": 0.6885622409245667,
+   "re-pour (5 refills, SD)": 2.052316879397421,
+   "calibration (LOO RMSE)": 2.4764841211269832,
+   "blank orientation (\u00b10.04 A)": 2.7467149653303338
+  }
+ },
+ "freshness": [
+  {
+   "juice": "Orange",
+   "cond": "earlier bottle (12-04)",
+   "conc": 90.0,
+   "k": 0.573,
+   "angle": 3.201
+  },
+  {
+   "juice": "Orange",
+   "cond": "earlier bottle (12-04)",
+   "conc": 80.0,
+   "k": 0.574,
+   "angle": 3.337
+  },
+  {
+   "juice": "Orange",
+   "cond": "earlier bottle (12-04)",
+   "conc": 70.0,
+   "k": 0.52,
+   "angle": 3.681
+  },
+  {
+   "juice": "Orange",
+   "cond": "earlier bottle (12-04)",
+   "conc": 60.0,
+   "k": 0.507,
+   "angle": 3.853
+  },
+  {
+   "juice": "Orange",
+   "cond": "earlier bottle (12-04)",
+   "conc": 40.0,
+   "k": 0.447,
+   "angle": 3.904
+  },
+  {
+   "juice": "Orange",
+   "cond": "earlier bottle (12-04)",
+   "conc": 30.0,
+   "k": 0.435,
+   "angle": 6.372
+  },
+  {
+   "juice": "Orange",
+   "cond": "earlier bottle (12-04)",
+   "conc": 20.0,
+   "k": 0.462,
+   "angle": 6.235
+  },
+  {
+   "juice": "Orange",
+   "cond": "earlier bottle (12-04)",
+   "conc": 10.0,
+   "k": 0.376,
+   "angle": 6.572
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "earlier bottle (12-04)",
+   "conc": 80.0,
+   "k": 0.089,
+   "angle": 15.775
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "earlier bottle (12-04)",
+   "conc": 70.0,
+   "k": 0.101,
+   "angle": 18.496
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "earlier bottle (12-04)",
+   "conc": 60.0,
+   "k": 0.092,
+   "angle": 21.666
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "earlier bottle (12-04)",
+   "conc": 50.0,
+   "k": 0.08,
+   "angle": 22.201
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "earlier bottle (12-04)",
+   "conc": 40.0,
+   "k": 0.07,
+   "angle": 22.26
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "earlier bottle (12-04)",
+   "conc": 30.0,
+   "k": 0.075,
+   "angle": 21.522
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "earlier bottle (12-04)",
+   "conc": 20.0,
+   "k": 0.035,
+   "angle": 31.999
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "earlier bottle (12-04)",
+   "conc": 100.0,
+   "k": 0.719,
+   "angle": 4.985
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "earlier bottle (12-04)",
+   "conc": 95.0,
+   "k": 0.718,
+   "angle": 5.02
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "earlier bottle (12-04)",
+   "conc": 90.0,
+   "k": 0.687,
+   "angle": 4.983
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "earlier bottle (12-04)",
+   "conc": 85.0,
+   "k": 0.687,
+   "angle": 5.086
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "earlier bottle (12-04)",
+   "conc": 80.0,
+   "k": 0.709,
+   "angle": 4.845
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "earlier bottle (12-04)",
+   "conc": 75.0,
+   "k": 0.707,
+   "angle": 5.0
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "earlier bottle (12-04)",
+   "conc": 70.0,
+   "k": 0.759,
+   "angle": 5.215
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "earlier bottle (12-04)",
+   "conc": 65.0,
+   "k": 0.747,
+   "angle": 5.324
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 70.0,
+   "k": 0.7,
+   "angle": 1.362
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, stirred / clear",
+   "conc": 70.0,
+   "k": 0.977,
+   "angle": 1.823
+  },
+  {
+   "juice": "Orange",
+   "cond": "+2 days, not stirred",
+   "conc": 40.0,
+   "k": 0.646,
+   "angle": 2.445
+  },
+  {
+   "juice": "Orange",
+   "cond": "+2 days, stirred / clear",
+   "conc": 40.0,
+   "k": 1.008,
+   "angle": 0.111
+  },
+  {
+   "juice": "Orange",
+   "cond": "+2 days, not stirred",
+   "conc": 10.0,
+   "k": 0.693,
+   "angle": 2.304
+  },
+  {
+   "juice": "Orange",
+   "cond": "+2 days, not stirred",
+   "conc": 20.0,
+   "k": 0.692,
+   "angle": 2.664
+  },
+  {
+   "juice": "Orange",
+   "cond": "+2 days, not stirred",
+   "conc": 30.0,
+   "k": 0.64,
+   "angle": 3.762
+  },
+  {
+   "juice": "Orange",
+   "cond": "+2 days, not stirred",
+   "conc": 60.0,
+   "k": 0.693,
+   "angle": 2.572
+  },
+  {
+   "juice": "Orange",
+   "cond": "+2 days, not stirred",
+   "conc": 70.0,
+   "k": 0.783,
+   "angle": 1.645
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 10.0,
+   "k": 0.613,
+   "angle": 1.591
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 20.0,
+   "k": 0.614,
+   "angle": 2.15
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 30.0,
+   "k": 0.685,
+   "angle": 1.614
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 40.0,
+   "k": 0.707,
+   "angle": 1.643
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 50.0,
+   "k": 0.731,
+   "angle": 1.363
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 60.0,
+   "k": 0.664,
+   "angle": 1.824
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 70.0,
+   "k": 0.851,
+   "angle": 0.901
+  },
+  {
+   "juice": "Orange",
+   "cond": "+2 days, not stirred",
+   "conc": 60.0,
+   "k": 0.691,
+   "angle": 2.563
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 50.0,
+   "k": 0.729,
+   "angle": 1.34
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 60.0,
+   "k": 0.664,
+   "angle": 1.83
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, stirred / clear",
+   "conc": 40.0,
+   "k": 0.949,
+   "angle": 1.533
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, stirred / clear",
+   "conc": 40.0,
+   "k": 1.005,
+   "angle": 2.062
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, stirred / clear",
+   "conc": 40.0,
+   "k": 0.965,
+   "angle": 1.662
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, stirred / clear",
+   "conc": 40.0,
+   "k": 0.952,
+   "angle": 1.546
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, stirred / clear",
+   "conc": 40.0,
+   "k": 0.984,
+   "angle": 1.832
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "+2 days, stirred / clear",
+   "conc": 50.0,
+   "k": 1.038,
+   "angle": 1.963
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "+2 days, stirred / clear",
+   "conc": 50.0,
+   "k": 1.038,
+   "angle": 1.969
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "+2 days, stirred / clear",
+   "conc": 50.0,
+   "k": 1.038,
+   "angle": 1.969
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "+2 days, stirred / clear",
+   "conc": 50.0,
+   "k": 1.038,
+   "angle": 1.964
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "+2 days, stirred / clear",
+   "conc": 50.0,
+   "k": 1.038,
+   "angle": 1.977
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "same day, settled < 1 h",
+   "conc": 50.0,
+   "k": 0.923,
+   "angle": 1.09
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "same day, settled < 1 h",
+   "conc": 40.0,
+   "k": 0.897,
+   "angle": 1.689
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "same day, settled < 1 h",
+   "conc": 30.0,
+   "k": 0.948,
+   "angle": 1.096
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "same day, settled < 1 h",
+   "conc": 20.0,
+   "k": 0.858,
+   "angle": 1.42
+  },
+  {
+   "juice": "Orange",
+   "cond": "same day, settled < 1 h",
+   "conc": 20.0,
+   "k": 0.835,
+   "angle": 1.473
+  },
+  {
+   "juice": "Orange",
+   "cond": "same day, settled < 1 h",
+   "conc": 10.0,
+   "k": 0.849,
+   "angle": 0.893
+  },
+  {
+   "juice": "Orange",
+   "cond": "same day, settled < 1 h",
+   "conc": 70.0,
+   "k": 0.974,
+   "angle": 0.182
+  },
+  {
+   "juice": "Orange",
+   "cond": "same day, settled < 1 h",
+   "conc": 60.0,
+   "k": 0.965,
+   "angle": 0.193
+  }
+ ],
+ "freshness_repour_max_angle": {
+  "Pineapple": 0.5679936086016102,
+  "Blackcurrant": 0.02525828869436492
+ }
+}

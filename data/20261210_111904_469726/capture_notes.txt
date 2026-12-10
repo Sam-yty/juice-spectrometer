@@ -1,0 +1,20 @@
+Flags written 2026-12-08, 12-10 rows added 2026-12-10 (see data/capture_flags.csv for all sessions). frames.csv is unchanged.
+ok_fresh / ok_stirred: measured right after mixing. settled_confirmed: a stirred repeat reads clearly higher.
+settled_suspected: not re-measured, but probably low for the same reason. superseded: replaced by a later repeat.
+unknown_mixing: mixing state not recorded. not_affected_clear: clear juice, settling not relevant.
+settled_2days: measured after standing ~2 days without stirring (12-10).
+Water reference in all 12-08 sessions after 12:29 and in the 12-10 session = the 12-08 12:29 water (20261208_122809_469154 C0001); dark = 12-02 R_DARK. The two 12-10 waters (115109 C0001/C0012) are excluded (suspected bubble).
+
+C0001  O_007            70%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). settled/stirred A 0.82 (550) to 0.76 (690 nm). V2.4: OK Orange (turbid) 42 %.
+C0002  O_009            90%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). settled/stirred A 1.10 (550) to 1.09 (690 nm). Reads HIGHER than stirred (unexplained; sediment poured into the cuvette?). V2.4: TOO_FEW_CHANNELS (dilute).
+C0003  O_009            90%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). settled/stirred A 1.07 (550) to 1.07 (690 nm). Reads HIGHER than stirred (unexplained; sediment poured into the cuvette?). V2.4: TOO_FEW_CHANNELS (dilute).
+C0004  O_010           100%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). settled/stirred A 1.09 (550) to 1.07 (690 nm). Reads HIGHER than stirred (unexplained; sediment poured into the cuvette?). V2.4: TOO_FEW_CHANNELS (dilute).
+C0005  P_001            10%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). settled/stirred A 0.70 (425) to 0.70 (690 nm). V2.4: OK Pineapple (turbid) 9 %.
+C0006  P_002            20%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). settled/stirred A 0.68 (425) to 0.62 (690 nm). V2.4: OK Pineapple (turbid) 12 %.
+C0007  P_003            30%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). settled/stirred A 0.73 (425) to 0.69 (690 nm). V2.4: OK Pineapple (turbid) 16 %.
+C0008  P_004            40%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). settled/stirred A 0.75 (425) to 0.69 (690 nm). V2.4: OK Pineapple (turbid) 24 %.
+C0009  P_005            50%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). settled/stirred A 0.76 (425) to 0.71 (690 nm). V2.4: OK Pineapple (turbid) 30 %.
+C0010  P_006            60%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). settled/stirred A 0.71 (425) to 0.65 (690 nm). V2.4: OK Pineapple (turbid) 29 %.
+C0011  P_007            70%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). settled/stirred A 0.90 (425) to 0.84 (690 nm). Same concentration as blind Test_001 (11:06), which read 0.66-0.77: settled readings vary with where the aliquot is taken. V2.4: OK Pineapple (turbid) 51 %.
+C0012  P_009            90%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). no stirred pair at this concentration. V2.4: OK Pineapple (turbid) 50 %.
+C0013  P_010           100%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). no stirred pair at this concentration. V2.4: OK Pineapple (turbid) 70 %.

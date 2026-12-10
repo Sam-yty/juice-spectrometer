@@ -7,8 +7,11 @@
 7. collect.py itself trains no model. Python syntax and synthetic calibration tested. Firmware V1.2 compiled with arduino-cli (arduino:mbed_nano 4.6.0) on 2026-12-04 and its serial protocol simulated against collect.py; not yet uploaded or tested on the physical Arduino by the assistant. V1.2 also prints STAT,<ms>,<STATUS2>,<ASTATUS> after each DATA line (raw saturation/gain status bytes); collect.py currently ignores these lines. Verify LED polarity and reference signals first. Keep gain/exposure fixed; if changed, update firmware and Python settings and recalibrate.
 8. AUTOMATIC / BATTERY / BLUETOOTH MODE (firmware AS7343_Standalone/AS7343_Standalone.ino, V2.4, 2026-12-08).
    No buttons, no PC, nothing stored on the device. Wiring as V1.2 plus 4 x AA holder to VIN/GND. LED stays on.
-   Blank, default = STORED, compiled in from model.h = dark 20261208_122809_469154:R_DARK (the 2026-12-02 dark)
-   and water 20261208_122809_469154:C0001 (2026-12-08 12:29), the reference of the 12-08 training data.
+   Blank, default = STORED, compiled in from model.h = dark R_DARK (the 2026-12-02 dark) and water
+   20261204_143212_082338:C0004 (2026-12-04 14:42, lab ultrapure water). Chosen 2026-12-10: waters of 12-01, 12-02
+   and 12-10 lie within +/-0.014 A of it; the 12-08 water (reference of the 12-08 data) was ~0.04 A brighter and
+   made blackcurrant 50 % read 60 % on 12-10. The light level varies from day to day: recalibrate with water
+   ("Recalibrate" on the phone) at the start of each session for the best accuracy.
    It is used after power-up and again every time a phone connects. To change the stored blank, edit
    load_training() in onboard_model.py, run python onboard_model.py, recompile and upload.
    Blank, optional = NEW: phone button "Recalibrate (water)" (or USB command CAL) with a water cuvette in and the
@@ -40,7 +43,18 @@
    water, measure again, multiply by 5. "Too strong" = 1 + 1, multiply by 2. Training: clear apple, pineapple and
    orange from 12-04 (12-04 references), blackcurrant 12-08, stirred pineapple and orange 12-08 selected by
    data/capture_flags.csv (12-08 references). RESULT adds state=, class=, ratio=; SELFTEST prints the ratio too.
-   V2.4 compiled with arduino-cli 2026-12-08 (387 kB); NOT yet flashed: run selftest (expect 12/12) after upload.
+   V2.4 compiled 2026-12-08 (387 kB) and flashed; SELFTEST 12/12 PASS on the board on 2026-12-10 (MODEL_ID
+   0x3C440460). Stored blank changed to the 12-04 water on 2026-12-10 (MODEL_ID 0x25F4D625; algorithm, centroids,
+   calibrations and self-test vectors unchanged): flashed 2026-12-10, INFO model=0x25F4D625, SELFTEST 12/12.
+   V2.4.1 (2026-12-10, same model): Recalibrate was refused with "saturation flag" on bubble-free water. The
+   sensor status flags cover all 18 channels, including the unused broadband clear channels, which saturate on
+   water. "sat" now means one of the 12 bands used reached 95 % of full scale; the raw flag is reported as "asat".
+   Model 0xEB03E674 (2026-12-10, firmware V2.4.1): concentration averages only calibration wavelengths whose fit
+   points span >= 0.2 A (CAL_MIN_RANGE). Blackcurrant 640/690 nm (A 0.03-0.16 over 10-100 %) had pulled
+   blackcurrant 50 % on 12-10 down to 47.5 with the stored blank (now 51.0); blackcurrant 12-08 on the stored
+   blank: bias -12.9 -> -4.9. LOO RMSE: apple 2.58 -> 2.67, clear pineapple 3.85 -> 3.10, blackcurrant
+   2.80 -> 2.77, others unchanged; classification unchanged.
+   Flashed 2026-12-10: INFO V2.4.1 model=0xEB03E674, SELFTEST 12/12 PASS on the board.
    Status: V2.2 flashed 2026-12-07, SELFTEST 8/8 PASS on the board (bit-identical to Python). V2.3 compiled with
    arduino-cli (arduino:mbed_nano 4.6.0, ArduinoBLE 2.1.0, 373 kB); phone page simulated in node with synthetic
    V2.3 data. Neither yet run on the phone.

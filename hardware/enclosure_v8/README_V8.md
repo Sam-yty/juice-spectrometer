@@ -1,25 +1,49 @@
-# V8.5 紧凑外壳
+# Enclosure V8.5 (compact shell)
 
-外形 122.8 × 113.2 × 65 mm（V8.4 为 132.5 × 116 × 65）。光路、电子件之间的相对位置不变，只把外壳往里收：
+Source: `spectrophotometer_v1.scad` (OpenSCAD). Set `part` to `base`, `lid_left`, `lid_right`, `tray`, `cap` or
+`lcd_bracket` and export each part as STL; the six STL files in this folder were exported this way. `exploded`,
+`assembled` and `layout` give the preview renders (`render_*.png`; `enclosure_preview.png` = exploded view).
 
-- 前壁（USB 一侧，两个仓共用）内移 2.8 mm，内壁面距托盘/面包板卡槽前沿 0.3 mm。托盘前沿改为与卡槽齐平（tray_y=2.7, tray_l=97.5）。
-- 光路仓左外壁内移 9.7 mm：内壁距 LED PCB 边 1.4 mm、距比色皿小盖 0.55 mm；lid_left 的比色皿开口左缘正好落在内壁面上。光路底板超出外壳的 1.2 mm 已裁掉。
-- USB 开口下移开口高度的一半（7 mm），开口 Z 33.1–47.1。代码里的 Nano 预览模型没动，所以预览中 USB 与开口不对齐，以实物为准。
-- 前壁在两颗 LED 螺丝的轴线上开 Ø6 mm 螺丝刀孔（X=7.3，Z=12.5 / 27.5），可以从外面直接拧。装好后用黑胶带封住，防止漏光进光路仓。
-- 左前螺丝柱移到 X=16，避开螺丝刀孔；其余三个螺丝柱都并入墙角。
+**Printing:** black PLA, 0.2 mm layers, no supports, the printer's default infill (printed on a Bambu Lab printer).
+The black walls enclose the whole optical path, so no tape is needed.
+**Fasteners:** 12 × No. 2 × 6.5 mm self-tapping screws: 4 lid corner posts, 4 tray, 2 LCD bracket, 2 LED module.
+**Cuvette:** 12 × 12 × 45 mm PMMA, 10 mm path (Kartell 0196100).
 
-仍需实物确认：底部开关孔 24×30 mm 与右前托盘支柱（117, 15.2）有部分重叠，打印前需检查。
+## V8.5 changes
 
-# V8.4 实测角落开关位置（历史）
+Outside size 122.8 × 113.2 × 65 mm (V8.4: 132.5 × 116 × 65). The optics and the electronics keep their relative
+positions; only the shell was brought in.
 
-电池盒开关朝底板，无额外支撑；原侧面开关孔封闭。底部操作孔24×30 mm，孔中心按实测：距长边12 mm、距出线端短边7 mm，位于该短边远离出线口的另一个角。电池盒安装时须按这个方向摆放。
+- Front wall (USB side, shared by both compartments) moved in by 2.8 mm; its inner face is 0.3 mm from the front
+  edge of the tray / breadboard pocket. The tray front edge is now flush with the pocket (tray_y = 2.7,
+  tray_l = 97.5).
+- Left outer wall of the optical compartment moved in by 9.7 mm: the inner wall is 1.4 mm from the LED PCB edge
+  and 0.55 mm from the cuvette cap; the left edge of the cuvette opening in `lid_left` lies on the inner wall face.
+  The 1.2 mm of optical base plate that stuck out of the shell was cut off.
+- USB opening moved down by half its height (7 mm); the opening now spans Z 33.1–47.1 mm. The Nano preview model
+  in the code was not moved, so in the preview the USB socket and the opening do not line up; the printed part is
+  correct.
+- Ø6 mm screwdriver holes in the front wall on the axes of the two LED screws (X = 7.3, Z = 12.5 / 27.5), so the
+  LED can be screwed in from outside.
+- Front-left screw post moved to X = 16 to clear the screwdriver holes; the other three posts are merged into the
+  corners.
+- The 24 × 30 mm battery-switch opening in the floor partly overlaps the right-front tray post (117, 15.2) in the
+  model; this caused no problem in the printed part.
 
-LED PCB侧边到中间隔板内侧实际相距10 mm。线头预留仍5 mm。实际光路仓壁高42 mm，加3 mm盖板后顶面45 mm，小盖顶53.2 mm，露出8.2 mm。
+## V8.4: battery switch in the corner (history)
 
-光路不抬高，电子仓盖顶高65 mm，约比比色皿座顶45 mm高20 mm。
+The battery holder's switch faces the floor, with no extra support; the earlier side opening is closed. Access
+opening in the floor 24 × 30 mm, centre placed from measurements: 12 mm from the long edge and 7 mm from the short
+edge at the cable end, in the corner of that short edge away from the cable exit. The battery holder must be fitted
+in this orientation.
 
-保留LED、sensor和管口位置，Sensor槽2.0 mm，小盖总间隙0.3 mm，比色皿槽12.6 mm。底部仍为电池上方托盘和面包板。
+Measured: LED PCB side edge to the inside of the middle partition 10 mm; 5 mm left for wire ends. Optical
+compartment wall 42 mm high; with the 3 mm lid the top is at 45 mm, the cap top at 53.2 mm (8.2 mm exposed).
 
-紧凑接线参考空间为面包板上方10 mm、屏幕后接头8 mm；这是按用户要求采用的布线预算，并非实测尺寸。装配时线束向侧边整理，勿挤压接头。
+The optics are not raised; the electronics lid top is at 65 mm, about 20 mm above the cuvette holder top (45 mm).
 
-六件：base、lid_left、lid_right、tray、cap、lcd_bracket，源码选择part导出。沿用No.2×6.5自攻螺丝。enclosure_preview.png 仍是 V8.2 的旧图。
+Kept: LED, sensor and tube positions; sensor slot 2.0 mm; total cap clearance 0.3 mm; cuvette slot 12.6 mm. The
+tray and breadboard sit above the battery holder.
+
+Wiring space budget: 10 mm above the breadboard and 8 mm behind the LCD header (a design budget, not a measured
+size). Route the wires to the sides and do not press on the headers.

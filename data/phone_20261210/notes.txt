@@ -1,0 +1,30 @@
+Phone (iPhone, Bluefy) history exported 2026-12-10 13:05 with the phone app commit 1f941fe (copy/share export).
+The export holds the whole phone history (12-07, 12-08, 12-10). Phone times are UTC ("Z") = UK time in December.
+
+2026-12-10 standalone test, battery, firmware V2.4 (model 0x25F4D625, stored blank = 12-04 lab ultrapure water)
+  12:31:13 seq1  TOO_WEAK           = empty holder (no cuvette); A vs stored ~ 0 (-0.004)
+  12:31:58 seq2  water_check +0.039 = EMPTY CUVETTE (wrongly shown as water)
+  12:32:45 seq3  water_check -0.038 = water
+  12:33:03 seq4  water_check -0.038 = water, repeat
+  12:34:03 seq5  Pineapple turbid 39.5 % = pineapple 40 %, stirred
+  12:34:45 seq6  AMBIGUOUS (dilute x5) = orange 100 %
+  12:35:30 seq7  Orange clear 28.5 % = orange 100 % diluted 1+4, NOT stirred
+  12:36:20 seq8  Orange turbid 19.8 % = same tube stirred (x5 = 99 %)
+  12:36:59 seq9  water_check -0.037 = water
+  12:40:29 seq1  water_check -0.037 (device restarted)
+  12:41:04 seq2  calibration REFUSED "saturation flag" -> fixed in V2.4.1 (flag covers unused clear channels)
+Firmware V2.4.1 (same model):
+  12:56:20 seq1  water_check -0.021 (sat=0, asat=1)
+  12:57:03 seq2  calibration OK, -0.020 vs stored -> new blank (RAM)
+  12:57:38-12:59:21 seq3-6 pineapple 40 % stirred, same cuvette left in: 42.2, 39.9, 38.2, 36.1 (settling: counts rise
+                 within each capture; seq3 frames 1-3 taken while the liquid was still moving)
+  13:05:15 seq8  water_check +0.034 vs the new blank (+0.014 vs stored)
+
+Light level (raw 475 nm, water): 3600-3608 from 12:32 to 12:41, 3482 at 12:56, 3211 at 13:05 (stored blank 3272).
+Empty cuvette 3015, empty holder 3329: both flat (no spectral feature), only the level differs from water.
+
+Second export juicespec_frames_2026-12-10-13-30-29.csv (frames only), captures 13:09-13:28:
+  UNLABELLED - do not use for evaluation (user, 2026-12-10). Several were triggered unintentionally; the
+  blackcurrant readings "look right" but concentrations are unknown; the 13:28 sample read as clear pineapple
+  is of unknown identity; a freshly made apple sample of unknown concentration was identified correctly
+  (apple capture not in this export).

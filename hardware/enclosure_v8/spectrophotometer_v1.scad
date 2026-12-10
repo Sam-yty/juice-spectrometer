@@ -3,7 +3,7 @@
 // moved in 9.7 mm to the LED PCB / cap; USB opening lowered by half its height;
 // screwdriver access holes in the front wall on the two LED screw axes.
 // Nano 33 BLE Sense Rev2: official ABX00069 mechanical drawing, page 16.
-// Units: mm. Original design, CC BY 4.0.
+// Units: mm. Original design, CERN-OHL-P-2.0 (see hardware/LICENSE).
 // CONCEPT FIT: measure the real cuvette, connectors and boards before printing.
 // F5: preview. F6: render. Set part to export each printable component.
 
@@ -84,7 +84,7 @@ wall = 2.4;
 floor_t = 3;
 lid_t = 3;
 partition_x = 43.8; // LED PCB outer edge X=33.8; actual gap=10
-led_access_d = 6; // Front-wall screwdriver holes on the two LED screw axes; tape over after assembly
+led_access_d = 6; // Front-wall screwdriver holes on the two LED screw axes (no tape needed in the printed device)
 screw_pilot_d = 1.8; // Trial printed pilot for No.2 (2.2 mm) self-tapping screws
 screw_clear_d = 2.6; // Clearance for No.2 x 6.5 mm screws
 selftap_length = 6.5;
@@ -691,7 +691,7 @@ module final_optics(mode="body") {
 // Integrated optical tunnel V1.6 | Tianyi Yu | 2026-11-26
 // One integrated black tunnel body; small cuvette cap only.
 // Optical compartment only; electronics remain external. Units: mm.
-// CC BY 4.0. Mechanical reference: Adafruit AS7343 official Eagle PCB.
+// CERN-OHL-P-2.0. Mechanical reference: Adafruit AS7343 official Eagle PCB.
 // part="fixture" exports the body; part="cap" the small sample cap.
 
 /* [View] */

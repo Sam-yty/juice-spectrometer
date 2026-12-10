@@ -37,7 +37,7 @@
 #include <ArduinoBLE.h>
 #include "juice_algo.h"
 
-const char FW_VERSION[] = "AS7343_STANDALONE_V2.4";
+const char FW_VERSION[] = "AS7343_STANDALONE_V2.4.1";
 const as7343_gain_t GAIN_SETTING = AS7343_GAIN_256X;
 const uint8_t ATIME_SETTING = 99;
 const uint16_t ASTEP_SETTING = 599;
@@ -306,6 +306,19 @@ bool captureFrames(uint16_t (*buf)[12], uint8_t *s2, uint8_t *as, int base, int 
 
 bool capture() { bool ok = captureFrames(sampleF, sampleS2, sampleAs, 0, N_FRAMES); progressFrames = 0; return ok; }
 
+// Saturation. The sensor's status flags (STATUS2 ASAT, ASTATUS bit 7) cover all 18 channels, including the
+// broadband clear (VIS) channels that are not used; on water the clear channels saturate while the 12 bands
+// stay far below full scale (max ~8.6k of 60k counts), so the flags set on every water (calibration refused
+// 2026-12-10). "sat" therefore means: one of the 12 bands reached LIMIT in some frame; "asat" is the raw flag.
+bool bandsSaturated(uint16_t (*f)[12]) {
+  for (int k = 0; k < N_FRAMES; k++) for (int i = 0; i < 12; i++) if (f[k][i] >= LIMIT) return true;
+  return false;
+}
+bool statusFlagSet(const uint8_t *s2, const uint8_t *as) {
+  for (int k = 0; k < N_FRAMES; k++) if ((s2[k] & 0x18) || (as[k] & 0x80)) return true;
+  return false;
+}
+
 void discardFrames(int n) {   // after switching the LED
   uint16_t f[12]; uint8_t s2, as;
   for (int k = 0; k < n; k++) { blePollCommands(); readFrame(f, s2, as); }
@@ -345,8 +358,7 @@ void analyseCapture() {
     double m = s / N_FRAMES, var = (ss - N_FRAMES * m * m) / (N_FRAMES - 1);
     sdA[i] = sqrt(var > 0 ? var : 0);
   }
-  bool sat = false;
-  for (int f = 0; f < N_FRAMES; f++) if ((sampleS2[f] & 0x18) || (sampleAs[f] & 0x80)) sat = true;
+  bool sat = bandsSaturated(sampleF), asat = statusFlagSet(sampleS2, sampleAs);
   int nGood = 0, neg = 0; double lo = 1e9, hi = -1e9, sum = 0;
   for (int j = 0; j < N_SHAPE; j++) {
     double a = A[SHAPE_IDX[j]];
@@ -364,8 +376,8 @@ void analyseCapture() {
     drawText(8, 40, 2, ST77XX_WHITE, s);
     drawText(8, 64, 1, ST77XX_WHITE, refSource ? "Against the NEW blank; blank unchanged." : "Against the stored blank; blank unchanged.");
     drawText(8, 76, 1, ST77XX_RED, stored);
-    snprintf(b, sizeof(b), "kind=water_check;seq=%u;blank=%s;offset=%.4f;range=%.4f;sat=%d;model=%08lX",
-             captureNo + 1, blankName(), sum / nGood, hi - lo, sat, (unsigned long)MODEL_ID);
+    snprintf(b, sizeof(b), "kind=water_check;seq=%u;blank=%s;offset=%.4f;range=%.4f;sat=%d;asat=%d;model=%08lX",
+             captureNo + 1, blankName(), sum / nGood, hi - lo, sat, asat, (unsigned long)MODEL_ID);
   } else if (neg >= 3) {
     drawText(8, 4, 3, ST77XX_YELLOW, "NO SAMPLE?");
     drawText(8, 40, 1, ST77XX_WHITE, "Brighter than the blank: cuvette missing or lid open.");
@@ -413,11 +425,11 @@ void analyseCapture() {
     static const char *TS[] = {"OK", "NOT_RECOGNISED", "TOO_WEAK", "TOO_DARK", "AMBIGUOUS"};
     static const char *CS[] = {"OK", "ABOVE_RANGE", "BELOW_RANGE", "TOO_CONCENTRATED", "NA"};
     snprintf(b, sizeof(b), "kind=sample;seq=%u;blank=%s;type=%s;juice=%s;state=%s;class=%s;ratio=%.3f;angle=%.2f;second=%s;"
-             "angle2=%.2f;limit=%.2f;conc_status=%s;conc=%.2f;rmse=%.2f;spread=%.2f;unit=%%;sat=%d;model=%08lX",
+             "angle2=%.2f;limit=%.2f;conc_status=%s;conc=%.2f;rmse=%.2f;spread=%.2f;unit=%%;sat=%d;asat=%d;model=%08lX",
              captureNo + 1, blankName(), TS[res.typeStatus], res.juice >= 0 ? JUICE_NAMES[res.juice] : "-",
              res.state >= 0 ? STATE_NAMES[res.state] : "-", res.cls >= 0 ? CLASS_NAMES[res.cls] : "-", res.ratio, res.angle,
              res.second >= 0 ? CLASS_NAMES[res.second] : "-", res.angle2, ANGLE_REJECT_DEG,
-             CS[res.concStatus], res.conc, res.cls >= 0 ? CONC_LOO_RMSE[res.cls] : NAN, res.spread, sat,
+             CS[res.concStatus], res.conc, res.cls >= 0 ? CONC_LOO_RMSE[res.cls] : NAN, res.spread, sat, asat,
              (unsigned long)MODEL_ID);
   }
   appendList(b, sizeof(b), "A", A);
@@ -465,9 +477,8 @@ void calibrate() {
     state = ST_MONITOR; bleSendStatus(); footerKey = -1; return;
   }
   RefStats r; juiceRefStats(darkF, N_FRAMES, sampleF, N_FRAMES, r);
-  bool sat = false;
-  for (int f = 0; f < N_FRAMES; f++)
-    if ((sampleS2[f] & 0x18) || (sampleAs[f] & 0x80) || (darkS2[f] & 0x18) || (darkAs[f] & 0x80)) sat = true;
+  bool sat = bandsSaturated(sampleF) || bandsSaturated(darkF);
+  bool asat = statusFlagSet(sampleS2, sampleAs) || statusFlagSet(darkS2, darkAs);   // reported only
   double A[N_CH];   // the new water against the STORED blank
   uint16_t valid = juiceAbsorbance(sampleF, N_FRAMES, FIXED_REF, LIMIT, A);
   const char *why = "";
@@ -479,7 +490,7 @@ void calibrate() {
     if (finiteD(A[ch])) { nGood++; sum += A[ch]; if (A[ch] < lo) lo = A[ch]; if (A[ch] > hi) hi = A[ch]; }
   }
   double mean = nGood ? sum / nGood : NAN, range = nGood ? hi - lo : NAN;
-  if (!*why && sat) why = "saturation flag";
+  if (!*why && sat) why = "band channel saturated";
   if (!*why && nGood < N_SHAPE) why = "not comparable with stored blank";
   if (!*why && range > CAL_RANGE) why = "not flat: is it water?";
   if (!*why && fabs(mean) > CAL_MEAN) why = "light level far from stored blank";
@@ -502,8 +513,8 @@ void calibrate() {
   }
   drawChart(A, valid);
   static char b[512];
-  snprintf(b, sizeof(b), "kind=calibration;seq=%u;status=%s;reason=%s;blank=%s;offset=%.4f;range=%.4f;sat=%d;model=%08lX",
-           seq, ok ? "OK" : "REFUSED", ok ? "-" : why, blankName(), mean, range, sat, (unsigned long)MODEL_ID);
+  snprintf(b, sizeof(b), "kind=calibration;seq=%u;status=%s;reason=%s;blank=%s;offset=%.4f;range=%.4f;sat=%d;asat=%d;model=%08lX",
+           seq, ok ? "OK" : "REFUSED", ok ? "-" : why, blankName(), mean, range, sat, asat, (unsigned long)MODEL_ID);
   appendList(b, sizeof(b), "A", A);
   appendList(b, sizeof(b), "dark", r.darkMean, 1);
   appendList(b, sizeof(b), "dnoise", r.darkNoise, 1);

@@ -1,7 +1,7 @@
 // Integrated optical tunnel V1.2 | Tianyi Yu | 2026-11-26
 // One integrated black tunnel body; small cuvette cap only.
 // Optical compartment only; electronics remain external. Units: mm.
-// CC BY 4.0. Mechanical reference: Adafruit AS7343 official Eagle PCB.
+// CERN-OHL-P-2.0. Mechanical reference: Adafruit AS7343 official Eagle PCB.
 // part="fixture" exports the body; part="cap" the small sample cap.
 
 /* [View] */

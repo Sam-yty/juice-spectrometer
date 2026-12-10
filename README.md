@@ -22,7 +22,8 @@ desktop computer. On an iPhone, open it in the free **Bluefy** browser, because 
 | `data/` | Raw data: one folder per acquisition session, every frame of every capture. |
 | `analysis_results/` | Figures and tables produced by the scripts. |
 | `firmware_archive/` | Exact sources and binaries of earlier firmware (V1.0, V1.1), and which session used which version. |
-| `hardware/` | Enclosure (OpenSCAD source + STL, V8) and the optical-path fixture. |
+| `hardware/` | Enclosure (OpenSCAD source + STL, V8.5), the optical-path fixture and the bill of materials (`BOM.csv`). |
+| `report_figures.py`, `docs_figures.py` | Figures for the coursework report and its documentation appendix (written to `report/figures/`). |
 
 Setup and operating notes for each part are in `README.txt`.
 
@@ -38,24 +39,27 @@ spectrum, so stirred pineapple and stirred orange are only ~3° apart. The class
 state, and pineapple versus orange is then decided by A(475)/A(550) against a threshold for that state; the
 direction reverses between the clear and turbid states. If A(475) > 3, the device asks for a 1 + 4 dilution.
 Concentration uses per-class inverse calibrations c(A) at 4–8 wavelengths (quadratic, or an isotonic
-piecewise-linear table where c(A) is not monotonic over the range, i.e. turbid orange), averaged.
+piecewise-linear table where c(A) is not monotonic over the range, i.e. turbid orange), averaged over the
+wavelengths whose calibration points span at least 0.2 in A. Narrower channels (e.g. blackcurrant at 640/690 nm)
+turn a small blank error into a large concentration error and are not used (model 0xEB03E674, 2026-12-10).
 
-## Status and known limitations (2026-12-08)
+## Status and known limitations (2026-12-10)
 
 * Training and validation data come from one stock bottle per juice (apple, pineapple, orange, blackcurrant).
   The leave-one-out figures are therefore optimistic: an orange juice measured on another day was identified
-  correctly, but its concentration read about 35 % instead of 100 %.
-* V2.2's algorithm passed its on-board self-test (8/8 vectors identical to Python). V2.4 (two-step model) is
-  compiled but **not yet flashed**: run `selftest` (12 vectors) after uploading. Its C++ was not run on a PC
-  (no host compiler here). The detection and recalibration thresholds are provisional.
-* V2.4 leave-one-out (2026-12-08): juice correct apple 10/10, clear pineapple 7/8 (20 % → apple), clear orange
+  correctly, but its concentration read 12 % instead of 100 % (model 0xEB03E674).
+* V2.4.1 (two-step model 0xEB03E674) is on the board: `selftest` 12/12 PASS on 2026-12-10 (C++ identical to Python
+  within 1e-6, including the AMBIGUOUS, TOO_DARK and NOT_RECOGNISED cases). The automatic detection and
+  recalibration thresholds are still provisional.
+* Leave-one-out (model 0xEB03E674, 2026-12-10): juice correct apple 10/10, clear pineapple 7/8 (20 % → apple), clear orange
   10/10, blackcurrant 9/10 (10 % → pineapple), turbid pineapple 10/10, turbid orange 7/9 (90 % → dilute, 100 %
-  → too dark; no wrong juice). Concentration RMSE (% units): 2.6, 3.9, 1.2, 2.8, 2.5, 7.0. Grape is accepted
+  → too dark; no wrong juice). Concentration RMSE (% units): 2.67, 3.10, 1.16, 2.77, 2.48, 7.00. Grape is accepted
   as blackcurrant (6° away): both are anthocyanin spectra and cannot be separated by shape.
 * Settled and freshly stirred juice cannot be told apart reliably from one measurement (shape change 0.6–1.7°).
   Measuring the same cuvette before and after stirring can: A(600) settled/stirred = 0.81–0.94.
-* By default the device uses a stored blank (dark and water references from 2026-12-02 and 2026-12-04, the ones
-  the model was trained with). Water measured on another day read between −0.014 and +0.002 AU against it. A new
+* By default the device uses a stored blank (dark from 2026-12-02, laboratory ultrapure water from 2026-12-04).
+  Water on the PC set-up read within ±0.014 AU of it on four of five days (−0.04 on 2026-12-08); re-inserting
+  the same water cuvette in the standalone device gave −0.038 to +0.014 AU, depending on its orientation. A new
   water blank can be measured from the phone; it lasts until the phone reconnects.
 
 ## Data

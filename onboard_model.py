@@ -25,7 +25,8 @@ Algorithm:
     c = q2 A^2 + q1 A + q0 if that increases over the A range of the data (tangent line outside the range,
     so it never turns back); otherwise (turbid orange, whose A saturates) a piecewise-linear table through
     the mean A of each concentration, made non-decreasing by isotonic regression, end segments extended.
-    The estimates of all usable wavelengths are averaged. (Inverse fits gave a lower leave-one-out error
+    Wavelengths whose fit points span less than CAL_MIN_RANGE in A are dropped (too sensitive to blank
+    error). The estimates of the remaining wavelengths are averaged. (Inverse fits gave a lower leave-one-out error
     than A(c) fits for every class; the table replaced a straight-line fallback that put turbid orange
     10 % at -11 % in leave-one-out.)
 
@@ -67,6 +68,13 @@ CAL_CAND_NM = [425, 450, 475, 515, 550, 600, 640, 690]
 CAL_MIN_POINTS = 4
 MAX_KNOTS = 12
 CAL_MIN_SIGNAL = 0.1   # a calibration channel needs at least this much absorbance in its fit points
+# 2026-12-10: a calibration channel also needs its fit points to span at least this much absorbance.
+# Channels where the juice hardly absorbs (blackcurrant 640/690 nm: A 0.03-0.16 over 10-100 %) turn a
+# small blank error into a large concentration error (dc/dA ~1000 %/A: 0.01 A -> 10 points), and pulled
+# blackcurrant 50 % on 12-10 down to 47.5 with the stored blank. Leave-one-out, with a uniform blank
+# offset added to the held-out sample: blackcurrant RMSE 2.80/6.7/12.7 % (offset 0/0.02/0.04 A) ->
+# 2.77/3.5/5.2; clear pineapple 3.85 -> 3.10 at no offset; apple 2.58 -> 2.67; other classes unchanged.
+CAL_MIN_RANGE = 0.2
 JUICES = ['Apple', 'Pineapple', 'Orange', 'Blackcurrant']
 STATES = ['clear', 'turbid']
 CLASSES = [('Apple', 'clear'), ('Pineapple', 'clear'), ('Orange', 'clear'), ('Blackcurrant', 'clear'),
@@ -238,6 +246,8 @@ def fit(samples, reject=np.inf):
                 cv.update(ka=ka, kc=kc)
             curves.append(cv)
         if not curves: raise ValueError(f'{c}: no usable calibration wavelength')
+        wide = [cv for cv in curves if cv['ka'] or cv['a_hi'] - cv['a_lo'] >= CAL_MIN_RANGE]
+        curves = wide or curves
         model['cal'].append(curves)
     for s_i, st in enumerate(STATES):
         r = {j: np.array([ratio_of(s['A']) for s in samples if s['cls'] == (j, st)]) for j in ('Pineapple', 'Orange')}
@@ -262,6 +272,10 @@ def frames(sess, cid):
 
 REF_1204 = ('20261204_143212_082338', 'R_DARK', 'C0004')   # 12-04 decision: newest water for all 12-04 samples
 REF_1208 = ('20261208_122809_469154', 'R_DARK', 'C0001')   # the 12:29 water, used by every 12-08 session
+# Device default blank (FIXED_REF), chosen 2026-12-10: the 12-04 lab ultrapure water. Against it, the waters of
+# 12-01, 12-02 and 12-10 lie within +/-0.014 A (flat); 12-08 was ~0.04 A brighter all day (both waters), so the
+# 12-08 water is the training reference of the 12-08 data but a poor default.
+REF_FIXED = REF_1204
 
 
 def ref_frames(ref):
@@ -434,7 +448,7 @@ def main():
         rmse.append(float(np.sqrt(np.mean(e**2))) if len(e) else float('nan'))
 
     model = fit(train, reject)
-    xd, xw = ref_frames(REF_1208)
+    xd, xw = ref_frames(REF_FIXED)
     model.update(conc_loo_rmse=rmse, ref=ref_stats(xd, xw))
     rows = []
     for t in tests:
@@ -468,7 +482,7 @@ def main():
                          training=f"{len(train)} captures: clear apple/pineapple/orange 12-04, blackcurrant 12-08, "
                                   f"turbid pineapple/orange 12-08 stirred (data/capture_flags.csv)",
                          refs=f"12-04 captures: {REF_1204[0]}:{REF_1204[1]}+{REF_1204[2]}; 12-08 captures: {REF_1208[0]}:{REF_1208[1]}+{REF_1208[2]}",
-                         fixed_ref=f"dark {REF_1208[0]}:{REF_1208[1]} (12-02 dark), water {REF_1208[0]}:{REF_1208[2]} (2026-12-08 12:29)",
+                         fixed_ref=f"dark {REF_FIXED[0]}:{REF_FIXED[1]} (12-02 dark), water {REF_FIXED[0]}:{REF_FIXED[2]} (2026-12-04 14:42, lab ultrapure water)",
                          excluded='12-04 pineapple Q:C0003/C0001; unstirred/superseded 12-08 captures; 12-04 blackcurrant (other batch)',
                          reject_rule=f'{REJECT_FACTOR} x max LOO own-class angle ({strong.angle_own.max():.3f} deg)',
                          blackcurrant_units='% of stock (12-08 series 10-100)')
