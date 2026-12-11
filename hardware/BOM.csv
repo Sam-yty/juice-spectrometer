@@ -6,12 +6,12 @@ item,supplier_part,description,supplier,qty,unit_GBP_ex_VAT,unit_GBP_inc_VAT,lin
 5,102834,Tactile button switch 6 mm (20-pack),The Pi Hut,1,1.83,2.20,2.20,no,Ordered; final design has no buttons (phone app instead)
 6,104279,Premium male/male jumper wires 40 x 150 mm,The Pi Hut,1,2.83,3.40,3.40,yes (part of pack),Wiring
 7,102872,Premium female/male extension jumper wires 20 x 75 mm,The Pi Hut,1,1.42,1.70,1.70,yes (part of pack),LCD and LED leads
-8,100058,Half-size breadboard (white),The Pi Hut,1,2.50,3.00,3.00,yes,Sits on the tray above the battery holder
+8,100058,Half-size breadboard (white),The Pi Hut,1,2.50,3.00,3.00,yes,Self-adhesive back stuck on top of the battery holder
 9,102848,4 x AA battery holder with on/off switch,The Pi Hut,1,2.17,2.60,2.60,yes,6 V to VIN; switch reached through the base
 10,104894,X-Power 1.5 V AA alkaline batteries (2-pack),The Pi Hut,2,2.08,2.50,5.00,yes,4 cells
 11,Delivery,Delivery,The Pi Hut,1,3.17,3.80,3.80,-,
 12,ABX00069,Arduino Nano 33 BLE Sense Rev2,existing (not purchased),1,,,,yes,Supplied by the course; not on the order
-13,-,"3D-printed enclosure in black PLA (base, lid_left, lid_right, tray, cap, lcd_bracket)",Bambu Lab printer,1,,,,yes,"0.2 mm layers, no supports, default infill; STL in hardware/enclosure_v8; filament mass not recorded"
-14,-,No.2 x 6.5 mm self-tapping screws (about 2.2 mm),workshop stock,12,,,,yes,"4 lid corner posts, 4 tray, 2 LCD bracket, 2 LED module"
+13,-,"3D-printed enclosure V8.7 in black PLA (base, lid, cap, lcd_bracket)",Bambu Lab printer,1,,,,yes,"0.2 mm layers, no supports, default infill; STL in hardware/enclosure_v8; filament mass not recorded"
+14,-,No.2 x 6.5 mm self-tapping screws (about 2.2 mm),workshop stock,8,,,,yes,"4 lid corner posts, 2 LCD bracket, 2 LED module"
 15,0196100,"Kartell PMMA cuvette 4.5 mL, 12 x 12 x 45 mm, 10 mm path, four clear faces",laboratory stock (supplier no. 11388773),,,,,yes,"Consumable, not purchased; same type as used on the benchtop spectrophotometer"
 ,,TOTAL purchased (order of 2026-11-16 incl. delivery),,,44.66,,53.59,,"Supplier order total; VAT 8.93. Line totals inc. VAT round to 53.60. Parts in the final build (all but item 5): 51.39"

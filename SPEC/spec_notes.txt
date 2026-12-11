@@ -19,3 +19,12 @@ Turbid pineapple benchtop/AS7343 = 2.0-2.3 at 425-690 nm, the same factor at 10 
 turbid orange AS7343/benchtop = 0.55-0.75. Explanation (inference, not yet tested): particles scatter light; the
 benchtop's narrow beam/acceptance counts scattered light as lost, the AS7343 close to the cuvette collects part of it.
 Test: filter or centrifuge pineapple juice; the factor should drop towards 1.
+
+2026-12-11 benchtop set (Thermo Scientific INSIGHT, 400-800 nm, 1 nm, absorbance): Benchtop_20261211_spectra.csv
+Read from the instrument workbook with read_iwbk.py (A = -log10 T checked for every sample). 27 scans, 16:30-17:05:
+water blank; apple 100-10 % (10 % steps); pineapple, cranberry, blackcurrant, orange at 10, 7.5, 5, 2.5 %.
+These are OTHER samples, not the bottles measured on the AS7343, and the stocks differ: the blackcurrant stock is
+about 11x stronger than the 12-08 one (10 % here peaks at 1.34 at 521 nm; 12-08 100 % peaked at 1.23).
+Stirring before the scan was not recorded. Apple reads about -0.007 at 700-800 nm (baseline offset of this series).
+Cranberry is not part of the project and is not used. Used in report_figures.fig_benchtop (apple; pineapple and
+orange 10 %) next to the 12-08 same-bottle comparison.

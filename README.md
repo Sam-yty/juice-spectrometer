@@ -22,7 +22,7 @@ desktop computer. On an iPhone, open it in the free **Bluefy** browser, because 
 | `data/` | Raw data: one folder per acquisition session, every frame of every capture. |
 | `analysis_results/` | Figures and tables produced by the scripts. |
 | `firmware_archive/` | Exact sources and binaries of earlier firmware (V1.0, V1.1), and which session used which version. |
-| `hardware/` | Enclosure (OpenSCAD source + STL, V8.5), the optical-path fixture and the bill of materials (`BOM.csv`). |
+| `hardware/` | Enclosure (OpenSCAD source + STL, V8.7), the optical-path fixture and the bill of materials (`BOM.csv`). |
 | `report_figures.py`, `docs_figures.py` | Figures for the coursework report and its documentation appendix (written to `report/figures/`). |
 
 Setup and operating notes for each part are in `README.txt`.

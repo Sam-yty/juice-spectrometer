@@ -1,0 +1,706 @@
+sigma,spec,frame,cls,juice,conc,pred,angle,juice_ok_no_reject,juice_ok,conc_true_class
+0.01,20261204_135859_053205:C0001,0,Apple (clear),Apple,100,Apple (clear),1.8022,True,True,109.49
+0.01,20261204_135859_053205:C0001,1,Apple (clear),Apple,100,Apple (clear),2.4877,True,True,107.32
+0.01,20261204_135859_053205:C0001,2,Apple (clear),Apple,100,Apple (clear),1.9795,True,True,108.14
+0.01,20261204_135859_053205:C0001,3,Apple (clear),Apple,100,Apple (clear),2.1664,True,True,105.52
+0.01,20261204_135859_053205:C0001,4,Apple (clear),Apple,100,Apple (clear),2.7282,True,True,105.73
+0.01,20261204_135859_053205:C0001,5,Apple (clear),Apple,100,Apple (clear),2.1312,True,True,106.31
+0.01,20261204_135859_053205:C0001,6,Apple (clear),Apple,100,Apple (clear),1.4341,True,True,106.32
+0.01,20261204_135859_053205:C0001,7,Apple (clear),Apple,100,Apple (clear),2.0527,True,True,105.08
+0.01,20261204_135859_053205:C0001,8,Apple (clear),Apple,100,Apple (clear),2.8217,True,True,106.01
+0.01,20261204_135859_053205:C0001,9,Apple (clear),Apple,100,Apple (clear),1.3347,True,True,106.43
+0.01,20261204_135859_053205:C0001,10,Apple (clear),Apple,100,Apple (clear),2.4043,True,True,106.25
+0.01,20261204_135859_053205:C0001,11,Apple (clear),Apple,100,Apple (clear),2.9255,True,True,103.99
+0.01,20261204_135859_053205:C0001,12,Apple (clear),Apple,100,Apple (clear),2.6355,True,True,107.55
+0.01,20261204_135859_053205:C0001,13,Apple (clear),Apple,100,Apple (clear),1.4347,True,True,107.85
+0.01,20261204_135859_053205:C0001,14,Apple (clear),Apple,100,Apple (clear),1.8662,True,True,104.66
+0.01,20261204_135859_053205:C0001,15,Apple (clear),Apple,100,Apple (clear),2.3613,True,True,107.17
+0.01,20261204_135859_053205:C0001,16,Apple (clear),Apple,100,Apple (clear),2.7881,True,True,101.9
+0.01,20261204_135859_053205:C0001,17,Apple (clear),Apple,100,Apple (clear),1.901,True,True,106.18
+0.01,20261204_135859_053205:C0001,18,Apple (clear),Apple,100,Apple (clear),1.9983,True,True,107.84
+0.01,20261204_135859_053205:C0001,19,Apple (clear),Apple,100,Apple (clear),1.5523,True,True,103.49
+0.01,20261204_143212_082338:C0007,0,Apple (clear),Apple,90,Apple (clear),2.944,True,True,85.64
+0.01,20261204_143212_082338:C0007,1,Apple (clear),Apple,90,Apple (clear),2.752,True,True,86.591
+0.01,20261204_143212_082338:C0007,2,Apple (clear),Apple,90,Apple (clear),3.2522,True,True,86.289
+0.01,20261204_143212_082338:C0007,3,Apple (clear),Apple,90,Apple (clear),2.7919,True,True,85.591
+0.01,20261204_143212_082338:C0007,4,Apple (clear),Apple,90,Apple (clear),4.0242,True,True,85.929
+0.01,20261204_143212_082338:C0007,5,Apple (clear),Apple,90,Apple (clear),2.2862,True,True,84.801
+0.01,20261204_143212_082338:C0007,6,Apple (clear),Apple,90,Apple (clear),3.9726,True,True,85
+0.01,20261204_143212_082338:C0007,7,Apple (clear),Apple,90,Apple (clear),2.9677,True,True,86.488
+0.01,20261204_143212_082338:C0007,8,Apple (clear),Apple,90,Apple (clear),2.6605,True,True,85.685
+0.01,20261204_143212_082338:C0007,9,Apple (clear),Apple,90,Apple (clear),2.7469,True,True,84.874
+0.01,20261204_143212_082338:C0007,10,Apple (clear),Apple,90,Apple (clear),2.213,True,True,83.786
+0.01,20261204_143212_082338:C0007,11,Apple (clear),Apple,90,Apple (clear),2.5391,True,True,83.804
+0.01,20261204_143212_082338:C0007,12,Apple (clear),Apple,90,Apple (clear),3.0674,True,True,85.959
+0.01,20261204_143212_082338:C0007,13,Apple (clear),Apple,90,Apple (clear),2.0619,True,True,84.379
+0.01,20261204_143212_082338:C0007,14,Apple (clear),Apple,90,Apple (clear),3.8039,True,True,83.738
+0.01,20261204_143212_082338:C0007,15,Apple (clear),Apple,90,Apple (clear),2.5296,True,True,83.262
+0.01,20261204_143212_082338:C0007,16,Apple (clear),Apple,90,Apple (clear),2.7543,True,True,85.644
+0.01,20261204_143212_082338:C0007,17,Apple (clear),Apple,90,Apple (clear),2.6107,True,True,89.914
+0.01,20261204_143212_082338:C0007,18,Apple (clear),Apple,90,Apple (clear),3.8117,True,True,84.403
+0.01,20261204_143212_082338:C0007,19,Apple (clear),Apple,90,Apple (clear),1.3228,True,True,85.845
+0.01,20261204_143212_082338:C0008,0,Apple (clear),Apple,80,Apple (clear),3.8767,True,True,79.98
+0.01,20261204_143212_082338:C0008,1,Apple (clear),Apple,80,Apple (clear),4.6495,True,True,75.564
+0.01,20261204_143212_082338:C0008,2,Apple (clear),Apple,80,Apple (clear),2.137,True,True,79.621
+0.01,20261204_143212_082338:C0008,3,Apple (clear),Apple,80,Apple (clear),4.4886,True,True,77.38
+0.01,20261204_143212_082338:C0008,4,Apple (clear),Apple,80,Apple (clear),3.8117,True,True,78.726
+0.01,20261204_143212_082338:C0008,5,Apple (clear),Apple,80,Apple (clear),3.8927,True,True,81.662
+0.01,20261204_143212_082338:C0008,6,Apple (clear),Apple,80,Apple (clear),2.2771,True,True,78.741
+0.01,20261204_143212_082338:C0008,7,Apple (clear),Apple,80,Apple (clear),4.0655,True,True,79.299
+0.01,20261204_143212_082338:C0008,8,Apple (clear),Apple,80,Apple (clear),2.8332,True,True,80.289
+0.01,20261204_143212_082338:C0008,9,Apple (clear),Apple,80,Apple (clear),4.0718,True,True,81.506
+0.01,20261204_143212_082338:C0008,10,Apple (clear),Apple,80,Apple (clear),4.2865,True,True,82.074
+0.01,20261204_143212_082338:C0008,11,Apple (clear),Apple,80,Apple (clear),2.224,True,True,78.263
+0.01,20261204_143212_082338:C0008,12,Apple (clear),Apple,80,Apple (clear),2.7994,True,True,79.094
+0.01,20261204_143212_082338:C0008,13,Apple (clear),Apple,80,Apple (clear),2.6553,True,True,80.266
+0.01,20261204_143212_082338:C0008,14,Apple (clear),Apple,80,Apple (clear),4.48,True,True,80.548
+0.01,20261204_143212_082338:C0008,15,Apple (clear),Apple,80,Apple (clear),3.2726,True,True,80.655
+0.01,20261204_143212_082338:C0008,16,Apple (clear),Apple,80,Apple (clear),4.455,True,True,75.867
+0.01,20261204_143212_082338:C0008,17,Apple (clear),Apple,80,Apple (clear),3.9507,True,True,79.768
+0.01,20261204_143212_082338:C0008,18,Apple (clear),Apple,80,Apple (clear),5.201,True,True,79.001
+0.01,20261204_143212_082338:C0008,19,Apple (clear),Apple,80,Apple (clear),3.7592,True,True,77.715
+0.01,20261204_143212_082338:C0009,0,Apple (clear),Apple,70,Apple (clear),3.7173,True,True,69.581
+0.01,20261204_143212_082338:C0009,1,Apple (clear),Apple,70,Apple (clear),2.833,True,True,70.658
+0.01,20261204_143212_082338:C0009,2,Apple (clear),Apple,70,Apple (clear),4.331,True,True,67.698
+0.01,20261204_143212_082338:C0009,3,Apple (clear),Apple,70,Apple (clear),4.5983,True,True,69.63
+0.01,20261204_143212_082338:C0009,4,Apple (clear),Apple,70,Apple (clear),3.3412,True,True,69.204
+0.01,20261204_143212_082338:C0009,5,Apple (clear),Apple,70,Apple (clear),4.3661,True,True,67.425
+0.01,20261204_143212_082338:C0009,6,Apple (clear),Apple,70,Apple (clear),4.6571,True,True,72.421
+0.01,20261204_143212_082338:C0009,7,Apple (clear),Apple,70,Apple (clear),5.7485,True,True,71.753
+0.01,20261204_143212_082338:C0009,8,Apple (clear),Apple,70,Apple (clear),4.0228,True,True,71.088
+0.01,20261204_143212_082338:C0009,9,Apple (clear),Apple,70,Apple (clear),4.8177,True,True,70.39
+0.01,20261204_143212_082338:C0009,10,Apple (clear),Apple,70,Apple (clear),4.7801,True,True,69.602
+0.01,20261204_143212_082338:C0009,11,Apple (clear),Apple,70,Apple (clear),3.6878,True,True,70.252
+0.01,20261204_143212_082338:C0009,12,Apple (clear),Apple,70,Apple (clear),5.0633,True,True,72.513
+0.01,20261204_143212_082338:C0009,13,Apple (clear),Apple,70,Apple (clear),1.8144,True,True,69.442
+0.01,20261204_143212_082338:C0009,14,Apple (clear),Apple,70,Apple (clear),3.969,True,True,71.936
+0.01,20261204_143212_082338:C0009,15,Apple (clear),Apple,70,Apple (clear),4.0843,True,True,71.763
+0.01,20261204_143212_082338:C0009,16,Apple (clear),Apple,70,Apple (clear),4.4736,True,True,73.216
+0.01,20261204_143212_082338:C0009,17,Apple (clear),Apple,70,Apple (clear),2.6451,True,True,69.534
+0.01,20261204_143212_082338:C0009,18,Apple (clear),Apple,70,Apple (clear),5.059,True,True,70.862
+0.01,20261204_143212_082338:C0009,19,Apple (clear),Apple,70,Apple (clear),4.1008,True,True,72.228
+0.01,20261204_143212_082338:C0010,0,Apple (clear),Apple,60,Apple (clear),3.1709,True,True,62.479
+0.01,20261204_143212_082338:C0010,1,Apple (clear),Apple,60,Apple (clear),4.4404,True,True,64.302
+0.01,20261204_143212_082338:C0010,2,Apple (clear),Apple,60,Apple (clear),5.0004,True,True,61.712
+0.01,20261204_143212_082338:C0010,3,Apple (clear),Apple,60,Apple (clear),6.397,True,True,59.196
+0.01,20261204_143212_082338:C0010,4,Apple (clear),Apple,60,Apple (clear),6.6048,True,True,60.697
+0.01,20261204_143212_082338:C0010,5,Apple (clear),Apple,60,Pineapple (clear),6.2955,False,False,62.911
+0.01,20261204_143212_082338:C0010,6,Apple (clear),Apple,60,Apple (clear),4.8216,True,True,62.134
+0.01,20261204_143212_082338:C0010,7,Apple (clear),Apple,60,Apple (clear),5.7714,True,True,62.296
+0.01,20261204_143212_082338:C0010,8,Apple (clear),Apple,60,Apple (clear),6.8825,True,True,59.375
+0.01,20261204_143212_082338:C0010,9,Apple (clear),Apple,60,Apple (clear),3.5075,True,True,60.772
+0.01,20261204_143212_082338:C0010,10,Apple (clear),Apple,60,Apple (clear),4.7477,True,True,60.097
+0.01,20261204_143212_082338:C0010,11,Apple (clear),Apple,60,Pineapple (clear),4.5362,False,False,58.959
+0.01,20261204_143212_082338:C0010,12,Apple (clear),Apple,60,Apple (clear),5.223,True,True,62.23
+0.01,20261204_143212_082338:C0010,13,Apple (clear),Apple,60,Apple (clear),6.1004,True,True,58.742
+0.01,20261204_143212_082338:C0010,14,Apple (clear),Apple,60,Apple (clear),5.1504,True,True,59.394
+0.01,20261204_143212_082338:C0010,15,Apple (clear),Apple,60,Apple (clear),4.2249,True,True,61.241
+0.01,20261204_143212_082338:C0010,16,Apple (clear),Apple,60,Apple (clear),4.2447,True,True,65.395
+0.01,20261204_143212_082338:C0010,17,Apple (clear),Apple,60,Apple (clear),3.5051,True,True,61.47
+0.01,20261204_143212_082338:C0010,18,Apple (clear),Apple,60,Apple (clear),4.7226,True,True,62.965
+0.01,20261204_143212_082338:C0010,19,Apple (clear),Apple,60,Apple (clear),4.268,True,True,63.103
+0.01,20261204_143212_082338:C0011,0,Apple (clear),Apple,50,Apple (clear),5.4038,True,True,49.737
+0.01,20261204_143212_082338:C0011,1,Apple (clear),Apple,50,Apple (clear),5.0923,True,True,48.676
+0.01,20261204_143212_082338:C0011,2,Apple (clear),Apple,50,Apple (clear),5.3926,True,True,50.141
+0.01,20261204_143212_082338:C0011,3,Apple (clear),Apple,50,Apple (clear),5.3777,True,True,48.547
+0.01,20261204_143212_082338:C0011,4,Apple (clear),Apple,50,Apple (clear),6.3415,True,True,47.939
+0.01,20261204_143212_082338:C0011,5,Apple (clear),Apple,50,Apple (clear),5.0852,True,True,49.517
+0.01,20261204_143212_082338:C0011,6,Apple (clear),Apple,50,Apple (clear),5.156,True,True,51.679
+0.01,20261204_143212_082338:C0011,7,Apple (clear),Apple,50,Apple (clear),5.3951,True,True,51.365
+0.01,20261204_143212_082338:C0011,8,Apple (clear),Apple,50,Apple (clear),4.1438,True,True,51.132
+0.01,20261204_143212_082338:C0011,9,Apple (clear),Apple,50,Apple (clear),4.1706,True,True,47.927
+0.01,20261204_143212_082338:C0011,10,Apple (clear),Apple,50,Apple (clear),5.5144,True,True,49.345
+0.01,20261204_143212_082338:C0011,11,Apple (clear),Apple,50,Apple (clear),7.0652,True,True,49.902
+0.01,20261204_143212_082338:C0011,12,Apple (clear),Apple,50,Apple (clear),4.7334,True,True,50.503
+0.01,20261204_143212_082338:C0011,13,Apple (clear),Apple,50,Apple (clear),4.0995,True,True,47.392
+0.01,20261204_143212_082338:C0011,14,Apple (clear),Apple,50,Apple (clear),5.7166,True,True,49.607
+0.01,20261204_143212_082338:C0011,15,Apple (clear),Apple,50,Apple (clear),5.2305,True,True,52.898
+0.01,20261204_143212_082338:C0011,16,Apple (clear),Apple,50,Apple (clear),6.45,True,True,50.79
+0.01,20261204_143212_082338:C0011,17,Apple (clear),Apple,50,Apple (clear),7.4906,True,True,46.349
+0.01,20261204_143212_082338:C0011,18,Apple (clear),Apple,50,Apple (clear),6.6604,True,True,47.627
+0.01,20261204_143212_082338:C0011,19,Apple (clear),Apple,50,Apple (clear),6.5426,True,True,48.249
+0.01,20261204_143212_082338:C0012,0,Apple (clear),Apple,40,Apple (clear),6.7868,True,True,38.125
+0.01,20261204_143212_082338:C0012,1,Apple (clear),Apple,40,Apple (clear),5.7777,True,True,35.45
+0.01,20261204_143212_082338:C0012,2,Apple (clear),Apple,40,Apple (clear),7.3768,True,True,37.488
+0.01,20261204_143212_082338:C0012,3,Apple (clear),Apple,40,Apple (clear),11.134,True,True,41.661
+0.01,20261204_143212_082338:C0012,4,Apple (clear),Apple,40,Apple (clear),8.2927,True,True,40.333
+0.01,20261204_143212_082338:C0012,5,Apple (clear),Apple,40,Apple (clear),9.9681,True,True,38.111
+0.01,20261204_143212_082338:C0012,6,Apple (clear),Apple,40,Apple (clear),6.3959,True,True,37.586
+0.01,20261204_143212_082338:C0012,7,Apple (clear),Apple,40,Apple (clear),5.3621,True,True,39.636
+0.01,20261204_143212_082338:C0012,8,Apple (clear),Apple,40,Apple (clear),4.4611,True,True,40.244
+0.01,20261204_143212_082338:C0012,9,Apple (clear),Apple,40,Apple (clear),10.68,True,True,39.512
+0.01,20261204_143212_082338:C0012,10,Apple (clear),Apple,40,Apple (clear),5.8209,True,True,39.351
+0.01,20261204_143212_082338:C0012,11,Apple (clear),Apple,40,Apple (clear),6.1705,True,True,39.651
+0.01,20261204_143212_082338:C0012,12,Apple (clear),Apple,40,Apple (clear),6.2159,True,True,39.092
+0.01,20261204_143212_082338:C0012,13,Apple (clear),Apple,40,Apple (clear),7.4165,True,True,39.022
+0.01,20261204_143212_082338:C0012,14,Apple (clear),Apple,40,Apple (clear),9.1523,True,True,39.902
+0.01,20261204_143212_082338:C0012,15,Apple (clear),Apple,40,Apple (clear),4.2074,True,True,38.403
+0.01,20261204_143212_082338:C0012,16,Apple (clear),Apple,40,Apple (clear),5.1118,True,True,39.05
+0.01,20261204_143212_082338:C0012,17,Apple (clear),Apple,40,Apple (clear),4.2777,True,True,40.515
+0.01,20261204_143212_082338:C0012,18,Apple (clear),Apple,40,Apple (clear),5.1463,True,True,40.181
+0.01,20261204_143212_082338:C0012,19,Apple (clear),Apple,40,Apple (clear),6.4052,True,True,37.603
+0.01,20261204_143212_082338:C0013,0,Apple (clear),Apple,30,Apple (clear),9.8905,True,True,31.853
+0.01,20261204_143212_082338:C0013,1,Apple (clear),Apple,30,Apple (clear),8.4193,True,True,32.183
+0.01,20261204_143212_082338:C0013,2,Apple (clear),Apple,30,Apple (clear),4.1394,True,True,31.303
+0.01,20261204_143212_082338:C0013,3,Apple (clear),Apple,30,Apple (clear),7.7736,True,True,32.786
+0.01,20261204_143212_082338:C0013,4,Apple (clear),Apple,30,Apple (clear),8.3316,True,True,34.902
+0.01,20261204_143212_082338:C0013,5,Apple (clear),Apple,30,Apple (clear),5.9375,True,True,29.316
+0.01,20261204_143212_082338:C0013,6,Apple (clear),Apple,30,Apple (clear),7.0373,True,True,34.303
+0.01,20261204_143212_082338:C0013,7,Apple (clear),Apple,30,Apple (clear),5.5854,True,True,32.568
+0.01,20261204_143212_082338:C0013,8,Apple (clear),Apple,30,Apple (clear),6.9214,True,True,31.53
+0.01,20261204_143212_082338:C0013,9,Apple (clear),Apple,30,Apple (clear),7.2202,True,True,33.33
+0.01,20261204_143212_082338:C0013,10,Apple (clear),Apple,30,rejected,20.792,False,False,31.459
+0.01,20261204_143212_082338:C0013,11,Apple (clear),Apple,30,Apple (clear),7.4819,True,True,32.376
+0.01,20261204_143212_082338:C0013,12,Apple (clear),Apple,30,Apple (clear),8.4633,True,True,31.388
+0.01,20261204_143212_082338:C0013,13,Apple (clear),Apple,30,Apple (clear),7.4278,True,True,31.332
+0.01,20261204_143212_082338:C0013,14,Apple (clear),Apple,30,Apple (clear),8.37,True,True,33.56
+0.01,20261204_143212_082338:C0013,15,Apple (clear),Apple,30,Apple (clear),6.1747,True,True,31.058
+0.01,20261204_143212_082338:C0013,16,Apple (clear),Apple,30,Apple (clear),8.9169,True,True,28.075
+0.01,20261204_143212_082338:C0013,17,Apple (clear),Apple,30,Apple (clear),8.9807,True,True,30.497
+0.01,20261204_143212_082338:C0013,18,Apple (clear),Apple,30,dilute,10.364,False,False,31.567
+0.01,20261204_143212_082338:C0013,19,Apple (clear),Apple,30,Apple (clear),10.892,True,True,29.544
+0.01,20261204_143212_082338:C0014,0,Apple (clear),Apple,20,rejected,15.726,True,False,15.767
+0.01,20261204_143212_082338:C0014,1,Apple (clear),Apple,20,dilute,16.196,False,False,14.295
+0.01,20261204_143212_082338:C0014,2,Apple (clear),Apple,20,Apple (clear),14.166,True,True,18.14
+0.01,20261204_143212_082338:C0014,3,Apple (clear),Apple,20,dilute,14.055,False,False,17.178
+0.01,20261204_143212_082338:C0014,4,Apple (clear),Apple,20,rejected,24.8,False,False,18.784
+0.01,20261204_143212_082338:C0014,5,Apple (clear),Apple,20,dilute,10.951,False,False,15.433
+0.01,20261204_143212_082338:C0014,6,Apple (clear),Apple,20,Apple (clear),9.5602,True,True,18.723
+0.01,20261204_143212_082338:C0014,7,Apple (clear),Apple,20,Apple (clear),10.349,True,True,19.975
+0.01,20261204_143212_082338:C0014,8,Apple (clear),Apple,20,rejected,14.616,True,False,20.017
+0.01,20261204_143212_082338:C0014,9,Apple (clear),Apple,20,rejected,20.748,True,False,18.331
+0.01,20261204_143212_082338:C0014,10,Apple (clear),Apple,20,rejected,20.54,True,False,16.824
+0.01,20261204_143212_082338:C0014,11,Apple (clear),Apple,20,rejected,14.967,True,False,20.637
+0.01,20261204_143212_082338:C0014,12,Apple (clear),Apple,20,dilute,10.866,False,False,17.746
+0.01,20261204_143212_082338:C0014,13,Apple (clear),Apple,20,Apple (clear),11.219,True,True,20.29
+0.01,20261204_143212_082338:C0014,14,Apple (clear),Apple,20,Apple (clear),14.331,True,True,18.531
+0.01,20261204_143212_082338:C0014,15,Apple (clear),Apple,20,rejected,19.519,True,False,17.657
+0.01,20261204_143212_082338:C0014,16,Apple (clear),Apple,20,rejected,15.865,True,False,18.478
+0.01,20261204_143212_082338:C0014,17,Apple (clear),Apple,20,rejected,16.151,True,False,21.333
+0.01,20261204_143212_082338:C0014,18,Apple (clear),Apple,20,rejected,15.254,True,False,15.757
+0.01,20261204_143212_082338:C0014,19,Apple (clear),Apple,20,rejected,15.11,True,False,18.537
+0.01,20261204_143212_082338:C0015,0,Apple (clear),Apple,10,rejected,39.403,True,False,9.8431
+0.01,20261204_143212_082338:C0015,1,Apple (clear),Apple,10,rejected,39.272,True,False,10.702
+0.01,20261204_143212_082338:C0015,2,Apple (clear),Apple,10,dilute,22.146,False,False,12.303
+0.01,20261204_143212_082338:C0015,3,Apple (clear),Apple,10,rejected,33.188,True,False,13.61
+0.01,20261204_143212_082338:C0015,4,Apple (clear),Apple,10,rejected,28.022,True,False,9.309
+0.01,20261204_143212_082338:C0015,5,Apple (clear),Apple,10,rejected,24.55,True,False,10.568
+0.01,20261204_143212_082338:C0015,6,Apple (clear),Apple,10,rejected,26.504,True,False,12.686
+0.01,20261204_143212_082338:C0015,7,Apple (clear),Apple,10,rejected,27.252,True,False,11.576
+0.01,20261204_143212_082338:C0015,8,Apple (clear),Apple,10,rejected,21.402,True,False,9.8856
+0.01,20261204_143212_082338:C0015,9,Apple (clear),Apple,10,rejected,20.867,True,False,10.042
+0.01,20261204_143212_082338:C0015,10,Apple (clear),Apple,10,rejected,26.655,True,False,12.383
+0.01,20261204_143212_082338:C0015,11,Apple (clear),Apple,10,rejected,15.152,True,False,14.939
+0.01,20261204_143212_082338:C0015,12,Apple (clear),Apple,10,rejected,27.593,True,False,8.8516
+0.01,20261204_143212_082338:C0015,13,Apple (clear),Apple,10,dilute,27.22,False,False,10.55
+0.01,20261204_143212_082338:C0015,14,Apple (clear),Apple,10,rejected,24.323,True,False,7.6556
+0.01,20261204_143212_082338:C0015,15,Apple (clear),Apple,10,rejected,26.092,True,False,9.7979
+0.01,20261204_143212_082338:C0015,16,Apple (clear),Apple,10,rejected,20.848,True,False,13.496
+0.01,20261204_143212_082338:C0015,17,Apple (clear),Apple,10,rejected,31.856,True,False,14.243
+0.01,20261204_143212_082338:C0015,18,Apple (clear),Apple,10,rejected,21.901,True,False,13.588
+0.01,20261204_143212_082338:C0015,19,Apple (clear),Apple,10,dilute,18.466,False,False,7.3835
+0.01,20261204_135259_028118:C0001,0,Pineapple (clear),Pineapple,90,Orange (clear),12.079,False,False,89.345
+0.01,20261204_135259_028118:C0001,1,Pineapple (clear),Pineapple,90,Pineapple (clear),1.9308,True,True,90.871
+0.01,20261204_135259_028118:C0001,2,Pineapple (clear),Pineapple,90,Orange (clear),10.162,False,False,86.815
+0.01,20261204_135259_028118:C0001,3,Pineapple (clear),Pineapple,90,Pineapple (clear),3.9395,True,True,91.134
+0.01,20261204_135259_028118:C0001,4,Pineapple (clear),Pineapple,90,Pineapple (clear),4.5535,True,True,88.701
+0.01,20261204_135259_028118:C0001,5,Pineapple (clear),Pineapple,90,Pineapple (clear),1.7258,True,True,89.066
+0.01,20261204_135259_028118:C0001,6,Pineapple (clear),Pineapple,90,Pineapple (clear),3.048,True,True,89.225
+0.01,20261204_135259_028118:C0001,7,Pineapple (clear),Pineapple,90,Pineapple (clear),4.0412,True,True,90.837
+0.01,20261204_135259_028118:C0001,8,Pineapple (clear),Pineapple,90,Pineapple (clear),2.9277,True,True,91.678
+0.01,20261204_135259_028118:C0001,9,Pineapple (clear),Pineapple,90,Pineapple (clear),3.704,True,True,90.462
+0.01,20261204_135259_028118:C0001,10,Pineapple (clear),Pineapple,90,Pineapple (clear),3.485,True,True,88.085
+0.01,20261204_135259_028118:C0001,11,Pineapple (clear),Pineapple,90,Orange (clear),10.794,False,False,88.585
+0.01,20261204_135259_028118:C0001,12,Pineapple (clear),Pineapple,90,Pineapple (clear),3.4715,True,True,89.066
+0.01,20261204_135259_028118:C0001,13,Pineapple (clear),Pineapple,90,Pineapple (clear),3.6654,True,True,91.576
+0.01,20261204_135259_028118:C0001,14,Pineapple (clear),Pineapple,90,Pineapple (clear),3.4168,True,True,89.438
+0.01,20261204_135259_028118:C0001,15,Pineapple (clear),Pineapple,90,Pineapple (clear),2.6817,True,True,89.725
+0.01,20261204_135259_028118:C0001,16,Pineapple (clear),Pineapple,90,Pineapple (clear),2.6367,True,True,89.975
+0.01,20261204_135259_028118:C0001,17,Pineapple (clear),Pineapple,90,Pineapple (clear),4.2277,True,True,90.206
+0.01,20261204_135259_028118:C0001,18,Pineapple (clear),Pineapple,90,Orange (clear),11.364,False,False,86.172
+0.01,20261204_135259_028118:C0001,19,Pineapple (clear),Pineapple,90,Pineapple (clear),3.1745,True,True,90.871
+0.01,20261204_135859_053205:C0003,0,Pineapple (clear),Pineapple,80,Pineapple (clear),2.5544,True,True,80.669
+0.01,20261204_135859_053205:C0003,1,Pineapple (clear),Pineapple,80,Orange (clear),11.814,False,False,76.332
+0.01,20261204_135859_053205:C0003,2,Pineapple (clear),Pineapple,80,Orange (clear),12.325,False,False,76.463
+0.01,20261204_135859_053205:C0003,3,Pineapple (clear),Pineapple,80,Pineapple (clear),2.8709,True,True,80.75
+0.01,20261204_135859_053205:C0003,4,Pineapple (clear),Pineapple,80,Pineapple (clear),5.1216,True,True,81
+0.01,20261204_135859_053205:C0003,5,Pineapple (clear),Pineapple,80,Pineapple (clear),3.5371,True,True,78.342
+0.01,20261204_135859_053205:C0003,6,Pineapple (clear),Pineapple,80,Pineapple (clear),4.4926,True,True,79.15
+0.01,20261204_135859_053205:C0003,7,Pineapple (clear),Pineapple,80,Pineapple (clear),3.403,True,True,78.241
+0.01,20261204_135859_053205:C0003,8,Pineapple (clear),Pineapple,80,Pineapple (clear),4.696,True,True,79.509
+0.01,20261204_135859_053205:C0003,9,Pineapple (clear),Pineapple,80,Pineapple (clear),4.2018,True,True,77.76
+0.01,20261204_135859_053205:C0003,10,Pineapple (clear),Pineapple,80,Orange (clear),13.254,False,False,76.257
+0.01,20261204_135859_053205:C0003,11,Pineapple (clear),Pineapple,80,Pineapple (clear),5.0144,True,True,77.791
+0.01,20261204_135859_053205:C0003,12,Pineapple (clear),Pineapple,80,Pineapple (clear),4.9588,True,True,76.321
+0.01,20261204_135859_053205:C0003,13,Pineapple (clear),Pineapple,80,Pineapple (clear),3.0746,True,True,77.417
+0.01,20261204_135859_053205:C0003,14,Pineapple (clear),Pineapple,80,Pineapple (clear),3.9146,True,True,78.878
+0.01,20261204_135859_053205:C0003,15,Pineapple (clear),Pineapple,80,Pineapple (clear),2.9363,True,True,78.027
+0.01,20261204_135859_053205:C0003,16,Pineapple (clear),Pineapple,80,Orange (clear),12.545,False,False,80.074
+0.01,20261204_135859_053205:C0003,17,Pineapple (clear),Pineapple,80,Orange (clear),11.663,False,False,78.346
+0.01,20261204_135859_053205:C0003,18,Pineapple (clear),Pineapple,80,Pineapple (clear),1.8864,True,True,77.744
+0.01,20261204_135859_053205:C0003,19,Pineapple (clear),Pineapple,80,Orange (clear),11.675,False,False,79.019
+0.01,20261204_135859_053205:C0004,0,Pineapple (clear),Pineapple,70,Pineapple (clear),4.8381,True,True,74.33
+0.01,20261204_135859_053205:C0004,1,Pineapple (clear),Pineapple,70,Pineapple (clear),5.0609,True,True,73.028
+0.01,20261204_135859_053205:C0004,2,Pineapple (clear),Pineapple,70,Pineapple (clear),5.2763,True,True,72.45
+0.01,20261204_135859_053205:C0004,3,Pineapple (clear),Pineapple,70,Pineapple (clear),5.3628,True,True,72.062
+0.01,20261204_135859_053205:C0004,4,Pineapple (clear),Pineapple,70,Orange (clear),11.507,False,False,72.646
+0.01,20261204_135859_053205:C0004,5,Pineapple (clear),Pineapple,70,Pineapple (clear),3.0894,True,True,73.516
+0.01,20261204_135859_053205:C0004,6,Pineapple (clear),Pineapple,70,Orange (clear),11.221,False,False,70.088
+0.01,20261204_135859_053205:C0004,7,Pineapple (clear),Pineapple,70,Pineapple (clear),3.6161,True,True,70.554
+0.01,20261204_135859_053205:C0004,8,Pineapple (clear),Pineapple,70,Pineapple (clear),2.9224,True,True,73.992
+0.01,20261204_135859_053205:C0004,9,Pineapple (clear),Pineapple,70,Pineapple (clear),3.0427,True,True,72.819
+0.01,20261204_135859_053205:C0004,10,Pineapple (clear),Pineapple,70,Pineapple (clear),4.7291,True,True,72.746
+0.01,20261204_135859_053205:C0004,11,Pineapple (clear),Pineapple,70,Pineapple (clear),2.8511,True,True,70.725
+0.01,20261204_135859_053205:C0004,12,Pineapple (clear),Pineapple,70,Pineapple (clear),4.0347,True,True,70.858
+0.01,20261204_135859_053205:C0004,13,Pineapple (clear),Pineapple,70,Pineapple (clear),3.7081,True,True,72.607
+0.01,20261204_135859_053205:C0004,14,Pineapple (clear),Pineapple,70,Pineapple (clear),3.4523,True,True,71.534
+0.01,20261204_135859_053205:C0004,15,Pineapple (clear),Pineapple,70,Pineapple (clear),3.656,True,True,70.429
+0.01,20261204_135859_053205:C0004,16,Pineapple (clear),Pineapple,70,Orange (clear),10.957,False,False,72.121
+0.01,20261204_135859_053205:C0004,17,Pineapple (clear),Pineapple,70,Pineapple (clear),5.105,True,True,69.777
+0.01,20261204_135859_053205:C0004,18,Pineapple (clear),Pineapple,70,Pineapple (clear),4.9795,True,True,72.01
+0.01,20261204_135859_053205:C0004,19,Pineapple (clear),Pineapple,70,Orange (clear),10.865,False,False,72.887
+0.01,20261204_135859_053205:C0005,0,Pineapple (clear),Pineapple,60,Pineapple (clear),3.9387,True,True,59.27
+0.01,20261204_135859_053205:C0005,1,Pineapple (clear),Pineapple,60,Pineapple (clear),3.6922,True,True,57.914
+0.01,20261204_135859_053205:C0005,2,Pineapple (clear),Pineapple,60,Pineapple (clear),4.5735,True,True,58.467
+0.01,20261204_135859_053205:C0005,3,Pineapple (clear),Pineapple,60,Pineapple (clear),3.046,True,True,57.683
+0.01,20261204_135859_053205:C0005,4,Pineapple (clear),Pineapple,60,Pineapple (clear),2.4867,True,True,57.74
+0.01,20261204_135859_053205:C0005,5,Pineapple (clear),Pineapple,60,Pineapple (clear),2.4924,True,True,57.535
+0.01,20261204_135859_053205:C0005,6,Pineapple (clear),Pineapple,60,Pineapple (clear),3.014,True,True,56.624
+0.01,20261204_135859_053205:C0005,7,Pineapple (clear),Pineapple,60,Pineapple (clear),4.3592,True,True,58.038
+0.01,20261204_135859_053205:C0005,8,Pineapple (clear),Pineapple,60,Orange (clear),12.24,False,False,57.903
+0.01,20261204_135859_053205:C0005,9,Pineapple (clear),Pineapple,60,Pineapple (clear),3.6281,True,True,57.784
+0.01,20261204_135859_053205:C0005,10,Pineapple (clear),Pineapple,60,Pineapple (clear),4.0847,True,True,56.353
+0.01,20261204_135859_053205:C0005,11,Pineapple (clear),Pineapple,60,Pineapple (clear),4.1753,True,True,59.904
+0.01,20261204_135859_053205:C0005,12,Pineapple (clear),Pineapple,60,Pineapple (clear),3.1827,True,True,61.205
+0.01,20261204_135859_053205:C0005,13,Pineapple (clear),Pineapple,60,Pineapple (clear),5.7412,True,True,61.478
+0.01,20261204_135859_053205:C0005,14,Pineapple (clear),Pineapple,60,Pineapple (clear),4.3265,True,True,57.605
+0.01,20261204_135859_053205:C0005,15,Pineapple (clear),Pineapple,60,Pineapple (clear),4.8316,True,True,57.279
+0.01,20261204_135859_053205:C0005,16,Pineapple (clear),Pineapple,60,rejected,15.788,False,False,57.476
+0.01,20261204_135859_053205:C0005,17,Pineapple (clear),Pineapple,60,Pineapple (clear),2.7181,True,True,56.345
+0.01,20261204_135859_053205:C0005,18,Pineapple (clear),Pineapple,60,Orange (clear),11.86,False,False,60.371
+0.01,20261204_135859_053205:C0005,19,Pineapple (clear),Pineapple,60,Pineapple (clear),3.1035,True,True,57.856
+0.01,20261204_135859_053205:C0006,0,Pineapple (clear),Pineapple,50,Pineapple (clear),2.7466,True,True,49.725
+0.01,20261204_135859_053205:C0006,1,Pineapple (clear),Pineapple,50,Pineapple (clear),4.5627,True,True,47.714
+0.01,20261204_135859_053205:C0006,2,Pineapple (clear),Pineapple,50,Pineapple (clear),5.3147,True,True,48.897
+0.01,20261204_135859_053205:C0006,3,Pineapple (clear),Pineapple,50,Pineapple (clear),3.3674,True,True,47.417
+0.01,20261204_135859_053205:C0006,4,Pineapple (clear),Pineapple,50,Pineapple (clear),5.7146,True,True,48.481
+0.01,20261204_135859_053205:C0006,5,Pineapple (clear),Pineapple,50,Pineapple (clear),5.8223,True,True,49.167
+0.01,20261204_135859_053205:C0006,6,Pineapple (clear),Pineapple,50,Pineapple (clear),2.73,True,True,50.226
+0.01,20261204_135859_053205:C0006,7,Pineapple (clear),Pineapple,50,Pineapple (clear),6.4184,True,True,46.429
+0.01,20261204_135859_053205:C0006,8,Pineapple (clear),Pineapple,50,Pineapple (clear),2.5897,True,True,48.56
+0.01,20261204_135859_053205:C0006,9,Pineapple (clear),Pineapple,50,Pineapple (clear),4.379,True,True,47.223
+0.01,20261204_135859_053205:C0006,10,Pineapple (clear),Pineapple,50,Orange (clear),14.048,False,False,46.278
+0.01,20261204_135859_053205:C0006,11,Pineapple (clear),Pineapple,50,Pineapple (clear),2.1958,True,True,49.394
+0.01,20261204_135859_053205:C0006,12,Pineapple (clear),Pineapple,50,rejected,17.578,False,False,48.96
+0.01,20261204_135859_053205:C0006,13,Pineapple (clear),Pineapple,50,Pineapple (clear),4.2019,True,True,45.58
+0.01,20261204_135859_053205:C0006,14,Pineapple (clear),Pineapple,50,Pineapple (clear),4.0084,True,True,47.685
+0.01,20261204_135859_053205:C0006,15,Pineapple (clear),Pineapple,50,Pineapple (clear),4.6221,True,True,47.817
+0.01,20261204_135859_053205:C0006,16,Pineapple (clear),Pineapple,50,Pineapple (clear),6.6348,True,True,47.857
+0.01,20261204_135859_053205:C0006,17,Pineapple (clear),Pineapple,50,Pineapple (clear),3.2052,True,True,47.121
+0.01,20261204_135859_053205:C0006,18,Pineapple (clear),Pineapple,50,Pineapple (clear),3.6341,True,True,49.304
+0.01,20261204_135859_053205:C0006,19,Pineapple (clear),Pineapple,50,Pineapple (clear),2.9196,True,True,49.726
+0.01,20261204_135859_053205:C0007,0,Pineapple (clear),Pineapple,40,Pineapple (clear),6.0724,True,True,40.694
+0.01,20261204_135859_053205:C0007,1,Pineapple (clear),Pineapple,40,rejected,15.187,False,False,36.455
+0.01,20261204_135859_053205:C0007,2,Pineapple (clear),Pineapple,40,Pineapple (clear),7.6611,True,True,37.914
+0.01,20261204_135859_053205:C0007,3,Pineapple (clear),Pineapple,40,Orange (clear),11.158,False,False,36.95
+0.01,20261204_135859_053205:C0007,4,Pineapple (clear),Pineapple,40,rejected,14.895,False,False,39.049
+0.01,20261204_135859_053205:C0007,5,Pineapple (clear),Pineapple,40,Orange (clear),11.546,False,False,37.682
+0.01,20261204_135859_053205:C0007,6,Pineapple (clear),Pineapple,40,Pineapple (clear),7.6318,True,True,36.188
+0.01,20261204_135859_053205:C0007,7,Pineapple (clear),Pineapple,40,Orange (clear),13.083,False,False,36.888
+0.01,20261204_135859_053205:C0007,8,Pineapple (clear),Pineapple,40,Orange (clear),11.057,False,False,38.564
+0.01,20261204_135859_053205:C0007,9,Pineapple (clear),Pineapple,40,Pineapple (clear),5.6151,True,True,39.656
+0.01,20261204_135859_053205:C0007,10,Pineapple (clear),Pineapple,40,Pineapple (clear),5.1362,True,True,37.295
+0.01,20261204_135859_053205:C0007,11,Pineapple (clear),Pineapple,40,Orange (clear),14.186,False,False,37.524
+0.01,20261204_135859_053205:C0007,12,Pineapple (clear),Pineapple,40,rejected,15.234,False,False,37.938
+0.01,20261204_135859_053205:C0007,13,Pineapple (clear),Pineapple,40,Pineapple (clear),6.0462,True,True,39.669
+0.01,20261204_135859_053205:C0007,14,Pineapple (clear),Pineapple,40,Pineapple (clear),5.8799,True,True,39.801
+0.01,20261204_135859_053205:C0007,15,Pineapple (clear),Pineapple,40,Orange (clear),13.635,False,False,38.36
+0.01,20261204_135859_053205:C0007,16,Pineapple (clear),Pineapple,40,Orange (clear),14.069,False,False,38.197
+0.01,20261204_135859_053205:C0007,17,Pineapple (clear),Pineapple,40,Pineapple (clear),6.3476,True,True,40.581
+0.01,20261204_135859_053205:C0007,18,Pineapple (clear),Pineapple,40,Pineapple (clear),7.7944,True,True,40.117
+0.01,20261204_135859_053205:C0007,19,Pineapple (clear),Pineapple,40,Pineapple (clear),6.5506,True,True,43.696
+0.01,20261204_143212_082338:C0003,0,Pineapple (clear),Pineapple,30,Pineapple (clear),8.1011,True,True,34.232
+0.01,20261204_143212_082338:C0003,1,Pineapple (clear),Pineapple,30,Pineapple (clear),6.0291,True,True,33.536
+0.01,20261204_143212_082338:C0003,2,Pineapple (clear),Pineapple,30,Pineapple (clear),7.1663,True,True,36.053
+0.01,20261204_143212_082338:C0003,3,Pineapple (clear),Pineapple,30,rejected,17.444,False,False,32.066
+0.01,20261204_143212_082338:C0003,4,Pineapple (clear),Pineapple,30,Pineapple (clear),5.025,True,True,35.911
+0.01,20261204_143212_082338:C0003,5,Pineapple (clear),Pineapple,30,Pineapple (clear),6.5369,True,True,36.381
+0.01,20261204_143212_082338:C0003,6,Pineapple (clear),Pineapple,30,Pineapple (clear),5.4786,True,True,34.974
+0.01,20261204_143212_082338:C0003,7,Pineapple (clear),Pineapple,30,Pineapple (clear),6.2437,True,True,32.372
+0.01,20261204_143212_082338:C0003,8,Pineapple (clear),Pineapple,30,Pineapple (clear),6.6433,True,True,37.457
+0.01,20261204_143212_082338:C0003,9,Pineapple (clear),Pineapple,30,rejected,15.383,False,False,35.771
+0.01,20261204_143212_082338:C0003,10,Pineapple (clear),Pineapple,30,dilute,7.6936,False,False,32.984
+0.01,20261204_143212_082338:C0003,11,Pineapple (clear),Pineapple,30,rejected,19.769,False,False,35.583
+0.01,20261204_143212_082338:C0003,12,Pineapple (clear),Pineapple,30,Pineapple (clear),4.9413,True,True,33.467
+0.01,20261204_143212_082338:C0003,13,Pineapple (clear),Pineapple,30,Orange (clear),12.231,False,False,37.083
+0.01,20261204_143212_082338:C0003,14,Pineapple (clear),Pineapple,30,rejected,15.329,False,False,32.605
+0.01,20261204_143212_082338:C0003,15,Pineapple (clear),Pineapple,30,Pineapple (clear),7.531,True,True,35.068
+0.01,20261204_143212_082338:C0003,16,Pineapple (clear),Pineapple,30,Orange (clear),13.307,False,False,34.865
+0.01,20261204_143212_082338:C0003,17,Pineapple (clear),Pineapple,30,dilute,6.3038,False,False,35.505
+0.01,20261204_143212_082338:C0003,18,Pineapple (clear),Pineapple,30,rejected,16.51,False,False,37.553
+0.01,20261204_143212_082338:C0003,19,Pineapple (clear),Pineapple,30,Pineapple (clear),7.0799,True,True,34.98
+0.01,20261204_161834_067703:C0002,0,Pineapple (clear),Pineapple,20,Apple (clear),10.024,False,False,16.657
+0.01,20261204_161834_067703:C0002,1,Pineapple (clear),Pineapple,20,rejected,16.162,False,False,15.206
+0.01,20261204_161834_067703:C0002,2,Pineapple (clear),Pineapple,20,rejected,24.408,False,False,12.305
+0.01,20261204_161834_067703:C0002,3,Pineapple (clear),Pineapple,20,dilute,13.794,False,False,12.791
+0.01,20261204_161834_067703:C0002,4,Pineapple (clear),Pineapple,20,rejected,18.74,False,False,12.583
+0.01,20261204_161834_067703:C0002,5,Pineapple (clear),Pineapple,20,rejected,24.638,False,False,11.913
+0.01,20261204_161834_067703:C0002,6,Pineapple (clear),Pineapple,20,Apple (clear),12.414,False,False,13.694
+0.01,20261204_161834_067703:C0002,7,Pineapple (clear),Pineapple,20,rejected,17.172,False,False,14.133
+0.01,20261204_161834_067703:C0002,8,Pineapple (clear),Pineapple,20,Apple (clear),14.072,False,False,14.625
+0.01,20261204_161834_067703:C0002,9,Pineapple (clear),Pineapple,20,dilute,27.454,False,False,11.664
+0.01,20261204_161834_067703:C0002,10,Pineapple (clear),Pineapple,20,rejected,16.439,False,False,13.645
+0.01,20261204_161834_067703:C0002,11,Pineapple (clear),Pineapple,20,rejected,20.089,False,False,18.013
+0.01,20261204_161834_067703:C0002,12,Pineapple (clear),Pineapple,20,rejected,15.678,False,False,14.503
+0.01,20261204_161834_067703:C0002,13,Pineapple (clear),Pineapple,20,dilute,12.411,False,False,15.472
+0.01,20261204_161834_067703:C0002,14,Pineapple (clear),Pineapple,20,rejected,21.017,False,False,12.556
+0.01,20261204_161834_067703:C0002,15,Pineapple (clear),Pineapple,20,Apple (clear),13.452,False,False,15.764
+0.01,20261204_161834_067703:C0002,16,Pineapple (clear),Pineapple,20,Apple (clear),9.4358,False,False,18.983
+0.01,20261204_161834_067703:C0002,17,Pineapple (clear),Pineapple,20,Apple (clear),14.046,False,False,14.704
+0.01,20261204_161834_067703:C0002,18,Pineapple (clear),Pineapple,20,dilute,10.685,False,False,17.195
+0.01,20261204_161834_067703:C0002,19,Pineapple (clear),Pineapple,20,rejected,15.051,False,False,12.532
+0.01,20261204_143212_082338:C0016,0,Orange (clear),Orange,100,Orange (clear),1.2292,True,True,97.236
+0.01,20261204_143212_082338:C0016,1,Orange (clear),Orange,100,Orange (clear),0.90698,True,True,96.732
+0.01,20261204_143212_082338:C0016,2,Orange (clear),Orange,100,Orange (clear),1.1735,True,True,97.785
+0.01,20261204_143212_082338:C0016,3,Orange (clear),Orange,100,Orange (clear),0.81319,True,True,96.081
+0.01,20261204_143212_082338:C0016,4,Orange (clear),Orange,100,Orange (clear),1.0204,True,True,96.71
+0.01,20261204_143212_082338:C0016,5,Orange (clear),Orange,100,Orange (clear),0.99427,True,True,97.274
+0.01,20261204_143212_082338:C0016,6,Orange (clear),Orange,100,Orange (clear),0.66446,True,True,96.139
+0.01,20261204_143212_082338:C0016,7,Orange (clear),Orange,100,Orange (clear),1.044,True,True,97.865
+0.01,20261204_143212_082338:C0016,8,Orange (clear),Orange,100,Orange (clear),0.94482,True,True,97.505
+0.01,20261204_143212_082338:C0016,9,Orange (clear),Orange,100,Orange (clear),1.1393,True,True,95.876
+0.01,20261204_143212_082338:C0016,10,Orange (clear),Orange,100,Orange (clear),0.97161,True,True,97.602
+0.01,20261204_143212_082338:C0016,11,Orange (clear),Orange,100,Orange (clear),1.0975,True,True,95.936
+0.01,20261204_143212_082338:C0016,12,Orange (clear),Orange,100,Orange (clear),1.0789,True,True,97.69
+0.01,20261204_143212_082338:C0016,13,Orange (clear),Orange,100,Orange (clear),1.0933,True,True,98.288
+0.01,20261204_143212_082338:C0016,14,Orange (clear),Orange,100,Orange (clear),1.0299,True,True,97.242
+0.01,20261204_143212_082338:C0016,15,Orange (clear),Orange,100,Orange (clear),0.76431,True,True,97.008
+0.01,20261204_143212_082338:C0016,16,Orange (clear),Orange,100,Orange (clear),1.1444,True,True,97.235
+0.01,20261204_143212_082338:C0016,17,Orange (clear),Orange,100,Orange (clear),0.97898,True,True,96.206
+0.01,20261204_143212_082338:C0016,18,Orange (clear),Orange,100,Orange (clear),1.1348,True,True,96.459
+0.01,20261204_143212_082338:C0016,19,Orange (clear),Orange,100,Orange (clear),1.0378,True,True,95.906
+0.01,20261204_143212_082338:C0017,0,Orange (clear),Orange,90,Orange (clear),0.72683,True,True,89.981
+0.01,20261204_143212_082338:C0017,1,Orange (clear),Orange,90,Orange (clear),1.3993,True,True,90.177
+0.01,20261204_143212_082338:C0017,2,Orange (clear),Orange,90,Orange (clear),0.951,True,True,90.516
+0.01,20261204_143212_082338:C0017,3,Orange (clear),Orange,90,Orange (clear),1.0474,True,True,90.847
+0.01,20261204_143212_082338:C0017,4,Orange (clear),Orange,90,Orange (clear),0.81962,True,True,89.95
+0.01,20261204_143212_082338:C0017,5,Orange (clear),Orange,90,Orange (clear),0.96778,True,True,90.716
+0.01,20261204_143212_082338:C0017,6,Orange (clear),Orange,90,Orange (clear),1.1295,True,True,90.538
+0.01,20261204_143212_082338:C0017,7,Orange (clear),Orange,90,Orange (clear),1.1573,True,True,90.183
+0.01,20261204_143212_082338:C0017,8,Orange (clear),Orange,90,Orange (clear),0.88713,True,True,89.701
+0.01,20261204_143212_082338:C0017,9,Orange (clear),Orange,90,Orange (clear),0.94258,True,True,90.762
+0.01,20261204_143212_082338:C0017,10,Orange (clear),Orange,90,Orange (clear),0.92573,True,True,91.051
+0.01,20261204_143212_082338:C0017,11,Orange (clear),Orange,90,Orange (clear),0.87758,True,True,90.789
+0.01,20261204_143212_082338:C0017,12,Orange (clear),Orange,90,Orange (clear),0.92013,True,True,90.597
+0.01,20261204_143212_082338:C0017,13,Orange (clear),Orange,90,Orange (clear),0.98397,True,True,90.813
+0.01,20261204_143212_082338:C0017,14,Orange (clear),Orange,90,Orange (clear),0.95919,True,True,90.726
+0.01,20261204_143212_082338:C0017,15,Orange (clear),Orange,90,Orange (clear),0.57317,True,True,89.806
+0.01,20261204_143212_082338:C0017,16,Orange (clear),Orange,90,Orange (clear),1.0651,True,True,90.077
+0.01,20261204_143212_082338:C0017,17,Orange (clear),Orange,90,Orange (clear),0.97988,True,True,89.209
+0.01,20261204_143212_082338:C0017,18,Orange (clear),Orange,90,Orange (clear),1.1869,True,True,90.367
+0.01,20261204_143212_082338:C0017,19,Orange (clear),Orange,90,Orange (clear),0.98921,True,True,90.782
+0.01,20261204_143212_082338:C0018,0,Orange (clear),Orange,80,Orange (clear),0.76731,True,True,81.074
+0.01,20261204_143212_082338:C0018,1,Orange (clear),Orange,80,Orange (clear),1.063,True,True,80.83
+0.01,20261204_143212_082338:C0018,2,Orange (clear),Orange,80,Orange (clear),0.59188,True,True,79.875
+0.01,20261204_143212_082338:C0018,3,Orange (clear),Orange,80,Orange (clear),0.48558,True,True,80.169
+0.01,20261204_143212_082338:C0018,4,Orange (clear),Orange,80,Orange (clear),1.0645,True,True,79.758
+0.01,20261204_143212_082338:C0018,5,Orange (clear),Orange,80,Orange (clear),0.66385,True,True,80.1
+0.01,20261204_143212_082338:C0018,6,Orange (clear),Orange,80,Orange (clear),0.80759,True,True,80.453
+0.01,20261204_143212_082338:C0018,7,Orange (clear),Orange,80,Orange (clear),0.8156,True,True,80.701
+0.01,20261204_143212_082338:C0018,8,Orange (clear),Orange,80,Orange (clear),1.0601,True,True,81.229
+0.01,20261204_143212_082338:C0018,9,Orange (clear),Orange,80,Orange (clear),0.87778,True,True,80.115
+0.01,20261204_143212_082338:C0018,10,Orange (clear),Orange,80,Orange (clear),0.76918,True,True,81.005
+0.01,20261204_143212_082338:C0018,11,Orange (clear),Orange,80,Orange (clear),0.79356,True,True,80.515
+0.01,20261204_143212_082338:C0018,12,Orange (clear),Orange,80,Orange (clear),0.83705,True,True,80.073
+0.01,20261204_143212_082338:C0018,13,Orange (clear),Orange,80,Orange (clear),1.0051,True,True,81.228
+0.01,20261204_143212_082338:C0018,14,Orange (clear),Orange,80,Orange (clear),0.96779,True,True,80.282
+0.01,20261204_143212_082338:C0018,15,Orange (clear),Orange,80,Orange (clear),0.80367,True,True,81.431
+0.01,20261204_143212_082338:C0018,16,Orange (clear),Orange,80,Orange (clear),0.69878,True,True,80.086
+0.01,20261204_143212_082338:C0018,17,Orange (clear),Orange,80,Orange (clear),1.1216,True,True,80.687
+0.01,20261204_143212_082338:C0018,18,Orange (clear),Orange,80,Orange (clear),0.59561,True,True,80.456
+0.01,20261204_143212_082338:C0018,19,Orange (clear),Orange,80,Orange (clear),0.7911,True,True,80.262
+0.01,20261204_143212_082338:C0019,0,Orange (clear),Orange,70,Orange (clear),0.47751,True,True,70.986
+0.01,20261204_143212_082338:C0019,1,Orange (clear),Orange,70,Orange (clear),0.55524,True,True,70.464
+0.01,20261204_143212_082338:C0019,2,Orange (clear),Orange,70,Orange (clear),0.74013,True,True,70.495
+0.01,20261204_143212_082338:C0019,3,Orange (clear),Orange,70,Orange (clear),0.66617,True,True,70.328
+0.01,20261204_143212_082338:C0019,4,Orange (clear),Orange,70,Orange (clear),0.58123,True,True,70.537
+0.01,20261204_143212_082338:C0019,5,Orange (clear),Orange,70,Orange (clear),0.45966,True,True,70.483
+0.01,20261204_143212_082338:C0019,6,Orange (clear),Orange,70,Orange (clear),0.50486,True,True,70.849
+0.01,20261204_143212_082338:C0019,7,Orange (clear),Orange,70,Orange (clear),0.43467,True,True,70
+0.01,20261204_143212_082338:C0019,8,Orange (clear),Orange,70,Orange (clear),0.40926,True,True,70.187
+0.01,20261204_143212_082338:C0019,9,Orange (clear),Orange,70,Orange (clear),0.58016,True,True,71.058
+0.01,20261204_143212_082338:C0019,10,Orange (clear),Orange,70,Orange (clear),0.29617,True,True,70.578
+0.01,20261204_143212_082338:C0019,11,Orange (clear),Orange,70,Orange (clear),0.35442,True,True,70.372
+0.01,20261204_143212_082338:C0019,12,Orange (clear),Orange,70,Orange (clear),0.92485,True,True,70.673
+0.01,20261204_143212_082338:C0019,13,Orange (clear),Orange,70,Orange (clear),0.57316,True,True,71.18
+0.01,20261204_143212_082338:C0019,14,Orange (clear),Orange,70,Orange (clear),0.61525,True,True,70.552
+0.01,20261204_143212_082338:C0019,15,Orange (clear),Orange,70,Orange (clear),0.67973,True,True,71.324
+0.01,20261204_143212_082338:C0019,16,Orange (clear),Orange,70,Orange (clear),0.80149,True,True,71.459
+0.01,20261204_143212_082338:C0019,17,Orange (clear),Orange,70,Orange (clear),0.5127,True,True,71.503
+0.01,20261204_143212_082338:C0019,18,Orange (clear),Orange,70,Orange (clear),0.63033,True,True,71.618
+0.01,20261204_143212_082338:C0019,19,Orange (clear),Orange,70,Orange (clear),0.47396,True,True,70.379
+0.01,20261204_143212_082338:C0020,0,Orange (clear),Orange,60,Orange (clear),1.312,True,True,60.682
+0.01,20261204_143212_082338:C0020,1,Orange (clear),Orange,60,Orange (clear),0.98081,True,True,60.496
+0.01,20261204_143212_082338:C0020,2,Orange (clear),Orange,60,Orange (clear),0.96212,True,True,60.696
+0.01,20261204_143212_082338:C0020,3,Orange (clear),Orange,60,Orange (clear),0.89782,True,True,59.87
+0.01,20261204_143212_082338:C0020,4,Orange (clear),Orange,60,Orange (clear),0.90137,True,True,60.174
+0.01,20261204_143212_082338:C0020,5,Orange (clear),Orange,60,Orange (clear),0.89016,True,True,60.418
+0.01,20261204_143212_082338:C0020,6,Orange (clear),Orange,60,Orange (clear),0.87803,True,True,60.415
+0.01,20261204_143212_082338:C0020,7,Orange (clear),Orange,60,Orange (clear),0.85379,True,True,59.888
+0.01,20261204_143212_082338:C0020,8,Orange (clear),Orange,60,Orange (clear),1.063,True,True,60.019
+0.01,20261204_143212_082338:C0020,9,Orange (clear),Orange,60,Orange (clear),0.99326,True,True,60.606
+0.01,20261204_143212_082338:C0020,10,Orange (clear),Orange,60,Orange (clear),0.84845,True,True,59.987
+0.01,20261204_143212_082338:C0020,11,Orange (clear),Orange,60,Orange (clear),0.7623,True,True,60.291
+0.01,20261204_143212_082338:C0020,12,Orange (clear),Orange,60,Orange (clear),1.0439,True,True,60.272
+0.01,20261204_143212_082338:C0020,13,Orange (clear),Orange,60,Orange (clear),1.0708,True,True,59.859
+0.01,20261204_143212_082338:C0020,14,Orange (clear),Orange,60,Orange (clear),1.1165,True,True,60.046
+0.01,20261204_143212_082338:C0020,15,Orange (clear),Orange,60,Orange (clear),0.74291,True,True,59.612
+0.01,20261204_143212_082338:C0020,16,Orange (clear),Orange,60,Orange (clear),0.70548,True,True,60.319
+0.01,20261204_143212_082338:C0020,17,Orange (clear),Orange,60,Orange (clear),1.0834,True,True,60.21
+0.01,20261204_143212_082338:C0020,18,Orange (clear),Orange,60,Orange (clear),0.93259,True,True,60.068
+0.01,20261204_143212_082338:C0020,19,Orange (clear),Orange,60,Orange (clear),0.9791,True,True,60.562
+0.01,20261204_143212_082338:C0021,0,Orange (clear),Orange,50,Orange (clear),1.211,True,True,50.723
+0.01,20261204_143212_082338:C0021,1,Orange (clear),Orange,50,Orange (clear),0.58591,True,True,50.189
+0.01,20261204_143212_082338:C0021,2,Orange (clear),Orange,50,Orange (clear),0.64855,True,True,50.068
+0.01,20261204_143212_082338:C0021,3,Orange (clear),Orange,50,Orange (clear),0.99701,True,True,50.344
+0.01,20261204_143212_082338:C0021,4,Orange (clear),Orange,50,Orange (clear),0.77493,True,True,49.986
+0.01,20261204_143212_082338:C0021,5,Orange (clear),Orange,50,Orange (clear),0.83772,True,True,50.167
+0.01,20261204_143212_082338:C0021,6,Orange (clear),Orange,50,Orange (clear),0.89821,True,True,50.715
+0.01,20261204_143212_082338:C0021,7,Orange (clear),Orange,50,Orange (clear),0.77085,True,True,50.253
+0.01,20261204_143212_082338:C0021,8,Orange (clear),Orange,50,Orange (clear),0.97734,True,True,50.163
+0.01,20261204_143212_082338:C0021,9,Orange (clear),Orange,50,Orange (clear),0.87243,True,True,50.498
+0.01,20261204_143212_082338:C0021,10,Orange (clear),Orange,50,Orange (clear),0.75133,True,True,50.531
+0.01,20261204_143212_082338:C0021,11,Orange (clear),Orange,50,Orange (clear),0.79139,True,True,50.235
+0.01,20261204_143212_082338:C0021,12,Orange (clear),Orange,50,Orange (clear),0.77108,True,True,50.406
+0.01,20261204_143212_082338:C0021,13,Orange (clear),Orange,50,Orange (clear),0.79096,True,True,50.288
+0.01,20261204_143212_082338:C0021,14,Orange (clear),Orange,50,Orange (clear),0.99981,True,True,50.535
+0.01,20261204_143212_082338:C0021,15,Orange (clear),Orange,50,Orange (clear),0.88105,True,True,50.657
+0.01,20261204_143212_082338:C0021,16,Orange (clear),Orange,50,Orange (clear),0.89145,True,True,50.56
+0.01,20261204_143212_082338:C0021,17,Orange (clear),Orange,50,Orange (clear),0.7177,True,True,49.409
+0.01,20261204_143212_082338:C0021,18,Orange (clear),Orange,50,Orange (clear),1.0681,True,True,50.263
+0.01,20261204_143212_082338:C0021,19,Orange (clear),Orange,50,Orange (clear),0.57489,True,True,50.175
+0.01,20261204_143212_082338:C0022,0,Orange (clear),Orange,40,Orange (clear),0.97375,True,True,39.801
+0.01,20261204_143212_082338:C0022,1,Orange (clear),Orange,40,Orange (clear),0.36758,True,True,40.304
+0.01,20261204_143212_082338:C0022,2,Orange (clear),Orange,40,Orange (clear),0.64319,True,True,40.277
+0.01,20261204_143212_082338:C0022,3,Orange (clear),Orange,40,Orange (clear),0.55435,True,True,40.052
+0.01,20261204_143212_082338:C0022,4,Orange (clear),Orange,40,Orange (clear),0.37334,True,True,40.112
+0.01,20261204_143212_082338:C0022,5,Orange (clear),Orange,40,Orange (clear),0.61492,True,True,39.981
+0.01,20261204_143212_082338:C0022,6,Orange (clear),Orange,40,Orange (clear),0.58404,True,True,40.377
+0.01,20261204_143212_082338:C0022,7,Orange (clear),Orange,40,Orange (clear),0.39646,True,True,39.73
+0.01,20261204_143212_082338:C0022,8,Orange (clear),Orange,40,Orange (clear),0.64912,True,True,40.307
+0.01,20261204_143212_082338:C0022,9,Orange (clear),Orange,40,Orange (clear),0.65498,True,True,40.286
+0.01,20261204_143212_082338:C0022,10,Orange (clear),Orange,40,Orange (clear),0.52102,True,True,39.797
+0.01,20261204_143212_082338:C0022,11,Orange (clear),Orange,40,Orange (clear),0.38079,True,True,40.256
+0.01,20261204_143212_082338:C0022,12,Orange (clear),Orange,40,Orange (clear),0.56143,True,True,39.838
+0.01,20261204_143212_082338:C0022,13,Orange (clear),Orange,40,Orange (clear),0.56918,True,True,39.83
+0.01,20261204_143212_082338:C0022,14,Orange (clear),Orange,40,Orange (clear),0.82351,True,True,40.138
+0.01,20261204_143212_082338:C0022,15,Orange (clear),Orange,40,Orange (clear),0.374,True,True,39.831
+0.01,20261204_143212_082338:C0022,16,Orange (clear),Orange,40,Orange (clear),0.76607,True,True,39.913
+0.01,20261204_143212_082338:C0022,17,Orange (clear),Orange,40,Orange (clear),0.71852,True,True,40.255
+0.01,20261204_143212_082338:C0022,18,Orange (clear),Orange,40,Orange (clear),0.49266,True,True,39.863
+0.01,20261204_143212_082338:C0022,19,Orange (clear),Orange,40,Orange (clear),0.82749,True,True,39.696
+0.01,20261204_143212_082338:C0023,0,Orange (clear),Orange,30,Orange (clear),1.2081,True,True,29.291
+0.01,20261204_143212_082338:C0023,1,Orange (clear),Orange,30,Orange (clear),1.1136,True,True,29.23
+0.01,20261204_143212_082338:C0023,2,Orange (clear),Orange,30,Orange (clear),1.1389,True,True,28.871
+0.01,20261204_143212_082338:C0023,3,Orange (clear),Orange,30,Orange (clear),0.96159,True,True,29.614
+0.01,20261204_143212_082338:C0023,4,Orange (clear),Orange,30,Orange (clear),1.1684,True,True,29.475
+0.01,20261204_143212_082338:C0023,5,Orange (clear),Orange,30,Orange (clear),0.9094,True,True,29.056
+0.01,20261204_143212_082338:C0023,6,Orange (clear),Orange,30,Orange (clear),1.0281,True,True,29.165
+0.01,20261204_143212_082338:C0023,7,Orange (clear),Orange,30,Orange (clear),0.8944,True,True,29.153
+0.01,20261204_143212_082338:C0023,8,Orange (clear),Orange,30,Orange (clear),0.53658,True,True,29.565
+0.01,20261204_143212_082338:C0023,9,Orange (clear),Orange,30,Orange (clear),0.78066,True,True,29.261
+0.01,20261204_143212_082338:C0023,10,Orange (clear),Orange,30,Orange (clear),0.76946,True,True,29.149
+0.01,20261204_143212_082338:C0023,11,Orange (clear),Orange,30,Orange (clear),1.2423,True,True,29.759
+0.01,20261204_143212_082338:C0023,12,Orange (clear),Orange,30,Orange (clear),0.78242,True,True,29.298
+0.01,20261204_143212_082338:C0023,13,Orange (clear),Orange,30,Orange (clear),0.71013,True,True,29.033
+0.01,20261204_143212_082338:C0023,14,Orange (clear),Orange,30,Orange (clear),0.81781,True,True,29.258
+0.01,20261204_143212_082338:C0023,15,Orange (clear),Orange,30,Orange (clear),0.87291,True,True,29.115
+0.01,20261204_143212_082338:C0023,16,Orange (clear),Orange,30,Orange (clear),0.64718,True,True,29.292
+0.01,20261204_143212_082338:C0023,17,Orange (clear),Orange,30,Orange (clear),0.57285,True,True,29.189
+0.01,20261204_143212_082338:C0023,18,Orange (clear),Orange,30,Orange (clear),0.91959,True,True,29.711
+0.01,20261204_143212_082338:C0023,19,Orange (clear),Orange,30,Orange (clear),0.84081,True,True,29.076
+0.01,20261204_143212_082338:C0024,0,Orange (clear),Orange,20,Orange (clear),0.89874,True,True,18.886
+0.01,20261204_143212_082338:C0024,1,Orange (clear),Orange,20,Orange (clear),1.1233,True,True,18.768
+0.01,20261204_143212_082338:C0024,2,Orange (clear),Orange,20,Orange (clear),1.7335,True,True,19.016
+0.01,20261204_143212_082338:C0024,3,Orange (clear),Orange,20,Orange (clear),1.4203,True,True,18.954
+0.01,20261204_143212_082338:C0024,4,Orange (clear),Orange,20,Orange (clear),0.9078,True,True,19.088
+0.01,20261204_143212_082338:C0024,5,Orange (clear),Orange,20,Orange (clear),0.72296,True,True,19.089
+0.01,20261204_143212_082338:C0024,6,Orange (clear),Orange,20,Orange (clear),1.1421,True,True,18.945
+0.01,20261204_143212_082338:C0024,7,Orange (clear),Orange,20,Orange (clear),1.0991,True,True,19.015
+0.01,20261204_143212_082338:C0024,8,Orange (clear),Orange,20,Orange (clear),1.5896,True,True,18.942
+0.01,20261204_143212_082338:C0024,9,Orange (clear),Orange,20,Orange (clear),0.79133,True,True,18.981
+0.01,20261204_143212_082338:C0024,10,Orange (clear),Orange,20,Orange (clear),1.1998,True,True,19.203
+0.01,20261204_143212_082338:C0024,11,Orange (clear),Orange,20,Orange (clear),1.3235,True,True,18.493
+0.01,20261204_143212_082338:C0024,12,Orange (clear),Orange,20,Orange (clear),1.4029,True,True,18.863
+0.01,20261204_143212_082338:C0024,13,Orange (clear),Orange,20,Orange (clear),1.1783,True,True,18.688
+0.01,20261204_143212_082338:C0024,14,Orange (clear),Orange,20,Orange (clear),1.2045,True,True,18.735
+0.01,20261204_143212_082338:C0024,15,Orange (clear),Orange,20,Orange (clear),0.58698,True,True,19.022
+0.01,20261204_143212_082338:C0024,16,Orange (clear),Orange,20,Orange (clear),2.2204,True,True,18.7
+0.01,20261204_143212_082338:C0024,17,Orange (clear),Orange,20,Orange (clear),1.1534,True,True,18.869
+0.01,20261204_143212_082338:C0024,18,Orange (clear),Orange,20,Orange (clear),1.1644,True,True,19.09
+0.01,20261204_143212_082338:C0024,19,Orange (clear),Orange,20,Orange (clear),1.384,True,True,18.698
+0.01,20261204_143212_082338:C0025,0,Orange (clear),Orange,10,Orange (clear),2.6828,True,True,11.896
+0.01,20261204_143212_082338:C0025,1,Orange (clear),Orange,10,Orange (clear),2.9309,True,True,11.762
+0.01,20261204_143212_082338:C0025,2,Orange (clear),Orange,10,Orange (clear),2.4496,True,True,11.984
+0.01,20261204_143212_082338:C0025,3,Orange (clear),Orange,10,Orange (clear),3.1714,True,True,11.786
+0.01,20261204_143212_082338:C0025,4,Orange (clear),Orange,10,Orange (clear),3.654,True,True,11.503
+0.01,20261204_143212_082338:C0025,5,Orange (clear),Orange,10,Orange (clear),2.4872,True,True,11.84
+0.01,20261204_143212_082338:C0025,6,Orange (clear),Orange,10,Orange (clear),2.4632,True,True,11.833
+0.01,20261204_143212_082338:C0025,7,Orange (clear),Orange,10,Orange (clear),2.5157,True,True,11.924
+0.01,20261204_143212_082338:C0025,8,Orange (clear),Orange,10,Orange (clear),1.6984,True,True,11.954
+0.01,20261204_143212_082338:C0025,9,Orange (clear),Orange,10,Orange (clear),1.9407,True,True,11.71
+0.01,20261204_143212_082338:C0025,10,Orange (clear),Orange,10,Pineapple (clear),12.09,False,False,11.583
+0.01,20261204_143212_082338:C0025,11,Orange (clear),Orange,10,Orange (clear),2.4157,True,True,11.835
+0.01,20261204_143212_082338:C0025,12,Orange (clear),Orange,10,Orange (clear),2.2309,True,True,12.12
+0.01,20261204_143212_082338:C0025,13,Orange (clear),Orange,10,Orange (clear),4.2023,True,True,11.762
+0.01,20261204_143212_082338:C0025,14,Orange (clear),Orange,10,Orange (clear),3.0911,True,True,11.735
+0.01,20261204_143212_082338:C0025,15,Orange (clear),Orange,10,Pineapple (clear),13.069,False,False,11.696
+0.01,20261204_143212_082338:C0025,16,Orange (clear),Orange,10,Orange (clear),2.4707,True,True,11.897
+0.01,20261204_143212_082338:C0025,17,Orange (clear),Orange,10,Orange (clear),1.7288,True,True,11.749
+0.01,20261204_143212_082338:C0025,18,Orange (clear),Orange,10,Orange (clear),2.0926,True,True,11.748
+0.01,20261204_143212_082338:C0025,19,Orange (clear),Orange,10,Orange (clear),2.8273,True,True,11.819
+0.01,20261208_141216_941793:C0002,0,Pineapple (turbid),Pineapple,10,Pineapple (turbid),1.8714,True,True,10.814
+0.01,20261208_141216_941793:C0002,1,Pineapple (turbid),Pineapple,10,Pineapple (turbid),1.5125,True,True,10.723
+0.01,20261208_141216_941793:C0002,2,Pineapple (turbid),Pineapple,10,Pineapple (turbid),1.3574,True,True,10.768
+0.01,20261208_141216_941793:C0002,3,Pineapple (turbid),Pineapple,10,Pineapple (turbid),1.8273,True,True,10.719
+0.01,20261208_141216_941793:C0002,4,Pineapple (turbid),Pineapple,10,Pineapple (turbid),1.7883,True,True,10.766
+0.01,20261208_143554_552871:C0001,0,Pineapple (turbid),Pineapple,60,Pineapple (turbid),0.74208,True,True,62.715
+0.01,20261208_143554_552871:C0001,1,Pineapple (turbid),Pineapple,60,Pineapple (turbid),0.56828,True,True,61.711
+0.01,20261208_143554_552871:C0001,2,Pineapple (turbid),Pineapple,60,Pineapple (turbid),0.6048,True,True,62.183
+0.01,20261208_143554_552871:C0001,3,Pineapple (turbid),Pineapple,60,Pineapple (turbid),0.50961,True,True,62.283
+0.01,20261208_143554_552871:C0001,4,Pineapple (turbid),Pineapple,60,Pineapple (turbid),0.8458,True,True,62.589
+0.01,20261208_143554_552871:C0002,0,Pineapple (turbid),Pineapple,10,Pineapple (turbid),1.3707,True,True,10.688
+0.01,20261208_143554_552871:C0002,1,Pineapple (turbid),Pineapple,10,Pineapple (turbid),1.852,True,True,10.662
+0.01,20261208_143554_552871:C0002,2,Pineapple (turbid),Pineapple,10,Pineapple (turbid),1.433,True,True,10.767
+0.01,20261208_143554_552871:C0002,3,Pineapple (turbid),Pineapple,10,Pineapple (turbid),1.7808,True,True,10.724
+0.01,20261208_143554_552871:C0002,4,Pineapple (turbid),Pineapple,10,Pineapple (turbid),0.97227,True,True,10.743
+0.01,20261208_143554_552871:C0003,0,Pineapple (turbid),Pineapple,20,Pineapple (turbid),0.75249,True,True,19.553
+0.01,20261208_143554_552871:C0003,1,Pineapple (turbid),Pineapple,20,Pineapple (turbid),0.63977,True,True,19.67
+0.01,20261208_143554_552871:C0003,2,Pineapple (turbid),Pineapple,20,Pineapple (turbid),0.5949,True,True,19.642
+0.01,20261208_143554_552871:C0003,3,Pineapple (turbid),Pineapple,20,Pineapple (turbid),0.78139,True,True,19.593
+0.01,20261208_143554_552871:C0003,4,Pineapple (turbid),Pineapple,20,Pineapple (turbid),1.2773,True,True,19.194
+0.01,20261208_143554_552871:C0004,0,Pineapple (turbid),Pineapple,30,Pineapple (turbid),0.78291,True,True,27.166
+0.01,20261208_143554_552871:C0004,1,Pineapple (turbid),Pineapple,30,Pineapple (turbid),0.46088,True,True,26.969
+0.01,20261208_143554_552871:C0004,2,Pineapple (turbid),Pineapple,30,Pineapple (turbid),0.69339,True,True,26.906
+0.01,20261208_143554_552871:C0004,3,Pineapple (turbid),Pineapple,30,Pineapple (turbid),0.76991,True,True,27.213
+0.01,20261208_143554_552871:C0004,4,Pineapple (turbid),Pineapple,30,Pineapple (turbid),0.72098,True,True,26.753
+0.01,20261208_143554_552871:C0005,0,Pineapple (turbid),Pineapple,40,Pineapple (turbid),0.77248,True,True,44.281
+0.01,20261208_143554_552871:C0005,1,Pineapple (turbid),Pineapple,40,Pineapple (turbid),0.84935,True,True,43.589
+0.01,20261208_143554_552871:C0005,2,Pineapple (turbid),Pineapple,40,Pineapple (turbid),0.89918,True,True,43.069
+0.01,20261208_143554_552871:C0005,3,Pineapple (turbid),Pineapple,40,Pineapple (turbid),0.76748,True,True,42.867
+0.01,20261208_143554_552871:C0005,4,Pineapple (turbid),Pineapple,40,Pineapple (turbid),0.71632,True,True,42.729
+0.01,20261208_143554_552871:C0006,0,Pineapple (turbid),Pineapple,50,Pineapple (turbid),0.81599,True,True,53.113
+0.01,20261208_143554_552871:C0006,1,Pineapple (turbid),Pineapple,50,Pineapple (turbid),0.37625,True,True,52.863
+0.01,20261208_143554_552871:C0006,2,Pineapple (turbid),Pineapple,50,Pineapple (turbid),0.59676,True,True,52.199
+0.01,20261208_143554_552871:C0006,3,Pineapple (turbid),Pineapple,50,Pineapple (turbid),0.49347,True,True,52.688
+0.01,20261208_143554_552871:C0006,4,Pineapple (turbid),Pineapple,50,Pineapple (turbid),0.74827,True,True,52.248
+0.01,20261208_143554_552871:C0007,0,Pineapple (turbid),Pineapple,60,Pineapple (turbid),0.56415,True,True,60.449
+0.01,20261208_143554_552871:C0007,1,Pineapple (turbid),Pineapple,60,Pineapple (turbid),0.68314,True,True,59.713
+0.01,20261208_143554_552871:C0007,2,Pineapple (turbid),Pineapple,60,Pineapple (turbid),0.46327,True,True,59.559
+0.01,20261208_143554_552871:C0007,3,Pineapple (turbid),Pineapple,60,Pineapple (turbid),0.46982,True,True,59.881
+0.01,20261208_143554_552871:C0007,4,Pineapple (turbid),Pineapple,60,Pineapple (turbid),0.3067,True,True,59.533
+0.01,20261208_143554_552871:C0008,0,Pineapple (turbid),Pineapple,70,Pineapple (turbid),0.83029,True,True,65.915
+0.01,20261208_143554_552871:C0008,1,Pineapple (turbid),Pineapple,70,Pineapple (turbid),0.83106,True,True,65.447
+0.01,20261208_143554_552871:C0008,2,Pineapple (turbid),Pineapple,70,Pineapple (turbid),0.77142,True,True,65.669
+0.01,20261208_143554_552871:C0008,3,Pineapple (turbid),Pineapple,70,Pineapple (turbid),0.35881,True,True,65.711
+0.01,20261208_143554_552871:C0008,4,Pineapple (turbid),Pineapple,70,Pineapple (turbid),0.69288,True,True,65.416
+0.01,20261208_143554_552871:C0009,0,Pineapple (turbid),Pineapple,80,Pineapple (turbid),0.81361,True,True,77.645
+0.01,20261208_143554_552871:C0009,1,Pineapple (turbid),Pineapple,80,Pineapple (turbid),0.65906,True,True,78.549
+0.01,20261208_143554_552871:C0009,2,Pineapple (turbid),Pineapple,80,Pineapple (turbid),1.0326,True,True,77.756
+0.01,20261208_143554_552871:C0009,3,Pineapple (turbid),Pineapple,80,Pineapple (turbid),0.92327,True,True,78.32
+0.01,20261208_143554_552871:C0009,4,Pineapple (turbid),Pineapple,80,Pineapple (turbid),0.70516,True,True,77.123
+0.01,20261208_143554_552871:C0010,0,Orange (turbid),Orange,10,Pineapple (turbid),3.0374,False,False,12.807
+0.01,20261208_143554_552871:C0010,1,Orange (turbid),Orange,10,Orange (turbid),2.2008,True,True,12.641
+0.01,20261208_143554_552871:C0010,2,Orange (turbid),Orange,10,Pineapple (turbid),2.8303,False,False,12.879
+0.01,20261208_143554_552871:C0010,3,Orange (turbid),Orange,10,Orange (turbid),1.4232,True,True,12.787
+0.01,20261208_143554_552871:C0010,4,Orange (turbid),Orange,10,Pineapple (turbid),2.145,False,False,12.94
+0.01,20261208_143554_552871:C0012,0,Orange (turbid),Orange,30,Pineapple (turbid),1.7343,False,False,32.177
+0.01,20261208_143554_552871:C0012,1,Orange (turbid),Orange,30,Orange (turbid),1.2104,True,True,32.148
+0.01,20261208_143554_552871:C0012,2,Orange (turbid),Orange,30,Pineapple (turbid),1.7295,False,False,32.082
+0.01,20261208_143554_552871:C0012,3,Orange (turbid),Orange,30,Orange (turbid),0.98237,True,True,31.973
+0.01,20261208_143554_552871:C0012,4,Orange (turbid),Orange,30,Orange (turbid),0.99578,True,True,32.189
+0.01,20261208_143554_552871:C0013,0,Orange (turbid),Orange,40,Orange (turbid),1.5087,True,True,41.381
+0.01,20261208_143554_552871:C0013,1,Orange (turbid),Orange,40,Orange (turbid),1.632,True,True,41.465
+0.01,20261208_143554_552871:C0013,2,Orange (turbid),Orange,40,Orange (turbid),1.1891,True,True,41.667
+0.01,20261208_143554_552871:C0013,3,Orange (turbid),Orange,40,Orange (turbid),1.6188,True,True,41.768
+0.01,20261208_143554_552871:C0013,4,Orange (turbid),Orange,40,Orange (turbid),1.2653,True,True,41.222
+0.01,20261208_143554_552871:C0014,0,Orange (turbid),Orange,20,Orange (turbid),0.76528,True,True,18.959
+0.01,20261208_143554_552871:C0014,1,Orange (turbid),Orange,20,Orange (turbid),0.76422,True,True,19.068
+0.01,20261208_143554_552871:C0014,2,Orange (turbid),Orange,20,Orange (turbid),1.09,True,True,18.774
+0.01,20261208_143554_552871:C0014,3,Orange (turbid),Orange,20,Orange (turbid),0.71791,True,True,18.803
+0.01,20261208_143554_552871:C0014,4,Orange (turbid),Orange,20,Orange (turbid),0.75605,True,True,19.039
+0.01,20261208_143554_552871:C0015,0,Orange (turbid),Orange,60,Orange (turbid),1.8375,True,True,67.095
+0.01,20261208_143554_552871:C0015,1,Orange (turbid),Orange,60,Orange (turbid),1.9695,True,True,67.896
+0.01,20261208_143554_552871:C0015,2,Orange (turbid),Orange,60,Orange (turbid),1.6821,True,True,67.608
+0.01,20261208_143554_552871:C0015,3,Orange (turbid),Orange,60,Orange (turbid),1.7379,True,True,67.312
+0.01,20261208_143554_552871:C0015,4,Orange (turbid),Orange,60,Orange (turbid),1.9321,True,True,67.513
+0.01,20261208_143554_552871:C0016,0,Orange (turbid),Orange,70,Orange (turbid),2.045,True,True,81.238
+0.01,20261208_143554_552871:C0016,1,Orange (turbid),Orange,70,Orange (turbid),2.1684,True,True,81.947
+0.01,20261208_143554_552871:C0016,2,Orange (turbid),Orange,70,Orange (turbid),1.9168,True,True,81.563
+0.01,20261208_143554_552871:C0016,3,Orange (turbid),Orange,70,Orange (turbid),1.9686,True,True,81.864
+0.01,20261208_143554_552871:C0016,4,Orange (turbid),Orange,70,Orange (turbid),2.1483,True,True,82.656
+0.01,20261208_143554_552871:C0017,0,Orange (turbid),Orange,80,Orange (turbid),1.9064,True,True,66.998
+0.01,20261208_143554_552871:C0017,1,Orange (turbid),Orange,80,Orange (turbid),1.8862,True,True,67.088
+0.01,20261208_143554_552871:C0017,2,Orange (turbid),Orange,80,Orange (turbid),2.0537,True,True,68.058
+0.01,20261208_143554_552871:C0017,3,Orange (turbid),Orange,80,Orange (turbid),1.9197,True,True,66.663
+0.01,20261208_143554_552871:C0017,4,Orange (turbid),Orange,80,Orange (turbid),1.8463,True,True,67.708
+0.01,20261208_143554_552871:C0018,0,Orange (turbid),Orange,90,dilute,1.2614,False,False,96.692
+0.01,20261208_143554_552871:C0018,1,Orange (turbid),Orange,90,dilute,1.2533,False,False,96.87
+0.01,20261208_143554_552871:C0018,2,Orange (turbid),Orange,90,dilute,1.2268,False,False,98.029
+0.01,20261208_143554_552871:C0018,3,Orange (turbid),Orange,90,dilute,,False,False,96.207
+0.01,20261208_143554_552871:C0018,4,Orange (turbid),Orange,90,dilute,0.99359,False,False,96.148
+0.01,20261208_143554_552871:C0019,0,Orange (turbid),Orange,100,dilute,,False,False,93.42
+0.01,20261208_143554_552871:C0019,1,Orange (turbid),Orange,100,dilute,,False,False,93.694
+0.01,20261208_143554_552871:C0019,2,Orange (turbid),Orange,100,dilute,,False,False,93.201
+0.01,20261208_143554_552871:C0019,3,Orange (turbid),Orange,100,dilute,,False,False,92.97
+0.01,20261208_143554_552871:C0019,4,Orange (turbid),Orange,100,dilute,,False,False,92.511
+0.01,20261208_122809_469154:C0002,0,Blackcurrant (clear),Blackcurrant,100,Blackcurrant (clear),3.6556,True,True,94.742
+0.01,20261208_122809_469154:C0002,1,Blackcurrant (clear),Blackcurrant,100,Blackcurrant (clear),3.6711,True,True,95.304
+0.01,20261208_122809_469154:C0002,2,Blackcurrant (clear),Blackcurrant,100,Blackcurrant (clear),3.633,True,True,95.112
+0.01,20261208_122809_469154:C0002,3,Blackcurrant (clear),Blackcurrant,100,Blackcurrant (clear),3.9282,True,True,94.564
+0.01,20261208_122809_469154:C0002,4,Blackcurrant (clear),Blackcurrant,100,Blackcurrant (clear),3.6024,True,True,95.103
+0.01,20261208_122809_469154:C0003,0,Blackcurrant (clear),Blackcurrant,80,Blackcurrant (clear),3.0197,True,True,80.949
+0.01,20261208_122809_469154:C0003,1,Blackcurrant (clear),Blackcurrant,80,Blackcurrant (clear),3.0323,True,True,81.454
+0.01,20261208_122809_469154:C0003,2,Blackcurrant (clear),Blackcurrant,80,Blackcurrant (clear),3.5446,True,True,80.25
+0.01,20261208_122809_469154:C0003,3,Blackcurrant (clear),Blackcurrant,80,Blackcurrant (clear),3.6054,True,True,81.058
+0.01,20261208_122809_469154:C0003,4,Blackcurrant (clear),Blackcurrant,80,Blackcurrant (clear),3.1107,True,True,80.29
+0.01,20261208_122809_469154:C0004,0,Blackcurrant (clear),Blackcurrant,70,Blackcurrant (clear),2.4762,True,True,65.943
+0.01,20261208_122809_469154:C0004,1,Blackcurrant (clear),Blackcurrant,70,Blackcurrant (clear),2.2536,True,True,65.651
+0.01,20261208_122809_469154:C0004,2,Blackcurrant (clear),Blackcurrant,70,Blackcurrant (clear),2.6519,True,True,65.462
+0.01,20261208_122809_469154:C0004,3,Blackcurrant (clear),Blackcurrant,70,Blackcurrant (clear),2.4682,True,True,66.518
+0.01,20261208_122809_469154:C0004,4,Blackcurrant (clear),Blackcurrant,70,Blackcurrant (clear),1.9997,True,True,66.357
+0.01,20261208_122809_469154:C0005,0,Blackcurrant (clear),Blackcurrant,60,Blackcurrant (clear),2.05,True,True,60.463
+0.01,20261208_122809_469154:C0005,1,Blackcurrant (clear),Blackcurrant,60,Blackcurrant (clear),2.4073,True,True,60.055
+0.01,20261208_122809_469154:C0005,2,Blackcurrant (clear),Blackcurrant,60,Blackcurrant (clear),2.1463,True,True,60.868
+0.01,20261208_122809_469154:C0005,3,Blackcurrant (clear),Blackcurrant,60,Blackcurrant (clear),1.8889,True,True,59.959
+0.01,20261208_122809_469154:C0005,4,Blackcurrant (clear),Blackcurrant,60,Blackcurrant (clear),2.3739,True,True,60.974
+0.01,20261208_122809_469154:C0006,0,Blackcurrant (clear),Blackcurrant,90,Blackcurrant (clear),3.2401,True,True,95.478
+0.01,20261208_122809_469154:C0006,1,Blackcurrant (clear),Blackcurrant,90,Blackcurrant (clear),3.1509,True,True,95.297
+0.01,20261208_122809_469154:C0006,2,Blackcurrant (clear),Blackcurrant,90,Blackcurrant (clear),3.6592,True,True,95.509
+0.01,20261208_122809_469154:C0006,3,Blackcurrant (clear),Blackcurrant,90,Blackcurrant (clear),3.5609,True,True,95.179
+0.01,20261208_122809_469154:C0006,4,Blackcurrant (clear),Blackcurrant,90,Blackcurrant (clear),3.3925,True,True,95.439
+0.01,20261208_122809_469154:C0007,0,Blackcurrant (clear),Blackcurrant,50,Blackcurrant (clear),1.7637,True,True,50.667
+0.01,20261208_122809_469154:C0007,1,Blackcurrant (clear),Blackcurrant,50,Blackcurrant (clear),1.4212,True,True,50.291
+0.01,20261208_122809_469154:C0007,2,Blackcurrant (clear),Blackcurrant,50,Blackcurrant (clear),1.7898,True,True,50.902
+0.01,20261208_122809_469154:C0007,3,Blackcurrant (clear),Blackcurrant,50,Blackcurrant (clear),2.5502,True,True,51.338
+0.01,20261208_122809_469154:C0007,4,Blackcurrant (clear),Blackcurrant,50,Blackcurrant (clear),1.4491,True,True,51.381
+0.01,20261208_122809_469154:C0008,0,Blackcurrant (clear),Blackcurrant,40,Blackcurrant (clear),2.415,True,True,41.118
+0.01,20261208_122809_469154:C0008,1,Blackcurrant (clear),Blackcurrant,40,Blackcurrant (clear),1.8224,True,True,40.3
+0.01,20261208_122809_469154:C0008,2,Blackcurrant (clear),Blackcurrant,40,Blackcurrant (clear),2.6037,True,True,40.273
+0.01,20261208_122809_469154:C0008,3,Blackcurrant (clear),Blackcurrant,40,Blackcurrant (clear),2.1354,True,True,40.834
+0.01,20261208_122809_469154:C0008,4,Blackcurrant (clear),Blackcurrant,40,Blackcurrant (clear),1.4743,True,True,39.939
+0.01,20261208_122809_469154:C0009,0,Blackcurrant (clear),Blackcurrant,30,Blackcurrant (clear),2.7904,True,True,30.09
+0.01,20261208_122809_469154:C0009,1,Blackcurrant (clear),Blackcurrant,30,Blackcurrant (clear),2.3968,True,True,29.188
+0.01,20261208_122809_469154:C0009,2,Blackcurrant (clear),Blackcurrant,30,Blackcurrant (clear),2.9505,True,True,30.263
+0.01,20261208_122809_469154:C0009,3,Blackcurrant (clear),Blackcurrant,30,Blackcurrant (clear),2.4508,True,True,30.281
+0.01,20261208_122809_469154:C0009,4,Blackcurrant (clear),Blackcurrant,30,Blackcurrant (clear),2.5769,True,True,30.781
+0.01,20261208_122809_469154:C0010,0,Blackcurrant (clear),Blackcurrant,20,Blackcurrant (clear),3.0279,True,True,21.343
+0.01,20261208_122809_469154:C0010,1,Blackcurrant (clear),Blackcurrant,20,Blackcurrant (clear),5.6863,True,True,22.006
+0.01,20261208_122809_469154:C0010,2,Blackcurrant (clear),Blackcurrant,20,Blackcurrant (clear),3.8957,True,True,21.596
+0.01,20261208_122809_469154:C0010,3,Blackcurrant (clear),Blackcurrant,20,Blackcurrant (clear),3.9111,True,True,21.757
+0.01,20261208_122809_469154:C0010,4,Blackcurrant (clear),Blackcurrant,20,Blackcurrant (clear),4.1675,True,True,21.109
+0.01,20261208_122809_469154:C0011,0,Blackcurrant (clear),Blackcurrant,10,Blackcurrant (clear),9.464,True,True,8.1296
+0.01,20261208_122809_469154:C0011,1,Blackcurrant (clear),Blackcurrant,10,Blackcurrant (clear),9.5308,True,True,8.4101
+0.01,20261208_122809_469154:C0011,2,Blackcurrant (clear),Blackcurrant,10,Pineapple (turbid),11.156,False,False,7.8329
+0.01,20261208_122809_469154:C0011,3,Blackcurrant (clear),Blackcurrant,10,Orange (clear),8.7523,False,False,8.5297
+0.01,20261208_122809_469154:C0011,4,Blackcurrant (clear),Blackcurrant,10,Pineapple (turbid),10.104,False,False,7.1842

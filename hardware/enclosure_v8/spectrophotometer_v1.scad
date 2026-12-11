@@ -1,4 +1,8 @@
-// Spectrophotometer enclosure V8.5 COMPACT SHELL | Tianyi Yu | 2026-12-07
+// Spectrophotometer enclosure V8.7 NO TRAY | Tianyi Yu | 2026-12-07
+// V8.7: tray removed; breadboard glued straight onto the battery holder top. Nano/USB model
+// drops 6.5 mm, so the V8.5 manual USB drop is no longer needed. Battery boxed on 4 sides.
+// V8.6: whole optics raised 20 mm on a ribbed hollow pedestal; both compartments 62 mm,
+// one flat lid. Cuvette holder top stays flush with the lid top; cap still shows 8.2 mm.
 // V8.5: front wall moved in 2.8 mm to the breadboard pocket; left (optical) wall
 // moved in 9.7 mm to the LED PCB / cap; USB opening lowered by half its height;
 // screwdriver access holes in the front wall on the two LED screw axes.
@@ -8,7 +12,7 @@
 // F5: preview. F6: render. Set part to export each printable component.
 
 /* [View] */
-part = "exploded"; // [exploded,assembled,base,cap,tray,lid_left,lid_right,lcd_bracket,fit_test,layout]
+part = "exploded"; // [exploded,assembled,base,cap,lid,lcd_bracket,fit_test,layout]
 show_wires = true; // Routing illustration only, not individually pinned wires
 show_clearances = false; // Reserved wire/connector volumes in F5
 show_components = true; // Preview placeholders only; never exported to STL.
@@ -76,10 +80,10 @@ sensor_lip = 0.6; // Edge capture; stays clear of 2.54 mm header row
 
 /* [Case] */
 case_w = 122.8; // V8.5: was 132.5; left wall 1.4 mm from LED PCB, 0.55 mm from cap
-case_d = 113.2; // V8.5: was 116; front wall 0.3 mm from tray/breadboard pocket
+case_d = 113.2; // V8.5: was 116; front wall inner face 2.8 mm ahead of breadboard front edge
 case_h = 62;
-optical_case_h = 42;
-optics_lift = 0; // Lift complete proven optics to the common lid plane // Lower optical deck keeps cuvette reachable
+optics_lift = 20; // Whole optics raised so holder top (45+lift) is flush with the flat lid top (case_h+lid_t)
+pedestal_rib = 2.4; // Ribs/perimeter of the hollow pedestal under the optics plate
 wall = 2.4;
 floor_t = 3;
 lid_t = 3;
@@ -113,15 +117,9 @@ lcd_anchor_pilot = screw_pilot_d; // No.2 x 6.5 mm, 4.1 mm nominal engagement
 lcd_glass_w = 30.07;
 lcd_glass_h = 37.43;
 
-/* [Removable breadboard tray over battery] */
-tray_bottom_z = 28.5; // Battery top=25; clear gap=3.5
-tray_t = 3;
-bb_mount_z = tray_bottom_z + tray_t;
-tray_x = 47.8;
-tray_y = 2.7; // Flush with breadboard pocket front; front wall inner face at 2.4
-tray_w = 72;
-tray_l = 97.5;
-tray_holes = [[50.6,15.2],[117,15.2],[50.6,92.7],[117,92.7]];
+/* [Breadboard glued straight onto the battery holder top - no tray] */
+battery_h = 22; // Battery holder height: MEASURE - it now sets the breadboard, Nano and USB heights
+bb_mount_z = floor_t + battery_h; // Breadboard bottom = battery holder top
 
 /* [Breadboard - reserved envelope, not a confirmed Pi Hut drawing] */
 bb_x = 55.8;
@@ -149,7 +147,7 @@ nano_pilot_d = 1.1; // Legacy reference only: no Nano screws in breadboard varia
 nano_usb_protrusion = 1.8; // Approximate, verify cable fit
 usb_open_w = 18; // Cable overmould envelope, adjustable
 usb_open_h = 14;
-usb_open_drop = usb_open_h/2; // V8.5 user fit: real port sits lower than the modelled Nano stack
+usb_open_drop = 0; // V8.7: model now matches (no tray); V8.5 had a 7 mm manual drop for the same reason
 
 /* [Access and assumed battery envelope] */
 sample_access = 34;
@@ -163,8 +161,7 @@ usb_cx = nano_cx;
 usb_z = nano_bottom_z + nano_pcb_t + 1.5; // Approximate USB port centre (model)
 usb_open_z = usb_z - usb_open_drop; // Centre of the opening actually cut in the wall
 battery_w = 65; // Rotated reference envelope: originally 70 x 65; measure actual holder
-battery_d = 70;
-battery_h = 22;
+battery_d = 70; // battery_h is set above, in the breadboard section
 battery_x = 51.8;
 battery_y = 19.2;
 battery_switch_down = true;
@@ -173,13 +170,14 @@ battery_switch_y = battery_y+7; // Same short edge as wire exit, measured 7 mm
 battery_switch_open_w = 24;
 battery_switch_open_d = 30;
 battery_clearance = 0.5; // Per side, distinct from assumed battery envelope
+switch_hole_y0 = max(battery_switch_y-battery_switch_open_d/2, battery_y-battery_clearance);
 
 /* [Internal LED and sensor cable ports] */
 partition_cable_w = 14; // Along Y
 partition_cable_h = 12;
 partition_cable_r = 2;
 partition_cable_y = [17.2,87.2]; // Front LED, rear AS7343
-partition_cable_z = 34; // Above tray, away from optical axis
+partition_cable_z = optical_z+optics_lift; // At raised optical-axis height: LED/sensor leads pass straight across
 
 /* [Hidden] */
 $fn = 48;
@@ -208,20 +206,23 @@ assert(sample_cx+holder_x/2 < sensor_carrier_x-3,
        "Sample holder collides with sensor carrier.");
 assert(optical_z > floor_t+sample_floor+aperture_d/2,
        "Beam intersects sample seat.");
-assert(floor_t+sample_floor+sample_h < optical_case_h+lid_t+collar_h,
+assert(abs(optics_lift+45-(case_h+lid_t))<0.01, // 45 = final_optics floor 3 + holder 42
+       "Cuvette holder top must stay flush with the lid top: adjust optics_lift.");
+assert(partition_cable_z-partition_cable_h/2 > bb_mount_z,
+       "Partition cable ports should sit above the battery holder.");
+assert(floor_t+sample_floor+sample_h+optics_lift < case_h+lid_t+collar_h,
        "Sample too tall for cap clearance.");
 assert(battery_x+battery_w < case_w-wall && battery_y+battery_d < case_d-wall,
        "Battery envelope exceeds electronics compartment.");
-assert(tray_bottom_z > floor_t+battery_h+3, "Battery-to-tray clearance too small.");
+assert(bb_x >= battery_x && bb_x+bb_w <= battery_x+battery_w,
+       "Breadboard must sit across the full battery holder width.");
 assert(bb_x-bb_gap > partition_x+wall);
 assert(bb_x+bb_w+bb_gap+1.5 < case_w-wall);
-assert(bb_y+bb_l+bb_gap+1.5 < tray_y+tray_l);
+assert(bb_y > wall && bb_y+bb_l < case_d-wall, "Breadboard exceeds compartment length.");
 assert(case_h+lcd_pcb_back_z-lcd_connector_depth > wire_top_z,
        "LCD connector envelope overlaps reserved breadboard wiring height.");
 assert(selftap_length-lid_t >= 3 && selftap_length-lid_t < 13,
        "Check lid screw engagement.");
-assert(selftap_length-tray_t >= 3 && selftap_length-tray_t < 10,
-       "Check tray screw engagement.");
 assert(selftap_length-lcd_bracket_t < -lcd_post_face_z,
        "LCD frame screw must not reach through the lid.");
 assert(partition_cable_w > 2*partition_cable_r && partition_cable_h > 2*partition_cable_r);
@@ -247,13 +248,6 @@ for(y=led_pad_y,z=led_pad_z) {
            "LED support pad falls outside carrier height.");
 }
 
-// No separate Nano screw posts: the real board stays in the breadboard.
-module breadboard_frame() {
-    translate([bb_x-bb_gap-1.5,bb_y-bb_gap-1.5,bb_mount_z]) difference() {
-        cube([bb_w+2*bb_gap+3,bb_l+2*bb_gap+3,3]);
-        translate([1.5,1.5,-eps]) cube([bb_w+2*bb_gap,bb_l+2*bb_gap,3+2*eps]);
-    }
-}
 module cable_anchor(x,y) {
     translate([x,y,floor_t]) difference() {
         cube([8,5,6]);
@@ -311,25 +305,6 @@ module sensor_connector_part(i=0) {
 }
 module sensor_connector_envelope_local() { for(i=[0:1])sensor_connector_part(i); }
 module sensor_connector_envelope() { optical_transform() sensor_connector_envelope_local(); }
-module tray_posts() {
-    for(p=tray_holes) translate([p[0],p[1],floor_t])
-        cylinder(h=tray_bottom_z-floor_t,d=6);
-}
-module tray() {
-    difference() {
-        union() {
-            translate([tray_x,tray_y,tray_bottom_z]) cube([tray_w,tray_l,tray_t]);
-            breadboard_frame();
-        }
-        for(p=tray_holes) translate([p[0],p[1],tray_bottom_z-eps])
-            cylinder(h=tray_t+4,d=screw_clear_d);
-        // Clearance around enclosure corner screw columns.
-        for(p=screw_xy) translate([p[0],p[1],tray_bottom_z-eps])
-            cylinder(h=tray_t+4,d=10);
-        // Open-sided rear notch for battery and sensor leads.
-        translate([tray_x-1,78.2,tray_bottom_z-eps]) cube([10,12,tray_t+1]);
-    }
-}
 module cable_routes(lift=0) {
     color("orange") led_cable_route();
     color("cyan") sensor_cable_route();
@@ -339,10 +314,10 @@ module cable_routes(lift=0) {
         [58.8,83.2,24],[61.3,83.2,36],[83.3,77.2,59]]);
 }
 module led_cable_route() {
-    cable_path([[48.3,17.2,35],[50.3,17.2,50],[61.3,17.2,50],[82.3,22.2,60]]);
+    cable_path([[36,22,40],[48.3,17.2,40],[50.3,17.2,50],[61.3,17.2,50],[82.3,22.2,60]]);
 }
 module sensor_cable_route() {
-    cable_path([[21.44,101.2,30],[34.3,101.2,40],[41.3,87.2,50],[61.3,87.2,50],[82.3,71.2,60]]);
+    cable_path([[21.44,101.2,50],[34.3,101.2,50],[41.3,87.2,40],[50.3,87.2,40],[61.3,87.2,50],[82.3,71.2,60]]);
 }
 
 module nano_preview() {
@@ -406,23 +381,16 @@ module base_core() {
                 cube([wall,case_d-2*wall,case_h-floor_t]);
             for(p=screw_xy) translate([p[0],p[1],floor_t])
                 cylinder(h=case_h-floor_t,d=8);
-            tray_posts();
-            // Battery locating edges; no unverified battery screw pattern.
-            translate([battery_x-battery_clearance-1.5,
-                       battery_y-battery_clearance-1.5,floor_t])
-                cube([battery_w+2*battery_clearance+3,1.5,5]);
-            translate([battery_x-battery_clearance-1.5,battery_y-battery_clearance,floor_t])
-                cube([1.5,battery_d+2*battery_clearance-0.6,5]); // Rear clearance to tray post
-            translate([battery_x+battery_w+battery_clearance,battery_y-battery_clearance,floor_t])
-                cube([1.5,battery_d+2*battery_clearance-0.6,5]); // Rear clearance to tray post
+            // Battery locating frame on all four sides (it now also carries the breadboard).
+            for(y=[battery_y-battery_clearance-1.5,battery_y+battery_d+battery_clearance])
+                translate([battery_x-battery_clearance-1.5,y,floor_t])
+                    cube([battery_w+2*battery_clearance+3,1.5,5]);
+            for(x=[battery_x-battery_clearance-1.5,battery_x+battery_w+battery_clearance])
+                translate([x,battery_y-battery_clearance,floor_t])
+                    cube([1.5,battery_d+2*battery_clearance,5]);
         }
-        // Lower optical deck, taller electronics deck.
-        translate([-1,-1,optical_case_h])
-            cube([partition_x+wall+1,case_d+2,case_h-optical_case_h+1]);
-        for(p=screw_xy) translate([p[0],p[1],(p[0]<partition_x ? optical_case_h : case_h)-13])
+        for(p=screw_xy) translate([p[0],p[1],case_h-13])
             cylinder(h=14,d=screw_pilot_d);
-        for(p=tray_holes) translate([p[0],p[1],tray_bottom_z-10])
-            cylinder(h=11,d=screw_pilot_d);
         // USB plug clearance; confirm against the real Nano USB connector.
         translate([usb_cx-usb_open_w/2,-eps,usb_open_z-usb_open_h/2])
             cube([usb_open_w,wall+2*eps,usb_open_h]);
@@ -437,17 +405,28 @@ module base_core() {
                       partition_cable_z+sz*(partition_cable_h/2-partition_cable_r),
                       wall+2*eps,2*partition_cable_r);
         // Bottom access only; battery sits directly on the floor, switch down.
-        translate([battery_switch_x-battery_switch_open_w/2,
-                   battery_switch_y-battery_switch_open_d/2,-eps])
-            cube([battery_switch_open_w,battery_switch_open_d,floor_t+2*eps]);
+        // Front edge clipped to the battery's front face: no sliver in front of the
+        // locating strip.
+        translate([battery_switch_x-battery_switch_open_w/2,switch_hole_y0,-eps])
+            cube([battery_switch_open_w,
+                  battery_switch_y+battery_switch_open_d/2-switch_hole_y0,floor_t+2*eps]);
     }
 }
 
+// Hollow ribbed pedestal under the 82 x 40 optics floor plate (closed cells, max bridge ~19 mm).
+// Plate footprint in case coordinates, from final_transform: X optics_cx-16..optics_cx+24, Y optics_cy-43..optics_cy+39.
 module optics_supports(){if(optics_lift>0){
-    // Raised deck perimeter is supported by longitudinal webs and cross ribs.
-    translate([8.5,9,floor_t-eps])cube([2.4,82,optics_lift-floor_t+0.3]);
-    translate([46.1,9,floor_t-eps])cube([2.4,82,optics_lift-floor_t+0.3]);
-    for(y=[9,33,57,88.6])translate([8.5,y,floor_t-eps])cube([40,2.4,optics_lift-floor_t+0.3]);
+    x0=max(0,optics_cx-16); x1=optics_cx+24;
+    y0=optics_cy-43; y1=optics_cy+39;
+    h=optics_lift-floor_t+2*eps; r=pedestal_rib;
+    translate([0,0,floor_t-eps]) {
+        translate([x0,y0,0]) difference() {
+            cube([x1-x0,y1-y0,h]);
+            translate([r,r,-1]) cube([x1-x0-2*r,y1-y0-2*r,h+2]);
+        }
+        for(i=[1:3]) translate([x0,y0+i*(y1-y0)/4-r/2,0]) cube([x1-x0,r,h]);
+        translate([(x0+x1)/2-r/2,y0,0]) cube([r,y1-y0,h]);
+    }
 }
 }
 assert(abs(partition_x-(optics_cx+19)-10)<0.001,"LED PCB edge to partition must be 10 mm");
@@ -456,7 +435,6 @@ assert(led_screw_x-led_access_d/2 > wall && led_screw_x+led_access_d/2 < screw_x
        "LED screwdriver holes hit the left wall or the front-left post.");
 module base(){union(){base_core();optics_supports();
     intersection(){final_transform()final_optics();cube([case_w,case_d,case_h]);}
-    translate([partition_x-2,wall,optical_case_h-2])cube([2+wall,case_d-2*wall,2]);
 }}
 module holder() {
     difference() {
@@ -581,12 +559,6 @@ module led_preview() {
     }
 }
 
-// Two flat-printing lids avoid supporting a large stepped overhang.
-module lid_left(){difference(){
-    cube([partition_x-0.3,case_d,lid_t]);
-    translate([optics_cx-12.4,optics_cy-12.4,-eps])cube([24.8,24.8,lid_t+2*eps]);
-    for(p=screw_xy)if(p[0]<partition_x)translate([p[0],p[1],-eps])cylinder(h=lid_t+2*eps,d=screw_clear_d);
-}}
 // Default rear frame clamps the four metal post end faces without using their threads.
 // Set lcd_use_m2=true only when using additional M2 machine screws.
 // Frame has two side attachments to the lid; no screw crosses the glass.
@@ -609,15 +581,18 @@ module lcd_bracket() {
                 cylinder(h=lcd_bracket_t+2*eps,d=screw_clear_d);
     }
 }
-module lid_right() {
+// One flat lid over both compartments. Print top face down (part="lid").
+module lid() {
     difference() {
         union() {
-            translate([partition_x,0,0]) cube([case_w-partition_x,case_d,lid_t]);
+            cube([case_w,case_d,lid_t]);
             for(x=[-lcd_anchor_x,lcd_anchor_x])
                 translate([lcd_cx+x,lcd_cy,lcd_post_face_z])
                     cylinder(h=-lcd_post_face_z+eps,d=7);
         }
-        for(p=screw_xy) if(p[0]>partition_x)
+        // Cuvette opening: holder passes through flush, cap skirt drops in.
+        translate([optics_cx-12.4,optics_cy-12.4,-eps]) cube([24.8,24.8,lid_t+2*eps]);
+        for(p=screw_xy)
             translate([p[0],p[1],-eps]) cylinder(h=lid_t+2*eps,d=screw_clear_d);
         translate([lcd_cx-lcd_window_w/2,lcd_cy-lcd_window_h/2,-eps])
             cube([lcd_window_w,lcd_window_h,lid_t+2*eps]);
@@ -628,10 +603,6 @@ module lid_right() {
             translate([lcd_cx+x,lcd_cy,lcd_post_face_z-eps])
                 cylinder(h=5.5,d=lcd_anchor_pilot);
     }
-}
-module lid() { // Assembly preview only: export lid_left and lid_right separately.
-    lid_left();
-    translate([0,0,case_h-optical_case_h]) lid_right();
 }
 
 module cap() {
@@ -679,8 +650,7 @@ module components(lid_lift=0) {
 module assembly(explode=false) {
     lift = explode ? 36 : 0;
     color([0.20,0.25,0.30]) base();
-    color([0.78,0.82,0.85]) translate([0,0,optical_case_h+lift]) lid();
-    color([0.58,0.65,0.70]) tray();
+    color([0.78,0.82,0.85]) translate([0,0,case_h+lift]) lid();
     color("orange") translate([0,0,case_h+lift-(explode ? 16 : 0)]) lcd_bracket();
     color([0.15,0.18,0.20])translate([0,0,explode?28:0])final_transform()final_optics("cap");
     if(show_components) components(lift);
@@ -1034,23 +1004,26 @@ if(mode=="body")fixture();
 else if(mode=="cap")sample_cap();
 else if(mode=="components")preview_components();
 else if(mode=="sensor_clearance"){sensor_pcb_shape();sensor_front_components();sensor_connector_envelope_local();}
+// Preview-only single components for the exploded view (assembly_exploded.scad); not printed.
+else if(mode=="led_part")translate([led_carrier_x,sample_cy,optical_z]){
+    color("seagreen")led_pcb_shape(); color("lightyellow")led_body_shape();
+    color("ivory"){led_connector_shape();led_plug_shape();}}
+else if(mode=="sensor_part"){color("royalblue")sensor_pcb_shape();
+    for(i=[0:3])color(i<2 ? "ivory" : (i==2 ? "gold" : "dimgray"))sensor_front_component(i);}
+else if(mode=="cuvette_part")color([0.2,0.8,0.9,0.5])
+    translate([sample_cx-sample_x/2,sample_cy-sample_y/2,floor_t+sample_floor])cube([sample_x,sample_y,sample_h]);
 }
 module final_transform(){translate([optics_cx,optics_cy,optics_lift])rotate([0,0,90])translate([-43,-24,0])children();}
 
 if(part=="base") base();
-else if(part=="lid") lid();
-else if(part=="lid_left") lid_left();
-else if(part=="lid_right") translate([-partition_x,case_d,lid_t]) rotate([180,0,0]) lid_right();
+else if(part=="lid") translate([0,case_d,lid_t]) rotate([180,0,0]) lid();
 else if(part=="lcd_bracket") translate([-lcd_cx,-lcd_cy,-lcd_bracket_z]) lcd_bracket();
-else if(part=="tray") translate([-tray_x,-tray_y,-tray_bottom_z]) tray();
 else if(part=="cap") translate([0,50,53.2])rotate([180,0,0])final_optics("cap");
 else if(part=="fit_test") frames_fit_test();
 else if(part=="layout") {
     base();
-    translate([case_w+8,0,0]) lid_left();
-    translate([case_w+8-partition_x,case_d*2+8,lid_t]) rotate([180,0,0]) lid_right();
-    translate([0,case_d+60,53.2])rotate([180,0,0])final_optics("cap");
-    translate([case_w+95-tray_x,-tray_y,-tray_bottom_z]) tray();
+    translate([case_w+8,case_d,lid_t]) rotate([180,0,0]) lid();
+    translate([case_w+180-sample_cx,20+sample_cy,53.2])rotate([180,0,0])final_optics("cap"); // preview only: beside the bracket so the base does not hide it
     translate([case_w+130-lcd_cx,case_d+35-lcd_cy,-lcd_bracket_z]) lcd_bracket();
 }
 else if(part!="check") assembly(part=="exploded");

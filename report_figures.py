@@ -1,6 +1,6 @@
 """Figures for the coursework report (model 0xEB03E674, firmware V2.4.1).
 
-Every figure is drawn from data on disk: data/*/frames.csv, data/capture_flags.csv, SPEC/*.TXT (benchtop),
+Every figure is drawn from data on disk: data/*/frames.csv, data/capture_flags.csv, SPEC/*.TXT and SPEC/Benchtop_20261211_spectra.csv (benchtop),
 data/phone_20261210/ (standalone phone exports) and analysis_results/onboard_model_20261210/ (leave-one-out
 written by onboard_model.py). Measured points are always drawn; lines between band centres are guides only
 (the AS7343 has 12 bands, interpolation adds no spectral resolution).
@@ -313,47 +313,83 @@ def bench_band(wl, spec, c, fwhm=None):
     return (spec[ok]*g[ok]).sum()/g[ok].sum()
 
 
+BENCH_1211 = HERE/'SPEC'/'Benchtop_20261211_spectra.csv'    # other samples (read_iwbk.py), see SPEC/spec_notes.txt
+C_APPLE = '#a87900'
+
+
 def fig_benchtop():
+    """AS7343 vs benchtop. Same bottles: 12-08 benchtop (SPEC/*.TXT) vs the 12-08 captures. Other samples: the 12-11
+    benchtop set vs the AS7343 training captures at the same nominal concentration (apple 12-04; pineapple and orange
+    10 % 12-08, stirred). Ratios only where both absorbances exceed 0.05."""
     P = '20261208_143554_552871'; B = '20261208_122809_469154'
-    cases = [('Blackcurrant', 100, B, 'C0002', 'Blackcurrant_100.TXT', C1, 'clear'),
-             ('Blackcurrant', 50, B, 'C0007', 'Blackcurrant_050.TXT', C1, 'clear'),
-             ('Pineapple', 40, P, 'C0005', 'Pineapple_040.TXT', C2, 'turbid'),
-             ('Pineapple', 10, P, 'C0002', 'Pineapple_010.TXT', C2, 'turbid'),
-             ('Orange', 30, P, 'C0012', 'Orange_030.TXT', C3, 'turbid'),
-             ('Orange', 10, P, 'C0010', 'Orange_010.TXT', C3, 'turbid')]
-    fig, axs = plt.subplots(1, 3, figsize=(FULL, 2.4), gridspec_kw=dict(width_ratios=[1, 1, 1.05]))
+    same = [('Blackcurrant', 100, B, 'C0002', 'Blackcurrant_100.TXT', C1, 'clear'),
+            ('Blackcurrant', 50, B, 'C0007', 'Blackcurrant_050.TXT', C1, 'clear'),
+            ('Pineapple', 40, P, 'C0005', 'Pineapple_040.TXT', C2, 'turbid'),
+            ('Pineapple', 10, P, 'C0002', 'Pineapple_010.TXT', C2, 'turbid'),
+            ('Orange', 30, P, 'C0012', 'Orange_030.TXT', C3, 'turbid'),
+            ('Orange', 10, P, 'C0010', 'Orange_010.TXT', C3, 'turbid')]
+    N, O = '20261204_143212_082338', '20261204_135859_053205'
+    other = [('Apple', 100, O, 'C0001', M.REF_1204, C_APPLE, 'clear'), ('Apple', 50, N, 'C0011', M.REF_1204, C_APPLE, 'clear'),
+             ('Pineapple', 10, P, 'C0002', M.REF_1208, C2, 'turbid'), ('Orange', 10, P, 'C0010', M.REF_1208, C3, 'turbid')]
+    b11 = pd.read_csv(BENCH_1211, index_col=0); wl11 = b11.index.values.astype(float)
+    fig, axs = plt.subplots(1, 4, figsize=(FULL, 2.5), gridspec_kw=dict(width_ratios=[1, 1, 1, 1.15]))
     rows = []
-    for juice, c, sess, cid, f, col, st in cases:
+    def ratio(A, bb):
+        m = SHAPE & np.isfinite(A) & np.isfinite(bb) & (bb > 0.05) & (A > 0.05)
+        return m, np.where(m, A/bb, np.nan)
+    for juice, c, sess, cid, f, col, st in same:
         wl, b = read_spec(f)
         A, Af, good = frame_A(sess, cid, M.REF_1208)
         sd = np.nanstd(Af, 0, ddof=1)
         bb = np.array([bench_band(wl, b, x) for x in W])
-        rows.append(dict(juice=juice, conc=c, **{f'r{w}': A[i]/bb[i] for i, w in enumerate(W)}))
-        ax = axs[0] if juice == 'Blackcurrant' else axs[1]
-        if juice == 'Orange' and c == 30: pass
+        m, r = ratio(A, bb)
+        rows.append(dict(set='same bottle 12-08', juice=juice, conc=c, **{f'r{w}': r[i] for i, w in enumerate(W)}))
         if juice != 'Orange':
+            ax = axs[0] if juice == 'Blackcurrant' else axs[2]
             cap = b >= 2.999
             ax.plot(wl, np.where(cap, np.nan, b), '-', color=col, lw=1.1, alpha=0.9 if c in (100, 40) else 0.55,
-                    label=f'bench. {c} %' if juice == 'Pineapple' else f'benchtop {c} %')
-            m = SHAPE & np.isfinite(A)
-            ax.errorbar(W[m], A[m], yerr=sd[m], fmt=STATE_MK[st], color=col, ms=4, mfc='white' if c in (50, 10) else col,
+                    label=f'bench {c} %')
+            mm = SHAPE & np.isfinite(A)
+            ax.errorbar(W[mm], A[mm], yerr=sd[mm], fmt=STATE_MK[st], color=col, ms=3.5, mfc='white' if c in (50, 10) else col,
                         capsize=1.5, elinewidth=0.7, label=f'AS7343 {c} %')
-        m = SHAPE & np.isfinite(A) & np.isfinite(bb) & (bb > 0.05)
-        axs[2].plot(W[m], A[m]/bb[m], '-' + ('o' if juice != 'Orange' else 'D'), color=col, ms=3.5, lw=0.9,
-                    mfc='white' if c in (50, 10) else col, label=f'{juice} {c} %')
-    axs[0].set(title='Blackcurrant (clear)', xlabel='Wavelength (nm)', ylabel='Absorbance $A$', xlim=(400, 720), ylim=(0, 1.35))
-    axs[1].set(title='Pineapple (stirred, turbid)', xlabel='Wavelength (nm)', xlim=(400, 720), ylim=(0, 3.05))
-    axs[1].axhline(3, color=INK2, lw=0.6, ls=':'); axs[1].text(405, 2.93, 'benchtop display ceiling', fontsize=6.3, color=INK2, va='top')
-    axs[0].legend(fontsize=6.3, loc='upper right'); axs[1].legend(fontsize=6.3, loc='upper left', bbox_to_anchor=(0, 0.93), handlelength=1.2, labelspacing=0.3)
-    ax = axs[2]
+        axs[3].plot(W[m], r[m], '-' + ('o' if juice != 'Orange' else 'D'), color=col, ms=3, lw=0.9,
+                    mfc='white' if c in (50, 10) else col)
+    for juice, c, sess, cid, ref, col, st in other:
+        b = b11[f'{c:g}% {juice} Juice'].values
+        A, Af, good = frame_A(sess, cid, ref)
+        sd = np.nanstd(Af, 0, ddof=1)
+        bb = np.array([bench_band(wl11, b, x) for x in W])
+        m, r = ratio(A, bb)
+        rows.append(dict(set='other sample 12-11', juice=juice, conc=c, **{f'r{w}': r[i] for i, w in enumerate(W)}))
+        if juice == 'Apple':
+            axs[1].plot(wl11, b, '-', color=col, lw=1.1, alpha=0.9 if c == 100 else 0.55, label=f'bench {c} %')
+            mm = SHAPE & np.isfinite(A)
+            axs[1].errorbar(W[mm], A[mm], yerr=sd[mm], fmt='o', color=col, ms=3.5, mfc='white' if c == 50 else col,
+                            capsize=1.5, elinewidth=0.7, label=f'AS7343 {c} %')
+        axs[3].plot(W[m], r[m], '--^', color=col, ms=3.2, lw=0.9,
+                    mfc='white' if c == 50 or juice != 'Apple' else col)
+    axs[0].set(title='Blackcurrant, clear', xlabel='Wavelength (nm)', ylabel='Absorbance $A$', xlim=(400, 720), ylim=(0, 1.35))
+    axs[1].set(title='Apple, clear', xlabel='Wavelength (nm)', xlim=(400, 720), ylim=(0, 0.7))
+    axs[2].set(title='Pineapple, stirred, turbid', xlabel='Wavelength (nm)', xlim=(400, 720), ylim=(0, 3.05))
+    axs[2].axhline(3, color=INK2, lw=0.6, ls=':'); axs[2].text(715, 2.93, 'benchtop display ceiling', fontsize=6, color=INK2, va='top', ha='right')
+    axs[0].text(0.97, 0.97, '100 / 50 %\nsame bottle', transform=axs[0].transAxes, ha='right', va='top', fontsize=6, color=INK2)
+    axs[1].text(0.97, 0.97, '100 / 50 %\nother bottle', transform=axs[1].transAxes, ha='right', va='top', fontsize=6, color=INK2)
+    axs[2].text(0.97, 0.83, '40 / 10 %\nsame bottle', transform=axs[2].transAxes, ha='right', va='top', fontsize=6, color=INK2)
+    ax = axs[3]
     ax.axhspan(0.95, 1.05, color=GRID, lw=0); ax.axhline(1, color=INK2, lw=0.8)
-    ax.set(title='AS7343 / benchtop', xlabel='Wavelength (nm)', yscale='log', ylim=(0.3, 1.6), xlim=(415, 700))
+    ax.set(title='AS7343 / benchtop', xlabel='Wavelength (nm)', yscale='log', ylim=(0.3, 1.8), xlim=(415, 700))
     ax.set_yticks([0.3, 0.4, 0.5, 0.7, 1, 1.5]); ax.set_yticklabels(['0.3', '0.4', '0.5', '0.7', '1', '1.5'])
     ax.minorticks_off()
-    for txt, y, col in [('blackcurrant', 1.12, C1), ('orange', 0.77, C3), ('pineapple', 0.53, C2)]:
-        ax.text(420, y, txt, color=INK, fontsize=7, va='bottom')
-        ax.plot([418], [y*1.02], 'o', color=col, ms=0)
-    fig.tight_layout(w_pad=0.8)
+    for txt, x, y in [('apple', 420, 1.27), ('blackcurrant', 568, 1.52), ('orange', 420, 0.77), ('pineapple', 420, 0.36)]:
+        ax.text(x, y, txt, color=INK, fontsize=6.3, va='bottom')
+    from matplotlib.lines import Line2D
+    H = [Line2D([], [], color=INK2, lw=1.1), Line2D([], [], ls='', marker='o', color=INK2, ms=3.5),
+         Line2D([], [], ls='', marker='o', color=INK2, mfc='white', ms=3.5),
+         Line2D([], [], color=INK2, lw=0.9, ls='--', marker='^', mfc='white', ms=3)]
+    fig.legend(H, ['benchtop', 'AS7343, higher concentration (bars: frame SD)', 'AS7343, lower concentration',
+                   'ratio, other sample (12-11 benchtop)'], loc='upper center', ncol=4, fontsize=6.3,
+               bbox_to_anchor=(0.5, 1.0), handlelength=1.6, columnspacing=1.2)
+    fig.tight_layout(w_pad=0.5, rect=(0, 0, 1, 0.92))
     save(fig, 'fig_benchtop_comparison')
     return pd.DataFrame(rows)
 
