@@ -1,0 +1,132 @@
+{
+ "all_captures": {
+  "n": 41,
+  "juice_ok": 39,
+  "class_ok": 28
+ },
+ "mixing": {
+  "overall": {
+   "n": 10,
+   "improved": 10,
+   "mae_before": 21.49440172955028,
+   "mae_after": 2.7437500095893683
+  },
+  "Orange": {
+   "n": 4,
+   "improved": 4,
+   "mae_before": 19.46793699080158,
+   "mae_after": 3.492605513039023
+  },
+  "Pineapple": {
+   "n": 6,
+   "improved": 6,
+   "mae_before": 22.845378222049415,
+   "mae_after": 2.2445130072895982
+  }
+ },
+ "orange_50": [
+  {
+   "session": "20261210_110527_208346",
+   "capture": "C0008",
+   "predicted": "Orange (clear)",
+   "estimate": 81.27543626987611,
+   "clear": 81.27543626987611,
+   "turbid": 25.16112150261279
+  },
+  {
+   "session": "20261214_124634_010957",
+   "capture": "C0037",
+   "predicted": "Orange (turbid)",
+   "estimate": 25.84952136067926,
+   "clear": 81.11245697197708,
+   "turbid": 25.84952136067926
+  }
+ ],
+ "rmse_as_recorded": 7.422529322572983,
+ "main": {
+  "n": 30,
+  "juice_ok": 28,
+  "class_ok": 28,
+  "n_conc": 28,
+  "rmse": 5.026892964093216,
+  "bias": -0.4428850701961413,
+  "wilson95": [
+   0.7867654148312584,
+   0.9815229763754831
+  ]
+ },
+ "by_juice": {
+  "Apple": {
+   "n": 9,
+   "juice_ok": 8,
+   "class_ok": 8,
+   "n_conc": 8,
+   "rmse": 6.159030767937458,
+   "bias": -5.42500204675185
+  },
+  "Blackcurrant": {
+   "n": 10,
+   "juice_ok": 10,
+   "class_ok": 10,
+   "n_conc": 10,
+   "rmse": 5.3327128581010745,
+   "bias": 4.852012218921729
+  },
+  "Orange": {
+   "n": 5,
+   "juice_ok": 4,
+   "class_ok": 4,
+   "n_conc": 4,
+   "rmse": 4.13253587248563,
+   "bias": -3.492605513039023
+  },
+  "Pineapple": {
+   "n": 6,
+   "juice_ok": 6,
+   "class_ok": 6,
+   "n_conc": 6,
+   "rmse": 2.9266398595860452,
+   "bias": -0.5917442880897253
+  }
+ },
+ "unstirred": {
+  "n": 11,
+  "juice_ok": 11,
+  "class_ok": 0,
+  "n_conc": 0,
+  "rmse": null,
+  "bias": null,
+  "classed_turbid": 11,
+  "read_over_prepared": [
+   0.43,
+   0.434,
+   0.467,
+   0.469,
+   0.487,
+   0.499,
+   0.517,
+   0.553,
+   0.587,
+   0.587,
+   0.895
+  ]
+ },
+ "unstirred_by_juice": {
+  "Orange": {
+   "n": 5,
+   "juice_ok": 5,
+   "class_ok": 0,
+   "n_conc": 0,
+   "rmse": null,
+   "bias": null
+  },
+  "Pineapple": {
+   "n": 6,
+   "juice_ok": 6,
+   "class_ok": 0,
+   "n_conc": 0,
+   "rmse": null,
+   "bias": null
+  }
+ }
+}

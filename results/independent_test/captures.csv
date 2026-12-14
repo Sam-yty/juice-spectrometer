@@ -1,0 +1,42 @@
+capture_id,sample_id,juice,mixing,conc,recorded_conc,pair_id,predicted,status,juice_ok,state_turbid,conc_pred,conc_status,class_ok
+C0002,BT_001,Blackcurrant,clear,10.0,10.0,,Blackcurrant (clear),OK,True,False,11.039122910339714,OK,True
+C0003,BT_002,Blackcurrant,clear,10.0,10.0,,Blackcurrant (clear),OK,True,False,10.773361880950914,OK,True
+C0004,BT_003,Blackcurrant,clear,30.0,30.0,,Blackcurrant (clear),OK,True,False,34.155830978881816,OK,True
+C0005,BT_004,Blackcurrant,clear,30.0,30.0,,Blackcurrant (clear),OK,True,False,34.14885676009335,OK,True
+C0006,BT_005,Blackcurrant,clear,50.0,50.0,,Blackcurrant (clear),OK,True,False,55.971118797681044,OK,True
+C0007,BT_006,Blackcurrant,clear,50.0,50.0,,Blackcurrant (clear),OK,True,False,56.08093162879033,OK,True
+C0008,BT_007,Blackcurrant,clear,70.0,70.0,,Blackcurrant (clear),OK,True,False,77.26698906572886,OK,True
+C0009,BT_008,Blackcurrant,clear,70.0,70.0,,Blackcurrant (clear),OK,True,False,76.77098966820719,OK,True
+C0010,BT_009,Blackcurrant,clear,90.0,90.0,,Blackcurrant (clear),OK,True,False,96.90647017150344,OK,True
+C0011,BT_010,Blackcurrant,clear,90.0,90.0,,Blackcurrant (clear),OK,True,False,95.40645032704062,OK,True
+C0012,PT_001,Pineapple,unstirred,10.0,10.0,C0013,Pineapple (turbid),OK,True,True,8.946399188111213,OK,False
+C0013,PT_002,Pineapple,stirred,10.0,10.0,C0012,Pineapple (turbid),OK,True,True,10.253151668758438,OK,True
+C0014,PT_003,Pineapple,unstirred,30.0,30.0,C0015,Pineapple (turbid),OK,True,True,12.898183932534412,OK,False
+C0015,PT_004,Pineapple,stirred,30.0,30.0,C0014,Pineapple (turbid),OK,True,True,23.844572129067522,OK,True
+C0016,PT_5,Pineapple,unstirred,30.0,30.0,C0017,Pineapple (turbid),OK,True,True,13.024632137142953,OK,False
+C0017,PT_006,Pineapple,stirred,30.0,30.0,C0016,Pineapple (turbid),OK,True,True,27.646655984794506,OK,True
+C0018,PT_007,Pineapple,unstirred,50.0,50.0,C0019,Pineapple (turbid),OK,True,True,23.354245415789826,OK,False
+C0019,PT_008,Pineapple,stirred,50.0,50.0,C0018,Pineapple (turbid),OK,True,True,51.86911712886778,OK,True
+C0020,PT_009,Pineapple,unstirred,70.0,70.0,C0023,Pineapple (turbid),OK,True,True,34.918113146681705,OK,False
+C0021,PT_010,Pineapple,stirred,90.0,70.0,C0022,Pineapple (turbid),OK,True,True,91.85651971518875,ABOVE_RANGE,True
+C0022,PT_011,Pineapple,unstirred,90.0,90.0,C0021,Pineapple (turbid),OK,True,True,49.78615684744341,OK,False
+C0023,PT_012,Pineapple,stirred,70.0,90.0,C0020,Pineapple (turbid),OK,True,True,70.97951764478465,OK,True
+C0024,AT_001,Apple,clear,10.0,10.0,,Apple (clear),OK,True,False,6.472195696593843,OK,True
+C0025,AT_002,Apple,clear,10.0,10.0,,,AMBIGUOUS,False,False,,NOT_AVAILABLE,False
+C0026,AT_003,Apple,clear,30.0,30.0,,Apple (clear),OK,True,False,27.92686539718399,OK,True
+C0027,AT_005,Apple,clear,50.0,50.0,,Apple (clear),OK,True,False,47.40536104487521,OK,True
+C0028,AT_006,Apple,clear,50.0,50.0,,Apple (clear),OK,True,False,46.69526649681139,OK,True
+C0029,AT_007,Apple,clear,70.0,70.0,,Apple (clear),OK,True,False,62.880571102661946,OK,True
+C0030,AT_008,Apple,clear,70.0,70.0,,Apple (clear),OK,True,False,64.76180636706557,OK,True
+C0031,AT_009,Apple,clear,90.0,90.0,,Apple (clear),OK,True,False,80.20507663629631,OK,True
+C0032,AT_010,Apple,clear,90.0,90.0,,Apple (clear),OK,True,False,80.25284088449693,OK,True
+C0033,OT_001,Orange,unstirred,10.0,10.0,C0034,Orange (turbid),OK,True,True,5.874098821384496,OK,False
+C0034,OT_002,Orange,stirred,10.0,10.0,C0033,Orange (turbid),OK,True,True,9.50195931260033,OK,True
+C0035,OT_003,Orange,unstirred,30.0,30.0,C0036,Orange (turbid),OK,True,True,17.59957240397309,OK,False
+C0036,OT_004,Orange,stirred,30.0,30.0,C0035,Orange (turbid),OK,True,True,27.56735783356985,OK,True
+C0037,OT_005,Orange,unstirred,50.0,50.0,C0038,Orange (turbid),OK,True,True,25.84952136067926,OK,False
+C0038,OT_006,Orange,stirred,50.0,50.0,C0037,Orange (turbid),OK,True,True,45.25720753014642,OK,True
+C0039,OT_007,Orange,unstirred,70.0,70.0,C0040,Orange (turbid),OK,True,True,32.80505945075683,OK,False
+C0040,OT_008,Orange,stirred,70.0,70.0,C0039,Orange (turbid),OK,True,True,63.70305327152731,OK,True
+C0041,OT_009,Orange,unstirred,90.0,90.0,C0042,Orange (turbid),OK,True,True,43.79781838356721,OK,False
+C0042,OT_010,Orange,stirred,90.0,90.0,C0041,,AMBIGUOUS,False,False,,NOT_AVAILABLE,False

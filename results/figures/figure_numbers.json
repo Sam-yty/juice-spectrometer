@@ -1,0 +1,1698 @@
+{
+ "reference": {
+  "sig": [
+   273.0,
+   5149.0,
+   8287.0,
+   3272.0,
+   4336.0,
+   1650.0,
+   5125.0,
+   3523.0,
+   1618.0,
+   579.0,
+   84.0,
+   104.0
+  ],
+  "dark_noise": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "bench": [
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 100,
+   "nm": 425,
+   "bench_band_mean": 1.101,
+   "predicted": 1.101,
+   "measured": 1.109,
+   "ratio": 1.007
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 100,
+   "nm": 450,
+   "bench_band_mean": 1.093,
+   "predicted": 1.092,
+   "measured": 1.112,
+   "ratio": 1.018
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 100,
+   "nm": 475,
+   "bench_band_mean": 1.102,
+   "predicted": 1.101,
+   "measured": 1.107,
+   "ratio": 1.006
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 100,
+   "nm": 515,
+   "bench_band_mean": 1.196,
+   "predicted": 1.193,
+   "measured": 1.187,
+   "ratio": 0.995
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 100,
+   "nm": 550,
+   "bench_band_mean": 1.029,
+   "predicted": 0.99,
+   "measured": 0.945,
+   "ratio": 0.955
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 100,
+   "nm": 555,
+   "bench_band_mean": 0.859,
+   "predicted": 0.694,
+   "measured": 0.702,
+   "ratio": 1.011
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 100,
+   "nm": 600,
+   "bench_band_mean": 0.456,
+   "predicted": 0.361,
+   "measured": 0.428,
+   "ratio": 1.186
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 100,
+   "nm": 640,
+   "bench_band_mean": 0.148,
+   "predicted": 0.14,
+   "measured": 0.158,
+   "ratio": 1.13
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 100,
+   "nm": 690,
+   "bench_band_mean": 0.052,
+   "predicted": 0.051,
+   "measured": 0.117,
+   "ratio": null
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 50,
+   "nm": 425,
+   "bench_band_mean": 0.538,
+   "predicted": 0.538,
+   "measured": 0.549,
+   "ratio": 1.02
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 50,
+   "nm": 450,
+   "bench_band_mean": 0.523,
+   "predicted": 0.523,
+   "measured": 0.544,
+   "ratio": 1.041
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 50,
+   "nm": 475,
+   "bench_band_mean": 0.517,
+   "predicted": 0.517,
+   "measured": 0.54,
+   "ratio": 1.044
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 50,
+   "nm": 515,
+   "bench_band_mean": 0.548,
+   "predicted": 0.547,
+   "measured": 0.559,
+   "ratio": 1.021
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 50,
+   "nm": 550,
+   "bench_band_mean": 0.48,
+   "predicted": 0.471,
+   "measured": 0.457,
+   "ratio": 0.97
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 50,
+   "nm": 555,
+   "bench_band_mean": 0.399,
+   "predicted": 0.365,
+   "measured": 0.375,
+   "ratio": 1.028
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 50,
+   "nm": 600,
+   "bench_band_mean": 0.214,
+   "predicted": 0.191,
+   "measured": 0.235,
+   "ratio": 1.23
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 50,
+   "nm": 640,
+   "bench_band_mean": 0.07,
+   "predicted": 0.068,
+   "measured": 0.094,
+   "ratio": null
+  },
+  {
+   "sample": "same",
+   "juice": "Blackcurrant",
+   "conc": 50,
+   "nm": 690,
+   "bench_band_mean": 0.023,
+   "predicted": 0.022,
+   "measured": 0.076,
+   "ratio": null
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 40,
+   "nm": 425,
+   "bench_band_mean": null,
+   "predicted": null,
+   "measured": 1.616,
+   "ratio": null
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 40,
+   "nm": 450,
+   "bench_band_mean": null,
+   "predicted": null,
+   "measured": 1.511,
+   "ratio": null
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 40,
+   "nm": 475,
+   "bench_band_mean": null,
+   "predicted": null,
+   "measured": 1.379,
+   "ratio": null
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 40,
+   "nm": 515,
+   "bench_band_mean": null,
+   "predicted": null,
+   "measured": 1.194,
+   "ratio": null
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 40,
+   "nm": 550,
+   "bench_band_mean": 2.357,
+   "predicted": 2.353,
+   "measured": 1.13,
+   "ratio": 0.48
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 40,
+   "nm": 555,
+   "bench_band_mean": null,
+   "predicted": null,
+   "measured": 1.116,
+   "ratio": null
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 40,
+   "nm": 600,
+   "bench_band_mean": 2.185,
+   "predicted": 2.172,
+   "measured": 1.047,
+   "ratio": 0.482
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 40,
+   "nm": 640,
+   "bench_band_mean": 2.064,
+   "predicted": 2.06,
+   "measured": 0.974,
+   "ratio": 0.473
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 40,
+   "nm": 690,
+   "bench_band_mean": 1.923,
+   "predicted": 1.918,
+   "measured": 0.924,
+   "ratio": 0.482
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 425,
+   "bench_band_mean": 1.17,
+   "predicted": 1.169,
+   "measured": 0.511,
+   "ratio": 0.437
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 450,
+   "bench_band_mean": 1.075,
+   "predicted": 1.067,
+   "measured": 0.476,
+   "ratio": 0.446
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 475,
+   "bench_band_mean": 0.981,
+   "predicted": 0.979,
+   "measured": 0.432,
+   "ratio": 0.442
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 515,
+   "bench_band_mean": 0.857,
+   "predicted": 0.854,
+   "measured": 0.374,
+   "ratio": 0.437
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 550,
+   "bench_band_mean": 0.771,
+   "predicted": 0.769,
+   "measured": 0.351,
+   "ratio": 0.456
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 555,
+   "bench_band_mean": 0.768,
+   "predicted": 0.758,
+   "measured": 0.345,
+   "ratio": 0.456
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 600,
+   "bench_band_mean": 0.674,
+   "predicted": 0.67,
+   "measured": 0.318,
+   "ratio": 0.475
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 640,
+   "bench_band_mean": 0.609,
+   "predicted": 0.608,
+   "measured": 0.289,
+   "ratio": 0.475
+  },
+  {
+   "sample": "same",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 690,
+   "bench_band_mean": 0.545,
+   "predicted": 0.543,
+   "measured": 0.273,
+   "ratio": 0.502
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 30,
+   "nm": 425,
+   "bench_band_mean": null,
+   "predicted": null,
+   "measured": 2.056,
+   "ratio": null
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 30,
+   "nm": 450,
+   "bench_band_mean": null,
+   "predicted": null,
+   "measured": 1.939,
+   "ratio": null
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 30,
+   "nm": 475,
+   "bench_band_mean": null,
+   "predicted": null,
+   "measured": 1.768,
+   "ratio": null
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 30,
+   "nm": 515,
+   "bench_band_mean": null,
+   "predicted": null,
+   "measured": 1.428,
+   "ratio": null
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 30,
+   "nm": 550,
+   "bench_band_mean": 2.173,
+   "predicted": 2.166,
+   "measured": 1.335,
+   "ratio": 0.616
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 30,
+   "nm": 555,
+   "bench_band_mean": null,
+   "predicted": null,
+   "measured": 1.321,
+   "ratio": null
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 30,
+   "nm": 600,
+   "bench_band_mean": 1.929,
+   "predicted": 1.901,
+   "measured": 1.232,
+   "ratio": 0.648
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 30,
+   "nm": 640,
+   "bench_band_mean": 1.749,
+   "predicted": 1.74,
+   "measured": 1.134,
+   "ratio": 0.652
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 30,
+   "nm": 690,
+   "bench_band_mean": 1.556,
+   "predicted": 1.547,
+   "measured": 1.07,
+   "ratio": 0.691
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 425,
+   "bench_band_mean": 1.331,
+   "predicted": 1.33,
+   "measured": 0.835,
+   "ratio": 0.628
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 450,
+   "bench_band_mean": 1.217,
+   "predicted": 1.205,
+   "measured": 0.782,
+   "ratio": 0.649
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 475,
+   "bench_band_mean": 1.106,
+   "predicted": 1.102,
+   "measured": 0.71,
+   "ratio": 0.644
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 515,
+   "bench_band_mean": 0.926,
+   "predicted": 0.921,
+   "measured": 0.578,
+   "ratio": 0.628
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 550,
+   "bench_band_mean": 0.804,
+   "predicted": 0.802,
+   "measured": 0.533,
+   "ratio": 0.665
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 555,
+   "bench_band_mean": 0.807,
+   "predicted": 0.789,
+   "measured": 0.524,
+   "ratio": 0.665
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 600,
+   "bench_band_mean": 0.686,
+   "predicted": 0.68,
+   "measured": 0.476,
+   "ratio": 0.7
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 640,
+   "bench_band_mean": 0.604,
+   "predicted": 0.602,
+   "measured": 0.424,
+   "ratio": 0.705
+  },
+  {
+   "sample": "same",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 690,
+   "bench_band_mean": 0.524,
+   "predicted": 0.522,
+   "measured": 0.394,
+   "ratio": 0.754
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 100,
+   "nm": 425,
+   "bench_band_mean": 0.468,
+   "predicted": 0.465,
+   "measured": 0.477,
+   "ratio": 1.026
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 100,
+   "nm": 450,
+   "bench_band_mean": 0.343,
+   "predicted": 0.329,
+   "measured": 0.391,
+   "ratio": 1.186
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 100,
+   "nm": 475,
+   "bench_band_mean": 0.226,
+   "predicted": 0.223,
+   "measured": 0.271,
+   "ratio": 1.217
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 100,
+   "nm": 515,
+   "bench_band_mean": 0.109,
+   "predicted": 0.107,
+   "measured": 0.119,
+   "ratio": 1.112
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 100,
+   "nm": 550,
+   "bench_band_mean": 0.056,
+   "predicted": 0.056,
+   "measured": 0.082,
+   "ratio": null
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 100,
+   "nm": 555,
+   "bench_band_mean": 0.067,
+   "predicted": 0.064,
+   "measured": 0.082,
+   "ratio": null
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 100,
+   "nm": 600,
+   "bench_band_mean": 0.026,
+   "predicted": 0.026,
+   "measured": 0.047,
+   "ratio": null
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 100,
+   "nm": 640,
+   "bench_band_mean": 0.01,
+   "predicted": 0.01,
+   "measured": 0.026,
+   "ratio": null
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 100,
+   "nm": 690,
+   "bench_band_mean": 0.001,
+   "predicted": 0.001,
+   "measured": 0.019,
+   "ratio": null
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 50,
+   "nm": 425,
+   "bench_band_mean": 0.225,
+   "predicted": 0.225,
+   "measured": 0.209,
+   "ratio": 0.93
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 50,
+   "nm": 450,
+   "bench_band_mean": 0.165,
+   "predicted": 0.162,
+   "measured": 0.172,
+   "ratio": 1.067
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 50,
+   "nm": 475,
+   "bench_band_mean": 0.108,
+   "predicted": 0.107,
+   "measured": 0.125,
+   "ratio": 1.168
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 50,
+   "nm": 515,
+   "bench_band_mean": 0.052,
+   "predicted": 0.051,
+   "measured": 0.055,
+   "ratio": null
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 50,
+   "nm": 550,
+   "bench_band_mean": 0.027,
+   "predicted": 0.027,
+   "measured": 0.037,
+   "ratio": null
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 50,
+   "nm": 555,
+   "bench_band_mean": 0.032,
+   "predicted": 0.031,
+   "measured": 0.036,
+   "ratio": null
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 50,
+   "nm": 600,
+   "bench_band_mean": 0.013,
+   "predicted": 0.013,
+   "measured": 0.019,
+   "ratio": null
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 50,
+   "nm": 640,
+   "bench_band_mean": 0.005,
+   "predicted": 0.005,
+   "measured": 0.009,
+   "ratio": null
+  },
+  {
+   "sample": "other",
+   "juice": "Apple",
+   "conc": 50,
+   "nm": 690,
+   "bench_band_mean": 0.001,
+   "predicted": 0.001,
+   "measured": 0.005,
+   "ratio": null
+  },
+  {
+   "sample": "other",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 425,
+   "bench_band_mean": 0.868,
+   "predicted": 0.867,
+   "measured": 0.511,
+   "ratio": 0.59
+  },
+  {
+   "sample": "other",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 450,
+   "bench_band_mean": 0.773,
+   "predicted": 0.766,
+   "measured": 0.476,
+   "ratio": 0.622
+  },
+  {
+   "sample": "other",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 475,
+   "bench_band_mean": 0.69,
+   "predicted": 0.688,
+   "measured": 0.432,
+   "ratio": 0.628
+  },
+  {
+   "sample": "other",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 515,
+   "bench_band_mean": 0.587,
+   "predicted": 0.586,
+   "measured": 0.374,
+   "ratio": 0.638
+  },
+  {
+   "sample": "other",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 550,
+   "bench_band_mean": 0.516,
+   "predicted": 0.515,
+   "measured": 0.351,
+   "ratio": 0.681
+  },
+  {
+   "sample": "other",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 555,
+   "bench_band_mean": 0.514,
+   "predicted": 0.507,
+   "measured": 0.345,
+   "ratio": 0.68
+  },
+  {
+   "sample": "other",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 600,
+   "bench_band_mean": 0.438,
+   "predicted": 0.435,
+   "measured": 0.318,
+   "ratio": 0.731
+  },
+  {
+   "sample": "other",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 640,
+   "bench_band_mean": 0.384,
+   "predicted": 0.383,
+   "measured": 0.289,
+   "ratio": 0.755
+  },
+  {
+   "sample": "other",
+   "juice": "Pineapple",
+   "conc": 10,
+   "nm": 690,
+   "bench_band_mean": 0.331,
+   "predicted": 0.33,
+   "measured": 0.273,
+   "ratio": 0.826
+  },
+  {
+   "sample": "other",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 425,
+   "bench_band_mean": 1.204,
+   "predicted": 1.201,
+   "measured": 0.835,
+   "ratio": 0.695
+  },
+  {
+   "sample": "other",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 450,
+   "bench_band_mean": 1.074,
+   "predicted": 1.06,
+   "measured": 0.782,
+   "ratio": 0.738
+  },
+  {
+   "sample": "other",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 475,
+   "bench_band_mean": 0.955,
+   "predicted": 0.951,
+   "measured": 0.71,
+   "ratio": 0.746
+  },
+  {
+   "sample": "other",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 515,
+   "bench_band_mean": 0.779,
+   "predicted": 0.774,
+   "measured": 0.578,
+   "ratio": 0.747
+  },
+  {
+   "sample": "other",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 550,
+   "bench_band_mean": 0.663,
+   "predicted": 0.661,
+   "measured": 0.533,
+   "ratio": 0.806
+  },
+  {
+   "sample": "other",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 555,
+   "bench_band_mean": 0.666,
+   "predicted": 0.65,
+   "measured": 0.524,
+   "ratio": 0.807
+  },
+  {
+   "sample": "other",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 600,
+   "bench_band_mean": 0.551,
+   "predicted": 0.545,
+   "measured": 0.476,
+   "ratio": 0.872
+  },
+  {
+   "sample": "other",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 640,
+   "bench_band_mean": 0.474,
+   "predicted": 0.472,
+   "measured": 0.424,
+   "ratio": 0.899
+  },
+  {
+   "sample": "other",
+   "juice": "Orange",
+   "conc": 10,
+   "nm": 690,
+   "bench_band_mean": 0.402,
+   "predicted": 0.401,
+   "measured": 0.394,
+   "ratio": 0.982
+  }
+ ],
+ "settled": [
+  {
+   "juice": "Pineapple",
+   "conc": 70.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 32.39,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 40.0,
+   "type": "OK",
+   "pred": "Orange (clear)",
+   "conc_pred": 63.4,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 10.0,
+   "type": "OK",
+   "pred": "Orange (turbid)",
+   "conc_pred": 5.84,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 20.0,
+   "type": "OK",
+   "pred": "Orange (turbid)",
+   "conc_pred": 11.2,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 30.0,
+   "type": "OK",
+   "pred": "Orange (clear)",
+   "conc_pred": 48.5,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 50.0,
+   "type": "OK",
+   "pred": "Orange (clear)",
+   "conc_pred": 81.28,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 60.0,
+   "type": "OK",
+   "pred": "Orange (clear)",
+   "conc_pred": 96.05,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 70.0,
+   "type": "OK",
+   "pred": "Orange (turbid)",
+   "conc_pred": 39.21,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 90.0,
+   "type": "TOO_FEW_CHANNELS",
+   "pred": "-",
+   "conc_pred": null,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 90.0,
+   "type": "TOO_FEW_CHANNELS",
+   "pred": "-",
+   "conc_pred": null,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 100.0,
+   "type": "TOO_FEW_CHANNELS",
+   "pred": "-",
+   "conc_pred": null,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 10.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 9.07,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 20.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 11.43,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 30.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 14.93,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 40.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 22.01,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 50.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 27.87,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 60.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 27.1,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 70.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 47.35,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 90.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 46.81,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 100.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 66.02,
+   "state": "settled"
+  },
+  {
+   "juice": "Orange",
+   "conc": 60.0,
+   "type": "OK",
+   "pred": "Orange (clear)",
+   "conc_pred": 95.76,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 50.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 27.76,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 60.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 27.08,
+   "state": "settled"
+  },
+  {
+   "juice": "Pineapple",
+   "conc": 90.0,
+   "type": "OK",
+   "pred": "Pineapple (turbid)",
+   "conc_pred": 47.07,
+   "state": "settled"
+  }
+ ],
+ "blank": [
+  {
+   "src": "bench",
+   "day": "12-01",
+   "t": "13:55",
+   "off": -0.0082,
+   "spread": 0.0114,
+   "excluded": false,
+   "kind": null
+  },
+  {
+   "src": "bench",
+   "day": "12-02",
+   "t": "11:19",
+   "off": 0.0016,
+   "spread": 0.0055,
+   "excluded": false,
+   "kind": null
+  },
+  {
+   "src": "bench",
+   "day": "12-02",
+   "t": "11:43",
+   "off": 0.0011,
+   "spread": 0.0079,
+   "excluded": false,
+   "kind": null
+  },
+  {
+   "src": "bench",
+   "day": "12-02",
+   "t": "12:39",
+   "off": -0.0141,
+   "spread": 0.01,
+   "excluded": false,
+   "kind": null
+  },
+  {
+   "src": "bench",
+   "day": "12-04",
+   "t": "14:42",
+   "off": 0.0,
+   "spread": 0.0,
+   "excluded": false,
+   "kind": null
+  },
+  {
+   "src": "bench",
+   "day": "12-08",
+   "t": "12:19",
+   "off": -0.0395,
+   "spread": 0.0097,
+   "excluded": false,
+   "kind": null
+  },
+  {
+   "src": "bench",
+   "day": "12-08",
+   "t": "12:29",
+   "off": -0.043,
+   "spread": 0.0094,
+   "excluded": false,
+   "kind": null
+  },
+  {
+   "src": "bench",
+   "day": "12-10",
+   "t": "11:53",
+   "off": -0.007,
+   "spread": 0.0097,
+   "excluded": true,
+   "kind": null
+  },
+  {
+   "src": "bench",
+   "day": "12-10",
+   "t": "12:03",
+   "off": -0.0075,
+   "spread": 0.0107,
+   "excluded": true,
+   "kind": null
+  },
+  {
+   "src": "bench",
+   "day": "12-10",
+   "t": "12:09",
+   "off": -0.0095,
+   "spread": 0.0095,
+   "excluded": false,
+   "kind": null
+  },
+  {
+   "src": "device",
+   "day": "12-10",
+   "t": "12:31",
+   "off": -0.0035,
+   "spread": 0.0156,
+   "excluded": false,
+   "kind": "empty holder"
+  },
+  {
+   "src": "device",
+   "day": "12-10",
+   "t": "12:31",
+   "off": 0.0395,
+   "spread": 0.0135,
+   "excluded": false,
+   "kind": "empty cuvette"
+  },
+  {
+   "src": "device",
+   "day": "12-10",
+   "t": "12:32",
+   "off": -0.0379,
+   "spread": 0.0093,
+   "excluded": false,
+   "kind": "water"
+  },
+  {
+   "src": "device",
+   "day": "12-10",
+   "t": "12:33",
+   "off": -0.0379,
+   "spread": 0.0093,
+   "excluded": false,
+   "kind": "water"
+  },
+  {
+   "src": "device",
+   "day": "12-10",
+   "t": "12:36",
+   "off": -0.0372,
+   "spread": 0.0095,
+   "excluded": false,
+   "kind": "water"
+  },
+  {
+   "src": "device",
+   "day": "12-10",
+   "t": "12:40",
+   "off": -0.0373,
+   "spread": 0.013,
+   "excluded": false,
+   "kind": "water"
+  },
+  {
+   "src": "device",
+   "day": "12-10",
+   "t": "12:56",
+   "off": -0.0208,
+   "spread": 0.0136,
+   "excluded": false,
+   "kind": "water"
+  },
+  {
+   "src": "device",
+   "day": "12-10",
+   "t": "13:05",
+   "off": 0.0142,
+   "spread": 0.0167,
+   "excluded": false,
+   "kind": "water"
+  }
+ ],
+ "error_budget": {
+  "Blackcurrant 50 %, clear": {
+   "Within-capture SD": 0.012154255949827745,
+   "Between-refill SD": 0.008126217086685213,
+   "Simulated offset": 4.542865948241911,
+   "Alternative blank": 4.882442975838184,
+   "Local slope (points per A)": 113.57164870602787,
+   "Linear prediction for +0.043 A": 4.8835808943591985
+  },
+  "Pineapple 40 %, stirred": {
+   "Within-capture SD": 0.6885622409245667,
+   "Between-refill SD": 2.052316879397421,
+   "Simulated offset": 2.7467149653303338,
+   "Alternative blank": 2.989452417463684,
+   "Local slope (points per A)": 68.66787413326136,
+   "Linear prediction for +0.043 A": 2.952718587730238
+  }
+ },
+ "freshness_angle_of_blank_offset_0.04": {
+  "Pineapple 40%": [
+   0.35440786279704833,
+   0.3324731945556474
+  ],
+  "Pineapple 70%": [
+   0.27290934002550804,
+   0.25865666998409403
+  ],
+  "Orange 40%": [
+   0.14975324960774566,
+   0.14160240135343224
+  ],
+  "Blackcurrant 50%": [
+   2.5952432947760906,
+   2.1907298361188654
+  ]
+ },
+ "freshness": [
+  {
+   "juice": "Orange",
+   "cond": "measured 4 days earlier",
+   "conc": 90.0,
+   "k": 0.573,
+   "angle": 3.201
+  },
+  {
+   "juice": "Orange",
+   "cond": "measured 4 days earlier",
+   "conc": 80.0,
+   "k": 0.574,
+   "angle": 3.337
+  },
+  {
+   "juice": "Orange",
+   "cond": "measured 4 days earlier",
+   "conc": 70.0,
+   "k": 0.52,
+   "angle": 3.681
+  },
+  {
+   "juice": "Orange",
+   "cond": "measured 4 days earlier",
+   "conc": 60.0,
+   "k": 0.507,
+   "angle": 3.853
+  },
+  {
+   "juice": "Orange",
+   "cond": "measured 4 days earlier",
+   "conc": 40.0,
+   "k": 0.447,
+   "angle": 3.904
+  },
+  {
+   "juice": "Orange",
+   "cond": "measured 4 days earlier",
+   "conc": 30.0,
+   "k": 0.435,
+   "angle": 6.372
+  },
+  {
+   "juice": "Orange",
+   "cond": "measured 4 days earlier",
+   "conc": 20.0,
+   "k": 0.462,
+   "angle": 6.235
+  },
+  {
+   "juice": "Orange",
+   "cond": "measured 4 days earlier",
+   "conc": 10.0,
+   "k": 0.376,
+   "angle": 6.572
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "measured 4 days earlier",
+   "conc": 80.0,
+   "k": 0.089,
+   "angle": 15.775
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "measured 4 days earlier",
+   "conc": 70.0,
+   "k": 0.101,
+   "angle": 18.496
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "measured 4 days earlier",
+   "conc": 60.0,
+   "k": 0.092,
+   "angle": 21.666
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "measured 4 days earlier",
+   "conc": 50.0,
+   "k": 0.08,
+   "angle": 22.201
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "measured 4 days earlier",
+   "conc": 40.0,
+   "k": 0.07,
+   "angle": 22.26
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "measured 4 days earlier",
+   "conc": 30.0,
+   "k": 0.075,
+   "angle": 21.522
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "measured 4 days earlier",
+   "conc": 20.0,
+   "k": 0.035,
+   "angle": 31.999
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 70.0,
+   "k": 0.7,
+   "angle": 1.362
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, stirred / clear",
+   "conc": 70.0,
+   "k": 0.977,
+   "angle": 1.823
+  },
+  {
+   "juice": "Orange",
+   "cond": "+2 days, not stirred",
+   "conc": 40.0,
+   "k": 0.646,
+   "angle": 2.445
+  },
+  {
+   "juice": "Orange",
+   "cond": "+2 days, stirred / clear",
+   "conc": 40.0,
+   "k": 1.008,
+   "angle": 0.111
+  },
+  {
+   "juice": "Orange",
+   "cond": "+2 days, not stirred",
+   "conc": 10.0,
+   "k": 0.693,
+   "angle": 2.304
+  },
+  {
+   "juice": "Orange",
+   "cond": "+2 days, not stirred",
+   "conc": 20.0,
+   "k": 0.692,
+   "angle": 2.664
+  },
+  {
+   "juice": "Orange",
+   "cond": "+2 days, not stirred",
+   "conc": 30.0,
+   "k": 0.64,
+   "angle": 3.762
+  },
+  {
+   "juice": "Orange",
+   "cond": "+2 days, not stirred",
+   "conc": 60.0,
+   "k": 0.693,
+   "angle": 2.572
+  },
+  {
+   "juice": "Orange",
+   "cond": "+2 days, not stirred",
+   "conc": 70.0,
+   "k": 0.783,
+   "angle": 1.645
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 10.0,
+   "k": 0.613,
+   "angle": 1.591
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 20.0,
+   "k": 0.614,
+   "angle": 2.15
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 30.0,
+   "k": 0.685,
+   "angle": 1.614
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 40.0,
+   "k": 0.707,
+   "angle": 1.643
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 50.0,
+   "k": 0.731,
+   "angle": 1.363
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 60.0,
+   "k": 0.664,
+   "angle": 1.824
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 70.0,
+   "k": 0.851,
+   "angle": 0.901
+  },
+  {
+   "juice": "Orange",
+   "cond": "+2 days, not stirred",
+   "conc": 60.0,
+   "k": 0.691,
+   "angle": 2.563
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 50.0,
+   "k": 0.729,
+   "angle": 1.34
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, not stirred",
+   "conc": 60.0,
+   "k": 0.664,
+   "angle": 1.83
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, stirred / clear",
+   "conc": 40.0,
+   "k": 0.949,
+   "angle": 1.533
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, stirred / clear",
+   "conc": 40.0,
+   "k": 1.005,
+   "angle": 2.062
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, stirred / clear",
+   "conc": 40.0,
+   "k": 0.965,
+   "angle": 1.662
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, stirred / clear",
+   "conc": 40.0,
+   "k": 0.952,
+   "angle": 1.546
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "+2 days, stirred / clear",
+   "conc": 40.0,
+   "k": 0.984,
+   "angle": 1.832
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "+2 days, stirred / clear",
+   "conc": 50.0,
+   "k": 1.038,
+   "angle": 1.963
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "+2 days, stirred / clear",
+   "conc": 50.0,
+   "k": 1.038,
+   "angle": 1.969
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "+2 days, stirred / clear",
+   "conc": 50.0,
+   "k": 1.038,
+   "angle": 1.969
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "+2 days, stirred / clear",
+   "conc": 50.0,
+   "k": 1.038,
+   "angle": 1.964
+  },
+  {
+   "juice": "Blackcurrant",
+   "cond": "+2 days, stirred / clear",
+   "conc": 50.0,
+   "k": 1.038,
+   "angle": 1.977
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "same day, settled < 1 h",
+   "conc": 50.0,
+   "k": 0.923,
+   "angle": 1.09
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "same day, settled < 1 h",
+   "conc": 40.0,
+   "k": 0.897,
+   "angle": 1.689
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "same day, settled < 1 h",
+   "conc": 30.0,
+   "k": 0.948,
+   "angle": 1.096
+  },
+  {
+   "juice": "Pineapple",
+   "cond": "same day, settled < 1 h",
+   "conc": 20.0,
+   "k": 0.858,
+   "angle": 1.42
+  },
+  {
+   "juice": "Orange",
+   "cond": "same day, settled < 1 h",
+   "conc": 20.0,
+   "k": 0.835,
+   "angle": 1.473
+  },
+  {
+   "juice": "Orange",
+   "cond": "same day, settled < 1 h",
+   "conc": 10.0,
+   "k": 0.849,
+   "angle": 0.893
+  },
+  {
+   "juice": "Orange",
+   "cond": "same day, settled < 1 h",
+   "conc": 70.0,
+   "k": 0.974,
+   "angle": 0.182
+  },
+  {
+   "juice": "Orange",
+   "cond": "same day, settled < 1 h",
+   "conc": 60.0,
+   "k": 0.965,
+   "angle": 0.193
+  }
+ ],
+ "freshness_repour_max_angle": {
+  "Pineapple": 0.5679936086016102,
+  "Blackcurrant": 0.02525828869436492
+ }
+}

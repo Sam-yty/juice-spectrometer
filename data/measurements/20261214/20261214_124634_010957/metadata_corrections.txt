@@ -1,0 +1,11 @@
+2026-12-14T13:17:27  captures C0012-C0023: juice O -> P, sample_id OT_* -> PT_* (60 rows). Requested by user: these are pineapple, entered as orange at capture time. Raw counts, T, A, valid flags unchanged.
+  edited in place while collect.py was still running; any capture after C0023 is only in frames.csv, not in the backup.
+  original file kept as frames.original.csv  sha256=28b0fad9d9d60e9980590a0e5f68d831ca79101c7c3541907d3665d917d71c2f
+  corrected frames.csv (at this time)        sha256=d56618d028358bb53b58bd0b18b573c00a353b0cc1adfda05b00cf7d77972f88
+
+Post-test correction: the operator subsequently reported that 70% and 90% pineapple were interchanged.
+The analysis applies this to the stirred labels only: C0021 70 -> 90, C0023 90 -> 70.
+Settled labels are retained as logged. Pairing by prepared concentration gives C0020/C0023
+and C0022/C0021. This pairing assumes the settled labels were correct.
+data/capture_flags.csv contains the analysis labels. frames.csv retains the recorded concentrations.
+No spectra, predictions, training data or fitted parameters were changed for this correction.

@@ -1,0 +1,16 @@
+Flags written 2026-12-08, 12-10 rows added 2026-12-10 (see data/capture_flags.csv for all sessions). frames.csv is unchanged.
+ok_fresh / ok_stirred: measured right after mixing. settled_confirmed: a stirred repeat reads clearly higher.
+settled_suspected: not re-measured, but probably low for the same reason. superseded: replaced by a later repeat.
+unknown_mixing: mixing state not recorded. not_affected_clear: clear juice, settling not relevant.
+settled_2days: measured after standing ~2 days without stirring (12-10).
+Water reference in all 12-08 sessions after 12:29 and in the 12-10 session = the 12-08 12:29 water (20261208_122809_469154 C0001); dark = 12-02 R_DARK. The two 12-10 waters (115109 C0001/C0012) are excluded (suspected bubble).
+
+C0001  Test_001         70%  settled_confirmed   fit=no (blind test) TRUE: Pineapple 70 %, settled ~2 days, not stirred (user). Pair: C0002. Settled/stirred A = 0.77 (425 nm) to 0.66 (690 nm); shape 2.8 deg from stirred. Blind result: Pineapple (turbid) 35 % (about half).
+C0002  Test_002         70%  ok_stirred          fit=no (blind test) TRUE: Pineapple 70 %, stirred (user). Pair: C0001. Blind result: Pineapple (turbid) 67 % (spread 11). A475/A550 = 1.173, below the 12-08 stirred range 1.22-1.26.
+C0003  Test_003         40%  settled_confirmed   fit=no (blind test) TRUE: Orange 40 %, settled ~2 days, not stirred (user). Pair: C0004. Settled/stirred A = 0.71 (425 nm) to 0.60 (690 nm); shape 2.8 deg from stirred. Blind result: Orange (turbid) 22 %.
+C0004  Test_004         40%  ok_stirred          fit=no (blind test) TRUE: Orange 40 %, stirred (user). Pair: C0003. Blind result: Orange (turbid) 43 %; nearest shape was Pineapple (turbid) 0.4 deg, the A475/A550 ratio 1.369 decided Orange.
+C0005  O_001            10%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). settled/stirred A 0.76 (425) to 0.72 (690 nm). V2.4: OK Orange (turbid) 7 %.
+C0006  O_002            20%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). settled/stirred A 0.75 (425) to 0.68 (690 nm). V2.4: OK Orange (turbid) 12 %.
+C0007  O_003            30%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). settled/stirred A 0.71 (425) to 0.59 (690 nm). V2.4: OK Orange (turbid) 19 %.
+C0008  O_005            50%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). no stirred pair at this concentration. V2.4: OK Orange (turbid) 26 %.
+C0009  O_006            60%  settled_2days       fit=no (settled test) Settled ~2 days, not stirred (user). settled/stirred A 0.73 (550) to 0.66 (690 nm). V2.4: OK Orange (clear) 101 %.

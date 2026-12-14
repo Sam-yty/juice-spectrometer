@@ -1,0 +1,7 @@
+cls,Apple (clear),Blackcurrant (clear),Orange (clear),Orange (turbid),Pineapple (clear),Pineapple (turbid),dilute
+Apple (clear),10,0,0,0,0,0,0
+Blackcurrant (clear),0,9,0,0,0,1,0
+Orange (clear),0,0,10,0,0,0,0
+Orange (turbid),0,0,0,8,0,0,2
+Pineapple (clear),1,0,0,0,7,0,0
+Pineapple (turbid),0,0,0,0,0,12,0

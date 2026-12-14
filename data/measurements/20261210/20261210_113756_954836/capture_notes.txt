@@ -1,0 +1,11 @@
+Flags written 2026-12-08, 12-10 rows added 2026-12-10 (see data/capture_flags.csv for all sessions). frames.csv is unchanged.
+ok_fresh / ok_stirred: measured right after mixing. settled_confirmed: a stirred repeat reads clearly higher.
+settled_suspected: not re-measured, but probably low for the same reason. superseded: replaced by a later repeat.
+unknown_mixing: mixing state not recorded. not_affected_clear: clear juice, settling not relevant.
+settled_2days: measured after standing ~2 days without stirring (12-10).
+Water reference in all 12-08 sessions after 12:29 and in the 12-10 session = the 12-08 12:29 water (20261208_122809_469154 C0001); dark = 12-02 R_DARK. The two 12-10 waters (115109 C0001/C0012) are excluded (suspected bubble).
+
+C0001  O_060            60%  settled_2days       fit=no (settled test) Repeat of 110527:C0009 (O_006; ID typed O_060) 20 min later, not stirred: identical within 0.5 %. Settled/stirred(12-08) 0.76 (475) to 0.65 (690 nm). V2.4: Orange (clear) 101 % (wrong calibration branch).
+C0002  P_005            50%  settled_2days       fit=no (settled test) Repeat of 111904:C0009 11 min later, not stirred: identical within 0.5 %. Settled/stirred(12-08) 0.76 (425) to 0.71 (690 nm). V2.4: Pineapple (turbid) 30 %.
+C0003  P_006            60%  settled_2days       fit=no (settled test) Repeat of 111904:C0010 11 min later, not stirred: identical within 0.5 %, so reading below the 50 % is the real state of this tube. Settled/stirred(12-08) 0.71 (425) to 0.65 (690 nm). V2.4: Pineapple (turbid) 29 %.
+C0004  P_009            90%  settled_2days       fit=no (settled test) Repeat of 111904:C0012 11 min later, not stirred: identical within 1 %, so reading below the 70 % is real. No stirred pair. V2.4: Pineapple (turbid) 50 %.

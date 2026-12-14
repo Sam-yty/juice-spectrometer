@@ -1,0 +1,7 @@
+cls,Apple (clear),Blackcurrant (clear),Orange (clear),Orange (turbid),Pineapple (clear),Pineapple (turbid),dilute,rejected,too weak
+Apple (clear),0.84635,0,0.0016,0,0.008,0,0.006,0.138,5e-05
+Blackcurrant (clear),0,0.9142,0.0056,0.0154,0.0004,0.0624,0,0.002,0
+Orange (clear),0,0,0.9836,0.0092,0.0072,0,0,0,0
+Orange (turbid),0,0,0,0.7686,0,0.0314,0.2,0,0
+Pineapple (clear),0.043937,0,0.16706,0,0.69988,0,0.018875,0.07025,0
+Pineapple (turbid),0,0,0,0.015167,0,0.98483,0,0,0

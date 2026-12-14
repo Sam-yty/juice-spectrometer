@@ -1,0 +1,3 @@
+2026-12-08T15:29:33  capture C0017: concentration_pct 30.0 -> 80.0, sample_id Orange_018 -> Orange_013 (5 rows). Requested by user: this capture was the 80% orange, entered as 30% at capture time (its spectrum matches the 70-80% level). Raw counts, T, A, valid flags unchanged.
+  original file kept as frames.original.csv  sha256=b0087d494c2d3e4865842532f449d565edf82a2179e4d0f833b171a00e2212f6
+  corrected frames.csv                       sha256=a13e1cc708691e010e84204f67e5543ed5c41ed84ffebb2483fde1e2b7fe1d5f
